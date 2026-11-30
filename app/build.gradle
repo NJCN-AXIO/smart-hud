@@ -9,8 +9,8 @@ android {
         applicationId "com.hud.delivery"
         minSdk 26
         targetSdk 34
-        versionCode 106
-        versionName "1.0.69"
+        versionCode 107
+        versionName "1.0.70"
     }
 
     buildTypes {

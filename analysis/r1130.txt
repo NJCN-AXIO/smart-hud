@@ -1,0 +1,2601 @@
+==============================================================================
+11-27 ~ 11-30 关键事件时间轴
+==============================================================================
+[11-27 07:36:33] boot -> service start
+[11-27 07:36:33] build v1.0.68
+[11-27 07:36:33] restored last soc=7 (10h ago)
+[11-27 07:36:33] gps rejected: acc=6m jitter=0 badacc=0 jump=0 ok=0
+[11-27 07:36:37] soc: window fresh; hold 7 (samples=1)
+[11-27 07:36:43] SOC 7 -> 9  vm=79.66 rv=79.66 sag=0.00 thr=0.76 spd=0 km=74.83
+[11-27 07:36:44] SOC 9 -> 11  vm=79.66 rv=79.66 sag=0.00 thr=0.76 spd=0 km=74.83
+[11-27 07:36:45] boot full charge: trip reset (74.83 km folded into odo accum 592.00)
+[11-27 07:36:45] full anchor @ 79.7V / 0.0km
+[11-27 07:36:45] SOC 11 -> 13  vm=79.66 rv=79.66 sag=0.00 thr=0.76 spd=0 km=0.00
+[11-27 07:36:46] SOC 13 -> 15  vm=79.66 rv=79.66 sag=0.00 thr=0.76 spd=0 km=0.00
+[11-27 07:36:47] SOC 15 -> 17  vm=79.66 rv=79.69 sag=0.00 thr=0.76 spd=0 km=0.00
+[11-27 07:36:48] SOC 17 -> 19  vm=79.66 rv=79.69 sag=0.00 thr=0.76 spd=0 km=0.00
+[11-27 07:36:49] SOC 19 -> 21  vm=79.66 rv=79.66 sag=0.00 thr=0.76 spd=0 km=0.00
+[11-27 07:36:50] SOC 21 -> 23  vm=79.66 rv=79.66 sag=0.00 thr=0.76 spd=0 km=0.00
+[11-27 07:36:51] SOC 23 -> 25  vm=79.66 rv=79.66 sag=0.00 thr=0.76 spd=0 km=0.00
+[11-27 07:36:52] SOC 25 -> 27  vm=79.66 rv=79.69 sag=0.00 thr=0.76 spd=0 km=0.00
+[11-27 07:36:53] SOC 27 -> 29  vm=79.66 rv=79.69 sag=0.00 thr=0.76 spd=0 km=0.00
+[11-27 07:36:54] SOC 29 -> 31  vm=79.66 rv=79.69 sag=0.00 thr=0.76 spd=0 km=0.00
+[11-27 07:36:55] SOC 31 -> 33  vm=79.66 rv=79.69 sag=0.00 thr=0.76 spd=0 km=0.00
+[11-27 07:36:56] SOC 33 -> 35  vm=79.66 rv=79.69 sag=0.00 thr=0.76 spd=0 km=0.00
+[11-27 07:36:57] SOC 35 -> 37  vm=79.66 rv=79.69 sag=0.00 thr=0.76 spd=0 km=0.00
+[11-27 07:36:58] SOC 37 -> 39  vm=79.66 rv=79.69 sag=0.00 thr=0.76 spd=0 km=0.00
+[11-27 07:36:59] SOC 39 -> 41  vm=79.69 rv=79.69 sag=0.00 thr=0.76 spd=0 km=0.00
+[11-27 07:37:00] SOC 41 -> 43  vm=79.69 rv=79.69 sag=0.00 thr=0.76 spd=0 km=0.00
+[11-27 07:37:01] SOC 43 -> 45  vm=79.69 rv=79.69 sag=0.00 thr=0.76 spd=0 km=0.00
+[11-27 07:37:02] SOC 45 -> 47  vm=79.69 rv=79.69 sag=0.00 thr=0.76 spd=0 km=0.00
+[11-27 07:37:03] SOC 47 -> 49  vm=79.69 rv=79.72 sag=0.00 thr=0.76 spd=0 km=0.00
+[11-27 07:37:04] SOC 49 -> 51  vm=79.69 rv=79.69 sag=0.00 thr=0.76 spd=0 km=0.00
+[11-27 07:37:05] SOC 51 -> 53  vm=79.69 rv=79.69 sag=0.00 thr=0.76 spd=0 km=0.00
+[11-27 07:37:06] SOC 53 -> 55  vm=79.69 rv=79.69 sag=0.00 thr=0.76 spd=0 km=0.00
+[11-27 07:37:07] SOC 55 -> 57  vm=79.69 rv=79.69 sag=0.00 thr=0.76 spd=0 km=0.00
+[11-27 07:37:08] SOC 57 -> 59  vm=79.69 rv=79.69 sag=0.00 thr=0.76 spd=0 km=0.00
+[11-27 07:37:09] SOC 59 -> 61  vm=79.69 rv=79.69 sag=0.00 thr=0.76 spd=0 km=0.00
+[11-27 07:37:10] SOC 61 -> 63  vm=79.69 rv=79.69 sag=0.00 thr=0.76 spd=0 km=0.00
+[11-27 07:37:11] SOC 63 -> 65  vm=79.69 rv=79.69 sag=0.00 thr=0.76 spd=0 km=0.00
+[11-27 07:37:12] SOC 65 -> 67  vm=79.69 rv=79.69 sag=0.00 thr=0.76 spd=0 km=0.00
+[11-27 07:37:13] SOC 67 -> 69  vm=79.69 rv=79.69 sag=0.00 thr=0.76 spd=0 km=0.00
+[11-27 07:37:14] SOC 69 -> 71  vm=79.69 rv=79.69 sag=0.00 thr=0.76 spd=0 km=0.00
+[11-27 07:37:15] SOC 71 -> 73  vm=79.69 rv=79.69 sag=0.00 thr=0.76 spd=0 km=0.00
+[11-27 07:37:16] SOC 73 -> 75  vm=79.69 rv=79.69 sag=0.00 thr=0.76 spd=0 km=0.00
+[11-27 07:37:17] SOC 75 -> 77  vm=79.69 rv=79.69 sag=0.00 thr=0.76 spd=0 km=0.00
+[11-27 07:37:18] SOC 77 -> 79  vm=79.69 rv=79.69 sag=0.00 thr=0.76 spd=0 km=0.00
+[11-27 07:37:19] SOC 79 -> 81  vm=79.69 rv=79.69 sag=0.00 thr=0.76 spd=0 km=0.00
+[11-27 07:37:20] SOC 81 -> 83  vm=79.69 rv=79.66 sag=0.00 thr=0.76 spd=0 km=0.00
+[11-27 07:37:21] SOC 83 -> 85  vm=79.69 rv=79.66 sag=0.00 thr=0.76 spd=0 km=0.00
+[11-27 07:37:22] SOC 85 -> 87  vm=79.69 rv=79.66 sag=0.00 thr=0.76 spd=0 km=0.00
+[11-27 07:37:23] SOC 87 -> 89  vm=79.69 rv=79.66 sag=0.00 thr=0.76 spd=0 km=0.00
+[11-27 07:37:24] SOC 89 -> 91  vm=79.69 rv=79.66 sag=0.00 thr=0.76 spd=0 km=0.00
+[11-27 07:37:25] SOC 91 -> 93  vm=79.69 rv=79.66 sag=0.00 thr=0.76 spd=0 km=0.00
+[11-27 07:37:26] SOC 93 -> 95  vm=79.69 rv=79.69 sag=0.00 thr=0.76 spd=0 km=0.00
+[11-27 07:37:27] SOC 95 -> 97  vm=79.69 rv=79.72 sag=0.00 thr=0.76 spd=0 km=0.00
+[11-27 07:37:28] SOC 97 -> 99  vm=79.69 rv=79.69 sag=0.00 thr=0.76 spd=0 km=0.00
+[11-27 07:37:34] gps rejected: acc=4m jitter=57 badacc=0 jump=0 ok=0
+[11-27 07:40:42] gps rejected: acc=4m jitter=62 badacc=0 jump=0 ok=180
+[11-27 07:41:07] SOC 99 -> 97  vm=77.01 rv=77.77 sag=1.82 thr=0.76 spd=15 km=1.06
+[11-27 07:41:51] gps rejected: acc=4m jitter=76 badacc=0 jump=0 ok=233
+[11-27 07:44:04] gps rejected: acc=4m jitter=76 badacc=0 jump=0 ok=365
+[11-27 07:45:05] gps rejected: acc=11m jitter=92 badacc=0 jump=0 ok=369
+[11-27 07:46:07] gps rejected: acc=11m jitter=92 badacc=0 jump=0 ok=369
+[11-27 07:46:24] rest cal #1 @120s parked
+[11-27 07:46:24] volt suspect #1: v=74.6 socV=75 but energy says 96 -> use 81
+[11-27 07:46:24] soc anchor nudge+0 v=74.6 socV=81 socKm=95 km=2.04 rejects=1
+[11-27 07:47:08] gps rejected: acc=12m jitter=92 badacc=0 jump=0 ok=371
+[11-27 07:48:09] gps rejected: acc=12m jitter=96 badacc=0 jump=2 ok=379
+[11-27 07:49:12] gps rejected: acc=10m jitter=96 badacc=0 jump=2 ok=379
+[11-27 07:49:58] rest cal #1 @120s parked
+[11-27 07:49:58] soc anchor nudge+0 v=74.6 socV=75 socKm=95 km=2.09 rejects=2
+[11-27 07:50:13] gps rejected: acc=10m jitter=96 badacc=0 jump=2 ok=379
+[11-27 07:51:16] gps rejected: acc=13m jitter=96 badacc=0 jump=2 ok=379
+[11-27 07:52:19] gps rejected: acc=11m jitter=96 badacc=0 jump=2 ok=379
+[11-27 07:52:59] rest cal #2 @301s parked
+[11-27 07:52:59] soc anchored at rest v=74.6 soc=75 km=2.09
+[11-27 07:53:22] gps rejected: acc=16m jitter=96 badacc=0 jump=2 ok=379
+[11-27 07:54:53] gps rejected: acc=44m jitter=96 badacc=0 jump=2 ok=379
+[11-27 07:55:54] gps rejected: acc=10m jitter=96 badacc=0 jump=2 ok=384
+[11-27 07:56:56] gps rejected: acc=10m jitter=96 badacc=0 jump=2 ok=384
+[11-27 07:57:00] rest cal #1 @120s parked
+[11-27 07:57:00] soc stale rest 74.6V -> 75% > ledger 75%; ignore
+[11-27 07:58:01] gps rejected: acc=10m jitter=96 badacc=0 jump=2 ok=384
+[11-27 07:59:04] gps rejected: acc=10m jitter=96 badacc=0 jump=2 ok=384
+[11-27 08:00:01] rest cal #2 @301s parked
+[11-27 08:00:01] soc stale rest 74.6V -> 75% > ledger 75%; ignore
+[11-27 08:00:07] gps rejected: acc=10m jitter=96 badacc=0 jump=2 ok=384
+[11-27 08:01:10] gps rejected: acc=10m jitter=96 badacc=0 jump=2 ok=384
+[11-27 08:02:13] gps rejected: acc=10m jitter=96 badacc=0 jump=2 ok=384
+[11-27 08:03:01] rest cal #3 @481s parked
+[11-27 08:03:01] soc stale rest 74.6V -> 75% > ledger 75%; ignore
+[11-27 08:03:15] gps rejected: acc=10m jitter=96 badacc=0 jump=2 ok=384
+[11-27 08:04:17] gps rejected: acc=27m jitter=96 badacc=0 jump=2 ok=384
+[11-27 08:05:18] gps rejected: acc=13m jitter=96 badacc=0 jump=2 ok=400
+[11-27 08:06:19] gps rejected: acc=25m jitter=100 badacc=0 jump=2 ok=407
+[11-27 08:07:20] gps rejected: acc=71m jitter=108 badacc=6 jump=2 ok=427
+[11-27 08:08:21] gps rejected: acc=46m jitter=112 badacc=14 jump=3 ok=453
+[11-27 08:09:22] gps rejected: acc=14m jitter=121 badacc=17 jump=4 ok=476
+[11-27 08:10:23] gps rejected: acc=19m jitter=135 badacc=17 jump=4 ok=489
+[11-27 08:11:24] gps rejected: acc=14m jitter=148 badacc=17 jump=4 ok=498
+[11-27 08:12:25] gps rejected: acc=14m jitter=162 badacc=17 jump=4 ok=503
+[11-27 08:13:28] gps rejected: acc=14m jitter=162 badacc=17 jump=4 ok=503
+[11-27 08:14:02] rest cal #1 @120s parked
+[11-27 08:14:02] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-27 08:14:31] gps rejected: acc=22m jitter=162 badacc=17 jump=4 ok=503
+[11-27 08:15:32] gps rejected: acc=19m jitter=162 badacc=18 jump=4 ok=503
+[11-27 08:16:35] gps rejected: acc=15m jitter=162 badacc=18 jump=4 ok=503
+[11-27 08:16:37] rest cal #1 @120s parked
+[11-27 08:16:37] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-27 08:17:38] gps rejected: acc=17m jitter=162 badacc=18 jump=4 ok=503
+[11-27 08:18:41] gps rejected: acc=39m jitter=162 badacc=18 jump=4 ok=503
+[11-27 08:19:38] rest cal #2 @301s parked
+[11-27 08:19:38] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-27 08:19:44] gps rejected: acc=51m jitter=162 badacc=18 jump=4 ok=503
+[11-27 08:20:47] gps rejected: acc=16m jitter=162 badacc=18 jump=4 ok=503
+[11-27 08:21:50] gps rejected: acc=27m jitter=162 badacc=18 jump=4 ok=503
+[11-27 08:22:39] rest cal #3 @482s parked
+[11-27 08:22:39] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-27 08:22:53] gps rejected: acc=62m jitter=162 badacc=18 jump=4 ok=503
+[11-27 15:50:17] build v1.0.69
+[11-27 15:50:17] gap since last run: 446 min (odometer may be short)
+[11-27 15:50:17] restored last soc=97 (8h ago)
+[11-27 15:50:19] soc: window fresh; hold 74 (samples=2)
+[11-27 15:50:20] SOC 93 -> 91  vm=NaN rv=80.37 sag=0.00 thr=0.76 spd=NaN km=2.58
+[11-27 15:50:21] SOC 91 -> 89  vm=NaN rv=80.40 sag=0.00 thr=0.76 spd=NaN km=2.58
+[11-27 15:50:22] SOC 89 -> 87  vm=80.37 rv=80.40 sag=0.00 thr=0.76 spd=NaN km=2.58
+[11-27 15:50:23] SOC 87 -> 85  vm=80.40 rv=80.43 sag=0.00 thr=0.76 spd=NaN km=2.58
+[11-27 15:50:24] SOC 85 -> 83  vm=80.40 rv=80.40 sag=0.00 thr=0.76 spd=NaN km=2.58
+[11-27 15:50:25] SOC 83 -> 81  vm=80.40 rv=80.45 sag=0.00 thr=0.76 spd=NaN km=2.58
+[11-27 15:50:26] SOC 81 -> 79  vm=80.40 rv=80.45 sag=0.00 thr=0.76 spd=NaN km=2.58
+[11-27 15:50:27] boot full charge: trip reset (2.58 km folded into odo accum 594.58)
+[11-27 15:50:27] full anchor @ 80.4V / 0.0km
+[11-27 15:50:27] SOC 79 -> 77  vm=80.43 rv=80.43 sag=0.00 thr=0.76 spd=NaN km=0.00
+[11-27 15:50:28] SOC 77 -> 78  vm=80.43 rv=80.45 sag=0.00 thr=0.76 spd=NaN km=0.00
+[11-27 15:50:29] SOC 78 -> 79  vm=80.43 rv=80.45 sag=0.00 thr=0.76 spd=NaN km=0.00
+[11-27 15:50:30] gps rejected: acc=6m jitter=0 badacc=0 jump=0 ok=0
+[11-27 15:50:30] SOC 79 -> 80  vm=80.43 rv=80.43 sag=0.00 thr=0.76 spd=NaN km=0.00
+[11-27 15:50:31] SOC 80 -> 81  vm=80.43 rv=79.43 sag=1.59 thr=1.98 spd=5 km=0.00
+[11-27 15:50:32] SOC 81 -> 82  vm=80.43 rv=76.37 sag=1.69 thr=2.05 spd=5 km=0.00
+[11-27 15:50:33] SOC 82 -> 83  vm=80.43 rv=76.58 sag=1.13 thr=1.63 spd=5 km=0.00
+[11-27 15:50:34] SOC 83 -> 84  vm=80.43 rv=76.21 sag=1.33 thr=1.79 spd=6 km=0.00
+[11-27 15:50:35] SOC 84 -> 85  vm=80.43 rv=79.53 sag=0.90 thr=1.46 spd=10 km=0.00
+[11-27 15:50:36] SOC 85 -> 86  vm=80.43 rv=79.56 sag=1.01 thr=1.44 spd=11 km=0.00
+[11-27 15:50:37] SOC 86 -> 87  vm=80.43 rv=79.59 sag=0.97 thr=1.52 spd=9 km=0.00
+[11-27 15:50:38] SOC 87 -> 88  vm=80.43 rv=79.59 sag=0.97 thr=1.52 spd=8 km=0.00
+[11-27 15:50:39] SOC 88 -> 89  vm=80.43 rv=77.91 sag=0.90 thr=1.46 spd=7 km=0.01
+[11-27 15:50:40] SOC 89 -> 90  vm=80.43 rv=76.74 sag=0.78 thr=0.76 spd=10 km=0.01
+[11-27 15:50:41] SOC 90 -> 91  vm=80.43 rv=79.40 sag=1.09 thr=0.76 spd=12 km=0.01
+[11-27 15:50:42] SOC 91 -> 92  vm=80.43 rv=79.45 sag=1.43 thr=0.76 spd=13 km=0.02
+[11-27 15:50:43] SOC 92 -> 93  vm=80.43 rv=79.48 sag=1.74 thr=0.76 spd=15 km=0.02
+[11-27 15:50:44] SOC 93 -> 94  vm=80.43 rv=79.51 sag=1.76 thr=0.76 spd=15 km=0.03
+[11-27 15:50:45] SOC 94 -> 95  vm=80.43 rv=79.53 sag=2.20 thr=0.76 spd=17 km=0.03
+[11-27 15:50:46] SOC 95 -> 96  vm=80.43 rv=79.53 sag=2.63 thr=0.76 spd=20 km=0.04
+[11-27 15:50:47] SOC 96 -> 97  vm=80.45 rv=79.53 sag=2.89 thr=0.76 spd=21 km=0.04
+[11-27 15:50:48] trip set 4.42km <- 0.05km (odometer align; anchor shift +4.37)
+[11-27 15:51:20] trip reset by user
+[11-27 15:51:20] trip reset by user (folded by ui; no double count)
+[11-27 15:51:20] trip reset by user (service): counters cleared
+[11-27 15:51:29] trip set 0.69km <- 0.09km (odometer align; anchor shift +0.60)
+[11-27 15:51:58] gps rejected: acc=4m jitter=1 badacc=0 jump=0 ok=87
+[11-27 15:52:59] gps rejected: acc=5m jitter=23 badacc=0 jump=0 ok=126
+[11-27 15:53:56] SOC 97 -> 99  vm=78.56 rv=78.64 sag=0.13 thr=0.76 spd=2 km=1.20
+[11-27 15:54:00] gps rejected: acc=4m jitter=72 badacc=0 jump=0 ok=135
+[11-27 15:54:34] SOC 99 -> 97  vm=76.24 rv=76.24 sag=0.00 thr=0.76 spd=0 km=1.20
+[11-27 15:56:07] gps rejected: acc=4m jitter=108 badacc=0 jump=0 ok=226
+[11-27 15:57:08] gps rejected: acc=4m jitter=169 badacc=0 jump=0 ok=226
+[11-27 15:58:09] gps rejected: acc=5m jitter=186 badacc=0 jump=0 ok=266
+[11-27 16:02:38] gps rejected: acc=4m jitter=186 badacc=0 jump=0 ok=534
+[11-27 16:03:10] soc: window fresh; hold 95 (samples=1)
+[11-27 16:04:07] gps rejected: acc=4m jitter=207 badacc=0 jump=0 ok=589
+[11-27 16:05:56] SOC 97 -> 95  vm=78.02 rv=76.99 sag=3.92 thr=0.76 spd=25 km=5.21
+[11-27 16:06:33] gps rejected: acc=4m jitter=209 badacc=0 jump=0 ok=732
+[11-27 16:07:34] gps rejected: acc=10m jitter=258 badacc=0 jump=0 ok=737
+[11-27 16:08:36] gps rejected: acc=11m jitter=299 badacc=0 jump=0 ok=740
+[11-27 16:09:37] gps rejected: acc=11m jitter=316 badacc=0 jump=0 ok=749
+[11-27 16:10:29] soc: link back after 1 min; snap confirm window open
+[11-27 16:10:29] soc: window fresh; hold 95 (samples=1)
+[11-27 16:10:38] gps rejected: acc=5m jitter=330 badacc=0 jump=0 ok=753
+[11-27 16:12:38] gps rejected: acc=4m jitter=364 badacc=0 jump=0 ok=837
+[11-27 16:13:39] gps rejected: acc=5m jitter=380 badacc=0 jump=0 ok=879
+[11-27 16:14:41] gps rejected: acc=4m jitter=405 badacc=0 jump=0 ok=913
+[11-27 16:15:01] SOC 95 -> 93  vm=77.19 rv=77.30 sag=0.00 thr=0.76 spd=0 km=5.91
+[11-27 16:16:30] gps rejected: acc=4m jitter=435 badacc=0 jump=0 ok=991
+[11-27 16:17:31] gps rejected: acc=4m jitter=452 badacc=0 jump=0 ok=1035
+[11-27 16:17:47] SOC 93 -> 91  vm=76.61 rv=77.07 sag=0.00 thr=0.76 spd=0 km=6.67
+[11-27 16:17:48] SOC 91 -> 89  vm=76.80 rv=77.09 sag=0.00 thr=0.76 spd=0 km=6.67
+[11-27 16:17:54] SOC 89 -> 91  vm=76.89 rv=77.14 sag=0.00 thr=0.76 spd=0 km=6.67
+[11-27 16:18:24] SOC 91 -> 93  vm=77.20 rv=77.35 sag=0.00 thr=0.76 spd=0 km=6.67
+[11-27 16:18:34] gps rejected: acc=4m jitter=509 badacc=0 jump=0 ok=1035
+[11-27 16:19:50] gps rejected: acc=4m jitter=510 badacc=0 jump=0 ok=1107
+[11-27 16:20:51] gps rejected: acc=4m jitter=571 badacc=0 jump=0 ok=1107
+[11-27 16:21:50] rest cal #1 @120s parked
+[11-27 16:21:50] soc anchored at rest v=77.4 soc=94 km=7.06
+[11-27 16:21:54] gps rejected: acc=10m jitter=571 badacc=0 jump=0 ok=1107
+[11-27 16:22:57] gps rejected: acc=10m jitter=571 badacc=0 jump=0 ok=1107
+[11-27 16:24:00] gps rejected: acc=10m jitter=571 badacc=0 jump=0 ok=1107
+[11-27 16:25:01] gps rejected: acc=10m jitter=594 badacc=0 jump=0 ok=1114
+[11-27 16:25:02] soc: window fresh; hold 93 (samples=1)
+[11-27 16:25:13] SOC 93 -> 95  vm=77.83 rv=77.59 sag=0.12 thr=0.76 spd=2 km=7.08
+[11-27 16:26:02] gps rejected: acc=4m jitter=646 badacc=0 jump=0 ok=1121
+[11-27 16:27:27] gps rejected: acc=4m jitter=657 badacc=0 jump=0 ok=1193
+[11-27 16:28:28] gps rejected: acc=5m jitter=681 badacc=0 jump=0 ok=1227
+[11-27 16:28:30] SOC 95 -> 93  vm=76.98 rv=77.07 sag=0.00 thr=0.76 spd=0 km=7.60
+[11-27 16:29:29] gps rejected: acc=5m jitter=736 badacc=0 jump=1 ok=1228
+[11-27 16:29:56] soc: window fresh; hold 93 (samples=2)
+[11-27 16:30:30] gps rejected: acc=6m jitter=751 badacc=0 jump=1 ok=1232
+[11-27 16:35:29] gps rejected: acc=4m jitter=759 badacc=0 jump=1 ok=1521
+[11-27 16:35:49] SOC 93 -> 91  vm=74.06 rv=74.09 sag=0.00 thr=0.76 spd=0 km=9.73
+[11-27 16:35:50] SOC 91 -> 89  vm=74.06 rv=74.09 sag=0.00 thr=0.76 spd=0 km=9.73
+[11-27 16:35:51] SOC 89 -> 87  vm=74.06 rv=74.09 sag=0.00 thr=0.76 spd=0 km=9.73
+[11-27 16:36:24] SOC 87 -> 88  vm=74.16 rv=73.80 sag=1.20 thr=1.69 spd=0 km=9.73
+[11-27 16:36:25] SOC 88 -> 89  vm=74.19 rv=72.34 sag=1.79 thr=2.13 spd=3 km=9.74
+[11-27 16:39:29] gps rejected: acc=4m jitter=815 badacc=0 jump=1 ok=1705
+[11-27 16:40:40] gps rejected: acc=14m jitter=846 badacc=0 jump=1 ok=1724
+[11-27 16:41:41] gps rejected: acc=12m jitter=854 badacc=0 jump=1 ok=1726
+[11-27 16:42:00] soc: link back after 1 min; snap confirm window open
+[11-27 16:42:00] soc: window fresh; hold 90 (samples=1)
+[11-27 16:42:28] SOC 89 -> 87  vm=74.37 rv=74.16 sag=0.04 thr=0.76 spd=1 km=11.36
+[11-27 16:42:29] SOC 87 -> 85  vm=74.37 rv=74.19 sag=0.00 thr=0.76 spd=0 km=11.36
+[11-27 16:42:32] SOC 85 -> 86  vm=74.36 rv=74.14 sag=0.00 thr=0.76 spd=0 km=11.36
+[11-27 16:44:53] gps rejected: acc=4m jitter=871 badacc=0 jump=1 ok=1882
+[11-27 16:46:24] gps rejected: acc=4m jitter=884 badacc=0 jump=1 ok=1958
+[11-27 16:47:25] gps rejected: acc=4m jitter=897 badacc=0 jump=1 ok=1975
+[11-27 16:48:28] gps rejected: acc=4m jitter=897 badacc=0 jump=1 ok=1975
+[11-27 16:48:57] rest cal #1 @120s parked
+[11-27 16:48:57] soc anchored at rest v=74.6 soc=75 km=12.47
+[11-27 16:49:31] gps rejected: acc=4m jitter=897 badacc=0 jump=1 ok=1975
+[11-27 16:50:14] soc: link back after 3 min; snap confirm window open
+[11-27 16:50:14] soc: window fresh; hold 75 (samples=1)
+[11-27 16:50:14] SOC 86 -> 76  vm=NaN rv=74.16 sag=0.00 thr=0.76 spd=NaN km=12.47
+[11-27 16:50:19] SOC 76 -> 74  vm=74.16 rv=74.19 sag=0.00 thr=0.76 spd=0 km=12.47
+[11-27 16:50:20] SOC 74 -> 72  vm=74.16 rv=74.16 sag=0.00 thr=0.76 spd=0 km=12.47
+[11-27 16:50:34] gps rejected: acc=4m jitter=897 badacc=0 jump=1 ok=1975
+[11-27 16:51:01] SOC 72 -> 73  vm=74.19 rv=73.15 sag=1.69 thr=2.05 spd=10 km=12.47
+[11-27 16:51:02] SOC 73 -> 74  vm=74.19 rv=74.44 sag=1.69 thr=2.05 spd=12 km=12.48
+[11-27 16:52:11] gps rejected: acc=4m jitter=899 badacc=0 jump=1 ok=2043
+[11-27 16:53:12] gps rejected: acc=35m jitter=924 badacc=0 jump=1 ok=2059
+[11-27 16:54:38] rest cal #1 @120s parked
+[11-27 16:54:38] soc stale rest 75.4V -> 82% > ledger 76%; ignore
+[11-27 16:57:00] gps rejected: acc=18m jitter=926 badacc=8 jump=1 ok=2059
+[11-27 16:57:27] soc: link back after 4 min; snap confirm window open
+[11-27 16:57:27] soc: window fresh; hold 76 (samples=1)
+[11-27 16:57:34] SOC 74 -> 72  vm=74.19 rv=74.19 sag=0.00 thr=0.76 spd=0 km=12.72
+[11-27 16:58:01] gps rejected: acc=10m jitter=960 badacc=8 jump=1 ok=2059
+[11-27 16:59:02] gps rejected: acc=10m jitter=988 badacc=8 jump=1 ok=2059
+[11-27 16:59:28] rest cal #1 @120s parked
+[11-27 16:59:28] soc anchored at rest v=74.2 soc=72 km=12.72
+[11-27 17:00:05] gps rejected: acc=10m jitter=988 badacc=8 jump=1 ok=2059
+[11-27 17:01:08] gps rejected: acc=4m jitter=988 badacc=8 jump=1 ok=2059
+[11-27 17:01:39] SOC 72 -> 74  vm=76.80 rv=76.80 sag=0.00 thr=0.76 spd=0 km=12.72
+[11-27 17:01:40] SOC 74 -> 76  vm=76.80 rv=76.80 sag=0.00 thr=0.76 spd=0 km=12.72
+[11-27 17:01:41] SOC 76 -> 78  vm=76.80 rv=74.22 sag=0.00 thr=0.76 spd=0 km=12.72
+[11-27 17:01:42] SOC 78 -> 80  vm=76.80 rv=76.80 sag=0.00 thr=0.76 spd=0 km=12.72
+[11-27 17:01:43] SOC 80 -> 82  vm=76.80 rv=74.22 sag=0.00 thr=0.76 spd=0 km=12.72
+[11-27 17:01:44] SOC 82 -> 84  vm=76.80 rv=76.80 sag=0.00 thr=0.76 spd=0 km=12.72
+[11-27 17:01:45] SOC 84 -> 86  vm=76.80 rv=76.80 sag=0.00 thr=0.76 spd=0 km=12.72
+[11-27 17:01:46] SOC 86 -> 88  vm=76.80 rv=76.80 sag=0.00 thr=0.76 spd=0 km=12.72
+[11-27 17:01:47] SOC 88 -> 90  vm=76.80 rv=76.80 sag=0.00 thr=0.76 spd=0 km=12.72
+[11-27 17:02:11] gps rejected: acc=4m jitter=988 badacc=8 jump=1 ok=2059
+[11-27 17:02:29] rest cal #2 @301s parked
+[11-27 17:02:29] soc anchored at rest v=76.8 soc=92 km=12.72
+[11-27 17:03:14] gps rejected: acc=4m jitter=988 badacc=8 jump=1 ok=2059
+[11-27 17:04:17] gps rejected: acc=4m jitter=988 badacc=8 jump=1 ok=2059
+[11-27 17:05:20] gps rejected: acc=4m jitter=988 badacc=8 jump=1 ok=2059
+[11-27 17:05:30] rest cal #3 @482s parked
+[11-27 17:05:30] soc anchored at rest v=76.8 soc=92 km=12.72
+[11-27 17:06:23] gps rejected: acc=4m jitter=988 badacc=8 jump=1 ok=2059
+[11-27 17:07:26] gps rejected: acc=4m jitter=988 badacc=8 jump=1 ok=2059
+[11-27 17:08:27] gps rejected: acc=4m jitter=988 badacc=8 jump=1 ok=2095
+[11-27 17:08:48] SOC 90 -> 88  vm=74.10 rv=73.95 sag=0.00 thr=0.76 spd=0 km=12.83
+[11-27 17:08:49] SOC 88 -> 89  vm=74.10 rv=73.95 sag=0.17 thr=0.76 spd=2 km=12.83
+[11-27 17:08:50] SOC 89 -> 87  vm=74.10 rv=73.95 sag=0.05 thr=0.76 spd=1 km=12.83
+[11-27 17:09:28] gps rejected: acc=4m jitter=1047 badacc=8 jump=1 ok=2096
+[11-27 17:09:50] SOC 87 -> 88  vm=74.06 rv=74.57 sag=1.41 thr=1.84 spd=9 km=12.83
+[11-27 17:09:51] SOC 88 -> 89  vm=74.06 rv=75.44 sag=1.64 thr=2.01 spd=10 km=12.83
+[11-27 17:11:26] gps rejected: acc=4m jitter=1054 badacc=8 jump=1 ok=2186
+[11-27 17:12:00] SOC 89 -> 87  vm=73.77 rv=73.80 sag=0.00 thr=0.76 spd=0 km=13.25
+[11-27 17:12:27] gps rejected: acc=4m jitter=1115 badacc=8 jump=1 ok=2186
+[11-27 17:13:26] rest cal #1 @120s parked
+[11-27 17:13:26] soc anchored at rest v=74.0 soc=70 km=13.25
+[11-27 17:13:26] SOC 87 -> 85  vm=73.98 rv=73.98 sag=0.00 thr=0.76 spd=0 km=13.25
+[11-27 17:13:27] SOC 85 -> 83  vm=73.98 rv=74.01 sag=0.00 thr=0.76 spd=0 km=13.25
+[11-27 17:13:28] SOC 83 -> 81  vm=73.98 rv=74.01 sag=0.00 thr=0.76 spd=0 km=13.25
+[11-27 17:13:30] gps rejected: acc=4m jitter=1115 badacc=8 jump=1 ok=2186
+[11-27 17:14:21] SOC 81 -> 82  vm=74.03 rv=71.20 sag=1.95 thr=2.24 spd=14 km=13.25
+[11-27 17:14:22] SOC 82 -> 83  vm=74.03 rv=71.74 sag=2.25 thr=2.47 spd=15 km=13.25
+[11-27 17:15:26] gps rejected: acc=4m jitter=1115 badacc=8 jump=1 ok=2250
+[11-27 17:15:48] SOC 83 -> 85  vm=76.12 rv=73.64 sag=0.00 thr=0.76 spd=0 km=13.60
+[11-27 17:15:49] SOC 85 -> 87  vm=76.12 rv=73.64 sag=0.00 thr=0.76 spd=0 km=13.60
+[11-27 17:19:03] SOC 87 -> 85  vm=76.84 rv=74.26 sag=3.18 thr=2.38 spd=22 km=14.66
+[11-27 17:24:35] gps rejected: acc=4m jitter=1155 badacc=8 jump=1 ok=2757
+[11-27 17:26:07] gps rejected: acc=4m jitter=1178 badacc=8 jump=1 ok=2825
+[11-27 17:26:26] SOC 85 -> 87  vm=76.11 rv=75.99 sag=0.00 thr=0.76 spd=0 km=16.79
+[11-27 17:27:08] gps rejected: acc=27m jitter=1224 badacc=8 jump=1 ok=2838
+[11-27 17:28:09] gps rejected: acc=110m jitter=1235 badacc=54 jump=1 ok=2838
+[11-27 17:29:12] gps rejected: acc=16m jitter=1235 badacc=62 jump=1 ok=2838
+[11-27 17:29:44] soc: link back after 2 min; snap confirm window open
+[11-27 17:29:44] soc: window fresh; hold 87 (samples=1)
+[11-27 17:29:49] SOC 87 -> 85  vm=73.98 rv=73.72 sag=0.26 thr=0.76 spd=3 km=16.81
+[11-27 17:29:50] SOC 85 -> 83  vm=73.98 rv=73.72 sag=0.26 thr=0.76 spd=3 km=16.81
+[11-27 17:29:58] SOC 83 -> 84  vm=73.96 rv=73.74 sag=0.39 thr=0.76 spd=5 km=16.81
+[11-27 17:29:59] SOC 84 -> 82  vm=73.96 rv=73.72 sag=0.10 thr=0.76 spd=1 km=16.81
+[11-27 17:30:13] gps rejected: acc=4m jitter=1249 badacc=62 jump=1 ok=2838
+[11-27 17:31:15] gps rejected: acc=4m jitter=1296 badacc=62 jump=1 ok=2838
+[11-27 17:31:59] rest cal #1 @120s parked
+[11-27 17:31:59] soc anchored at rest v=73.8 soc=68 km=16.81
+[11-27 17:31:59] SOC 82 -> 80  vm=73.80 rv=73.80 sag=0.00 thr=0.76 spd=0 km=16.81
+[11-27 17:32:00] SOC 80 -> 78  vm=73.80 rv=73.82 sag=0.00 thr=0.76 spd=0 km=16.81
+[11-27 17:32:01] SOC 78 -> 76  vm=73.80 rv=73.80 sag=0.00 thr=0.76 spd=0 km=16.81
+[11-27 17:32:18] gps rejected: acc=4m jitter=1296 badacc=62 jump=1 ok=2838
+[11-27 17:33:21] gps rejected: acc=4m jitter=1296 badacc=62 jump=1 ok=2838
+[11-27 17:34:24] gps rejected: acc=5m jitter=1296 badacc=62 jump=1 ok=2838
+[11-27 17:34:39] SOC 76 -> 77  vm=73.82 rv=72.66 sag=1.87 thr=2.18 spd=10 km=16.81
+[11-27 17:34:40] SOC 77 -> 78  vm=73.82 rv=73.00 sag=1.95 thr=2.24 spd=10 km=16.82
+[11-27 17:35:25] gps rejected: acc=4m jitter=1298 badacc=62 jump=1 ok=2881
+[11-27 17:35:44] SOC 78 -> 81  vm=75.83 rv=75.83 sag=0.00 thr=NaN spd=0 km=17.03
+[11-27 17:35:45] SOC 81 -> 83  vm=75.83 rv=75.83 sag=0.00 thr=NaN spd=0 km=17.03
+[11-27 17:35:46] SOC 83 -> 85  vm=75.83 rv=75.94 sag=0.00 thr=0.76 spd=0 km=17.03
+[11-27 17:35:53] SOC 85 -> 87  vm=75.94 rv=75.99 sag=0.00 thr=0.76 spd=0 km=17.03
+[11-27 17:37:19] gps rejected: acc=4m jitter=1333 badacc=62 jump=1 ok=2958
+[11-27 17:38:26] gps rejected: acc=4m jitter=1342 badacc=62 jump=1 ok=3014
+[11-27 17:39:27] gps rejected: acc=4m jitter=1403 badacc=62 jump=1 ok=3014
+[11-27 17:41:48] gps rejected: acc=4m jitter=1404 badacc=62 jump=1 ok=3145
+[11-27 17:42:08] SOC 87 -> 85  vm=75.31 rv=75.39 sag=0.00 thr=0.76 spd=0 km=19.04
+[11-27 17:42:09] SOC 85 -> 83  vm=75.31 rv=75.39 sag=0.00 thr=0.76 spd=0 km=19.04
+[11-27 17:42:49] gps rejected: acc=4m jitter=1465 badacc=62 jump=1 ok=3145
+[11-27 17:43:07] SOC 83 -> 84  vm=75.57 rv=74.99 sag=1.38 thr=0.76 spd=13 km=19.04
+[11-27 17:43:50] gps rejected: acc=4m jitter=1504 badacc=62 jump=1 ok=3149
+[11-27 17:45:03] gps rejected: acc=4m jitter=1514 badacc=62 jump=1 ok=3211
+[11-27 17:46:04] gps rejected: acc=4m jitter=1525 badacc=62 jump=1 ok=3228
+[11-27 17:47:05] gps rejected: acc=4m jitter=1525 badacc=62 jump=1 ok=3228
+[11-27 17:47:31] rest cal #1 @120s parked
+[11-27 17:47:31] soc anchored at rest v=74.9 soc=78 km=19.34
+[11-27 17:49:04] gps rejected: acc=4m jitter=1525 badacc=62 jump=1 ok=3228
+[11-27 17:49:57] soc: link back after 4 min; snap confirm window open
+[11-27 17:49:57] soc: window fresh; hold 85 (samples=1)
+[11-27 17:50:05] gps rejected: acc=4m jitter=1528 badacc=62 jump=1 ok=3238
+[11-27 17:50:05] SOC 84 -> 86  vm=76.21 rv=75.78 sag=0.00 thr=0.76 spd=0 km=19.37
+[11-27 17:51:11] gps rejected: acc=4m jitter=1530 badacc=62 jump=1 ok=3299
+[11-27 17:52:12] gps rejected: acc=4m jitter=1591 badacc=62 jump=1 ok=3299
+[11-27 17:54:07] gps rejected: acc=4m jitter=1591 badacc=62 jump=1 ok=3359
+[11-27 18:00:09] SOC 86 -> 84  vm=73.24 rv=71.09 sag=5.36 thr=2.66 spd=35 km=22.83
+[11-27 18:00:46] gps rejected: acc=4m jitter=1601 badacc=62 jump=1 ok=3748
+[11-27 18:01:47] gps rejected: acc=47m jitter=1607 badacc=62 jump=1 ok=3749
+[11-27 18:02:48] gps rejected: acc=16m jitter=1609 badacc=63 jump=1 ok=3752
+[11-27 18:03:49] gps rejected: acc=13m jitter=1609 badacc=63 jump=1 ok=3757
+[11-27 18:04:52] gps rejected: acc=69m jitter=1609 badacc=63 jump=1 ok=3757
+[11-27 18:04:55] rest cal #1 @120s parked
+[11-27 18:04:55] soc anchored at rest v=74.4 soc=59 km=23.55
+[11-27 18:05:55] gps rejected: acc=109m jitter=1609 badacc=63 jump=1 ok=3757
+[11-27 18:07:25] gps rejected: acc=76m jitter=1609 badacc=63 jump=1 ok=3757
+[11-27 18:39:30] gps rejected: acc=15m jitter=1609 badacc=63 jump=1 ok=3759
+[11-27 18:47:04] gps rejected: acc=23m jitter=1614 badacc=76 jump=1 ok=3760
+[11-27 18:49:18] gps rejected: acc=46m jitter=1618 badacc=118 jump=1 ok=3760
+[11-27 18:50:19] gps rejected: acc=54m jitter=1626 badacc=142 jump=1 ok=3760
+[11-27 18:51:21] gps rejected: acc=105m jitter=1626 badacc=142 jump=1 ok=3760
+[11-27 18:51:53] rest cal #1 @120s parked
+[11-27 18:51:53] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-27 18:53:24] gps rejected: acc=47m jitter=1626 badacc=142 jump=1 ok=3760
+[11-27 18:54:25] gps rejected: acc=29m jitter=1634 badacc=142 jump=1 ok=3761
+[11-27 18:55:38] gps rejected: acc=212m jitter=1635 badacc=156 jump=1 ok=3761
+[11-27 18:56:39] gps rejected: acc=121m jitter=1635 badacc=171 jump=1 ok=3761
+[11-27 19:02:29] gps rejected: acc=22m jitter=1638 badacc=175 jump=1 ok=3762
+[11-27 19:03:30] gps rejected: acc=11m jitter=1650 badacc=175 jump=1 ok=3768
+[11-27 19:04:53] rest cal #1 @120s parked
+[11-27 19:04:53] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-27 19:07:53] rest cal #2 @300s parked
+[11-27 19:07:53] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-27 19:07:59] gps rejected: acc=240m jitter=1651 badacc=175 jump=1 ok=3768
+[11-27 19:18:37] gps rejected: acc=51m jitter=1651 badacc=179 jump=1 ok=3771
+[11-27 19:19:38] gps rejected: acc=40m jitter=1651 badacc=179 jump=1 ok=3772
+[11-27 19:20:40] gps rejected: acc=12m jitter=1651 badacc=179 jump=1 ok=3772
+[11-27 19:20:40] rest cal #1 @122s parked
+[11-27 19:20:40] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-27 19:21:43] gps rejected: acc=11m jitter=1651 badacc=179 jump=1 ok=3772
+[11-27 19:22:46] gps rejected: acc=11m jitter=1651 badacc=179 jump=1 ok=3772
+[11-27 19:23:42] rest cal #2 @304s parked
+[11-27 19:23:42] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-27 19:23:49] gps rejected: acc=11m jitter=1651 badacc=179 jump=1 ok=3772
+[11-27 19:24:52] gps rejected: acc=10m jitter=1651 badacc=179 jump=1 ok=3772
+[11-27 19:25:55] gps rejected: acc=12m jitter=1651 badacc=179 jump=1 ok=3772
+[11-27 19:26:42] rest cal #3 @484s parked
+[11-27 19:26:42] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-27 19:26:58] gps rejected: acc=10m jitter=1651 badacc=179 jump=1 ok=3772
+[11-27 19:28:01] gps rejected: acc=11m jitter=1651 badacc=179 jump=1 ok=3772
+[11-27 19:29:04] gps rejected: acc=10m jitter=1651 badacc=179 jump=1 ok=3772
+[11-27 19:30:07] gps rejected: acc=10m jitter=1651 badacc=179 jump=1 ok=3772
+[11-27 19:31:10] gps rejected: acc=11m jitter=1651 badacc=179 jump=1 ok=3772
+[11-27 19:32:13] gps rejected: acc=10m jitter=1651 badacc=179 jump=1 ok=3772
+[11-27 19:33:16] gps rejected: acc=10m jitter=1651 badacc=179 jump=1 ok=3772
+[11-27 19:34:19] gps rejected: acc=10m jitter=1651 badacc=179 jump=1 ok=3772
+[11-27 19:35:22] gps rejected: acc=10m jitter=1651 badacc=179 jump=1 ok=3772
+[11-27 19:36:25] gps rejected: acc=10m jitter=1651 badacc=179 jump=1 ok=3772
+[11-27 19:37:28] gps rejected: acc=10m jitter=1651 badacc=179 jump=1 ok=3772
+[11-27 19:38:31] gps rejected: acc=10m jitter=1651 badacc=179 jump=1 ok=3772
+[11-27 19:39:34] gps rejected: acc=10m jitter=1651 badacc=179 jump=1 ok=3772
+[11-27 19:40:37] gps rejected: acc=10m jitter=1651 badacc=179 jump=1 ok=3772
+[11-27 19:41:40] gps rejected: acc=10m jitter=1651 badacc=179 jump=1 ok=3772
+[11-27 19:42:43] gps rejected: acc=10m jitter=1651 badacc=179 jump=1 ok=3772
+[11-27 19:43:46] gps rejected: acc=10m jitter=1651 badacc=179 jump=1 ok=3772
+[11-27 19:44:49] gps rejected: acc=10m jitter=1651 badacc=179 jump=1 ok=3772
+[11-27 19:45:52] gps rejected: acc=10m jitter=1651 badacc=179 jump=1 ok=3772
+[11-27 19:46:55] gps rejected: acc=10m jitter=1651 badacc=179 jump=1 ok=3772
+[11-27 19:47:58] gps rejected: acc=10m jitter=1651 badacc=179 jump=1 ok=3772
+[11-27 19:49:01] gps rejected: acc=11m jitter=1651 badacc=179 jump=1 ok=3772
+[11-27 19:50:04] gps rejected: acc=11m jitter=1651 badacc=179 jump=1 ok=3772
+[11-27 19:51:07] gps rejected: acc=10m jitter=1651 badacc=179 jump=1 ok=3772
+[11-27 19:52:10] gps rejected: acc=10m jitter=1651 badacc=179 jump=1 ok=3772
+[11-27 19:53:13] gps rejected: acc=10m jitter=1651 badacc=179 jump=1 ok=3772
+[11-27 19:54:16] gps rejected: acc=10m jitter=1651 badacc=179 jump=1 ok=3772
+[11-27 19:55:19] gps rejected: acc=10m jitter=1651 badacc=179 jump=1 ok=3772
+[11-27 19:56:22] gps rejected: acc=10m jitter=1651 badacc=179 jump=1 ok=3772
+[11-27 19:57:25] gps rejected: acc=10m jitter=1651 badacc=179 jump=1 ok=3772
+[11-27 19:58:28] gps rejected: acc=11m jitter=1651 badacc=179 jump=1 ok=3772
+[11-27 19:59:31] gps rejected: acc=10m jitter=1651 badacc=179 jump=1 ok=3772
+[11-27 20:00:34] gps rejected: acc=10m jitter=1651 badacc=179 jump=1 ok=3772
+[11-27 20:01:37] gps rejected: acc=10m jitter=1651 badacc=179 jump=1 ok=3772
+[11-27 20:02:40] gps rejected: acc=10m jitter=1651 badacc=179 jump=1 ok=3772
+[11-27 20:03:43] gps rejected: acc=10m jitter=1651 badacc=179 jump=1 ok=3772
+[11-27 20:04:46] gps rejected: acc=10m jitter=1651 badacc=179 jump=1 ok=3772
+[11-27 20:05:49] gps rejected: acc=10m jitter=1651 badacc=179 jump=1 ok=3772
+[11-27 20:06:52] gps rejected: acc=10m jitter=1651 badacc=179 jump=1 ok=3772
+[11-27 20:07:55] gps rejected: acc=10m jitter=1651 badacc=179 jump=1 ok=3772
+[11-27 20:08:58] gps rejected: acc=10m jitter=1651 badacc=179 jump=1 ok=3772
+[11-27 20:10:01] gps rejected: acc=12m jitter=1651 badacc=179 jump=1 ok=3772
+[11-27 20:11:02] gps rejected: acc=12m jitter=1653 badacc=179 jump=1 ok=3772
+[11-27 20:12:04] gps rejected: acc=15m jitter=1653 badacc=179 jump=1 ok=3772
+[11-27 20:12:50] rest cal #1 @120s parked
+[11-27 20:12:50] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-27 20:13:07] gps rejected: acc=14m jitter=1653 badacc=179 jump=1 ok=3772
+[11-27 20:14:10] gps rejected: acc=16m jitter=1653 badacc=179 jump=1 ok=3772
+[11-27 20:15:14] gps rejected: acc=15m jitter=1675 badacc=179 jump=1 ok=3782
+[11-27 20:16:15] gps rejected: acc=36m jitter=1695 badacc=179 jump=2 ok=3799
+[11-27 20:17:18] gps rejected: acc=37m jitter=1707 badacc=179 jump=2 ok=3813
+[11-27 20:18:20] gps rejected: acc=45m jitter=1714 badacc=180 jump=4 ok=3837
+[11-27 20:19:21] gps rejected: acc=15m jitter=1715 badacc=181 jump=4 ok=3849
+[11-27 20:20:24] gps rejected: acc=24m jitter=1715 badacc=181 jump=4 ok=3849
+[11-27 20:20:40] rest cal #1 @120s parked
+[11-27 20:20:40] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-27 20:21:27] gps rejected: acc=13m jitter=1715 badacc=181 jump=4 ok=3849
+[11-27 20:22:30] gps rejected: acc=14m jitter=1715 badacc=181 jump=4 ok=3849
+[11-27 20:23:33] gps rejected: acc=12m jitter=1715 badacc=181 jump=4 ok=3849
+[11-27 20:23:41] rest cal #2 @301s parked
+[11-27 20:23:41] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-27 20:24:36] gps rejected: acc=14m jitter=1715 badacc=181 jump=4 ok=3849
+[11-27 20:25:39] gps rejected: acc=21m jitter=1715 badacc=181 jump=4 ok=3849
+[11-27 20:26:41] rest cal #3 @481s parked
+[11-27 20:26:41] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-27 20:26:42] gps rejected: acc=14m jitter=1715 badacc=181 jump=4 ok=3849
+[11-27 20:27:45] gps rejected: acc=14m jitter=1715 badacc=181 jump=4 ok=3849
+[11-27 20:28:46] gps rejected: acc=16m jitter=1715 badacc=181 jump=4 ok=3849
+[11-27 20:29:49] gps rejected: acc=15m jitter=1715 badacc=181 jump=4 ok=3849
+[11-27 20:30:52] gps rejected: acc=14m jitter=1715 badacc=181 jump=4 ok=3849
+[11-27 21:45:11] boot -> service start
+[11-27 21:45:12] build v1.0.69
+[11-27 21:45:12] restored last soc=100 (0h ago)
+[11-27 21:45:13] gps rejected: acc=4m jitter=0 badacc=0 jump=0 ok=0
+[11-27 21:45:17] soc: window fresh; hold 100 (samples=2)
+[11-27 21:47:02] gps rejected: acc=4m jitter=0 badacc=0 jump=0 ok=108
+[11-27 21:48:03] gps rejected: acc=4m jitter=3 badacc=0 jump=0 ok=166
+[11-27 21:49:04] gps rejected: acc=4m jitter=46 badacc=0 jump=0 ok=184
+[11-27 21:50:05] gps rejected: acc=4m jitter=86 badacc=0 jump=0 ok=199
+[11-27 21:51:06] gps rejected: acc=4m jitter=127 badacc=0 jump=0 ok=216
+[11-27 21:52:09] gps rejected: acc=4m jitter=184 badacc=0 jump=0 ok=216
+[11-27 21:53:10] gps rejected: acc=4m jitter=192 badacc=0 jump=0 ok=224
+[11-27 21:54:12] gps rejected: acc=4m jitter=242 badacc=0 jump=0 ok=224
+[11-27 21:58:02] ODO_SCALE sample rejected: dash +27.00 vs app +57.07 -> ratio 0.4731 implausible (scale stays 1.0760)
+[11-27 21:58:02] trip set 0.00km <- 2.79km (odometer align; anchor shift -2.79)
+[11-27 22:01:50] gps rejected: acc=4m jitter=244 badacc=0 jump=0 ok=677
+[11-27 22:02:10] SOC 100 -> 98  vm=77.52 rv=77.56 sag=0.00 thr=0.76 spd=0 km=2.22
+[11-27 22:02:11] SOC 98 -> 96  vm=77.54 rv=77.59 sag=0.00 thr=0.76 spd=0 km=2.22
+[11-27 22:05:35] gps rejected: acc=4m jitter=303 badacc=0 jump=0 ok=843
+[11-27 22:05:55] SOC 96 -> 94  vm=76.50 rv=77.14 sag=0.00 thr=0.76 spd=0 km=3.90
+[11-27 22:05:56] SOC 94 -> 92  vm=76.80 rv=77.17 sag=0.00 thr=0.76 spd=0 km=3.90
+[11-27 22:05:57] SOC 92 -> 90  vm=76.83 rv=77.20 sag=0.00 thr=0.76 spd=0 km=3.90
+[11-27 22:05:58] SOC 90 -> 91  vm=76.88 rv=72.60 sag=1.59 thr=1.98 spd=0 km=3.90
+[11-27 22:05:59] SOC 91 -> 92  vm=76.88 rv=73.13 sag=1.82 thr=2.15 spd=5 km=3.90
+[11-27 22:07:09] gps rejected: acc=4m jitter=327 badacc=0 jump=0 ok=912
+[11-27 22:08:10] gps rejected: acc=4m jitter=344 badacc=0 jump=0 ok=951
+[11-27 22:08:36] SOC 92 -> 90  vm=76.45 rv=77.09 sag=0.00 thr=0.76 spd=0 km=4.39
+[11-27 22:08:37] SOC 90 -> 88  vm=76.54 rv=77.12 sag=0.00 thr=0.76 spd=0 km=4.39
+[11-27 22:08:38] SOC 88 -> 86  vm=76.54 rv=77.12 sag=0.00 thr=0.76 spd=0 km=4.39
+[11-27 22:08:41] SOC 86 -> 88  vm=76.54 rv=77.14 sag=0.00 thr=0.76 spd=0 km=4.39
+[11-27 22:08:42] SOC 88 -> 90  vm=76.80 rv=77.17 sag=0.00 thr=0.76 spd=0 km=4.39
+[11-27 22:08:49] SOC 90 -> 92  vm=76.96 rv=77.28 sag=0.12 thr=0.76 spd=1 km=4.39
+[11-27 22:09:11] gps rejected: acc=7m jitter=380 badacc=0 jump=0 ok=969
+[11-27 22:10:12] gps rejected: acc=22m jitter=393 badacc=0 jump=0 ok=969
+[11-27 22:11:08] rest cal #1 @120s parked
+[11-27 22:11:08] soc stale rest 77.1V -> 93% > ledger 90%; ignore
+[11-27 22:11:18] gps rejected: acc=8m jitter=393 badacc=0 jump=0 ok=969
+[11-27 22:11:50] soc: link back after 2 min; snap confirm window open
+[11-27 22:11:50] soc: window fresh; hold 90 (samples=2)
+[11-27 22:11:50] SOC 92 -> 90  vm=NaN rv=77.70 sag=0.00 thr=0.76 spd=NaN km=4.42
+[11-27 22:11:55] SOC 90 -> 92  vm=77.97 rv=77.70 sag=0.15 thr=0.76 spd=2 km=4.42
+[11-27 22:11:57] SOC 92 -> 94  vm=77.97 rv=77.72 sag=0.07 thr=0.76 spd=1 km=4.42
+[11-27 22:11:58] SOC 94 -> 96  vm=77.95 rv=77.70 sag=0.00 thr=0.76 spd=0 km=4.42
+[11-27 22:12:44] gps rejected: acc=5m jitter=403 badacc=0 jump=0 ok=1008
+[11-27 22:13:45] gps rejected: acc=4m jitter=438 badacc=0 jump=0 ok=1034
+[11-27 22:14:48] gps rejected: acc=4m jitter=465 badacc=0 jump=0 ok=1034
+[11-27 22:15:11] rest cal #1 @120s parked
+[11-27 22:15:11] soc anchored at rest v=77.7 soc=96 km=4.58
+[11-27 22:15:51] gps rejected: acc=4m jitter=465 badacc=0 jump=0 ok=1034
+[11-27 22:16:54] gps rejected: acc=4m jitter=465 badacc=0 jump=0 ok=1034
+[11-27 22:17:57] gps rejected: acc=4m jitter=465 badacc=0 jump=0 ok=1034
+[11-27 22:18:12] rest cal #2 @301s parked
+[11-27 22:18:12] soc anchored at rest v=77.8 soc=96 km=4.58
+[11-27 22:19:00] gps rejected: acc=4m jitter=465 badacc=0 jump=0 ok=1034
+[11-27 22:20:03] gps rejected: acc=4m jitter=465 badacc=0 jump=0 ok=1034
+[11-27 22:21:06] gps rejected: acc=4m jitter=465 badacc=0 jump=0 ok=1034
+[11-27 22:21:12] rest cal #3 @481s parked
+[11-27 22:21:12] soc anchored at rest v=77.8 soc=96 km=4.58
+[11-27 22:22:09] gps rejected: acc=4m jitter=465 badacc=0 jump=0 ok=1034
+[11-27 22:23:12] gps rejected: acc=4m jitter=465 badacc=0 jump=0 ok=1034
+[11-27 22:24:15] gps rejected: acc=4m jitter=465 badacc=0 jump=0 ok=1034
+[11-27 22:25:18] gps rejected: acc=4m jitter=465 badacc=0 jump=0 ok=1034
+[11-27 22:26:21] gps rejected: acc=4m jitter=465 badacc=0 jump=0 ok=1034
+[11-27 22:27:24] gps rejected: acc=4m jitter=465 badacc=0 jump=0 ok=1034
+[11-27 22:28:27] gps rejected: acc=4m jitter=465 badacc=0 jump=0 ok=1034
+[11-27 22:29:30] gps rejected: acc=4m jitter=465 badacc=0 jump=0 ok=1034
+[11-27 22:30:33] gps rejected: acc=4m jitter=465 badacc=0 jump=0 ok=1034
+[11-27 22:31:36] gps rejected: acc=4m jitter=465 badacc=0 jump=0 ok=1034
+[11-27 22:32:39] gps rejected: acc=4m jitter=465 badacc=0 jump=0 ok=1034
+[11-27 22:33:42] gps rejected: acc=4m jitter=465 badacc=0 jump=0 ok=1034
+[11-27 22:34:45] gps rejected: acc=4m jitter=465 badacc=0 jump=0 ok=1034
+[11-27 22:35:48] gps rejected: acc=4m jitter=465 badacc=0 jump=0 ok=1034
+[11-27 22:36:51] gps rejected: acc=4m jitter=465 badacc=0 jump=0 ok=1034
+[11-27 22:37:54] gps rejected: acc=4m jitter=465 badacc=0 jump=0 ok=1034
+[11-27 22:38:57] gps rejected: acc=4m jitter=465 badacc=0 jump=0 ok=1034
+[11-27 22:40:00] gps rejected: acc=4m jitter=465 badacc=0 jump=0 ok=1034
+[11-27 22:41:03] gps rejected: acc=4m jitter=465 badacc=0 jump=0 ok=1034
+[11-27 22:42:06] gps rejected: acc=4m jitter=465 badacc=0 jump=0 ok=1034
+[11-27 22:43:09] gps rejected: acc=4m jitter=465 badacc=0 jump=0 ok=1034
+[11-27 22:44:12] gps rejected: acc=4m jitter=465 badacc=0 jump=0 ok=1034
+[11-27 22:45:15] gps rejected: acc=4m jitter=465 badacc=0 jump=0 ok=1034
+[11-27 22:46:18] gps rejected: acc=4m jitter=465 badacc=0 jump=0 ok=1034
+[11-27 22:47:21] gps rejected: acc=4m jitter=465 badacc=0 jump=0 ok=1034
+[11-27 22:48:24] gps rejected: acc=4m jitter=465 badacc=0 jump=0 ok=1034
+[11-27 22:49:27] gps rejected: acc=4m jitter=465 badacc=0 jump=0 ok=1034
+[11-27 22:50:30] gps rejected: acc=4m jitter=465 badacc=0 jump=0 ok=1034
+[11-27 22:51:33] gps rejected: acc=4m jitter=465 badacc=0 jump=0 ok=1034
+[11-27 22:52:36] gps rejected: acc=4m jitter=465 badacc=0 jump=0 ok=1034
+[11-27 22:53:39] gps rejected: acc=4m jitter=465 badacc=0 jump=0 ok=1034
+[11-27 22:54:42] gps rejected: acc=4m jitter=465 badacc=0 jump=0 ok=1034
+[11-27 22:55:45] gps rejected: acc=6m jitter=465 badacc=0 jump=0 ok=1034
+[11-27 22:56:48] gps rejected: acc=4m jitter=465 badacc=0 jump=0 ok=1034
+[11-27 23:06:46] gps rejected: acc=4m jitter=466 badacc=0 jump=0 ok=1588
+[11-27 23:07:05] SOC 96 -> 94  vm=74.22 rv=74.22 sag=0.00 thr=0.76 spd=0 km=7.70
+[11-27 23:07:06] SOC 94 -> 92  vm=74.22 rv=74.22 sag=0.00 thr=0.76 spd=0 km=7.70
+[11-27 23:07:07] SOC 92 -> 90  vm=74.22 rv=76.80 sag=0.00 thr=0.76 spd=0 km=7.70
+[11-27 23:07:15] SOC 90 -> 91  vm=74.26 rv=76.86 sag=0.20 thr=0.76 spd=2 km=7.70
+[11-27 23:07:16] SOC 91 -> 92  vm=74.26 rv=76.86 sag=0.17 thr=0.76 spd=2 km=7.70
+[11-27 23:07:17] SOC 92 -> 90  vm=74.26 rv=76.86 sag=0.09 thr=0.76 spd=1 km=7.70
+[11-27 23:07:25] SOC 90 -> 91  vm=74.26 rv=76.88 sag=0.18 thr=0.76 spd=2 km=7.71
+[11-27 23:07:49] gps rejected: acc=4m jitter=524 badacc=0 jump=0 ok=1590
+[11-27 23:07:55] SOC 91 -> 92  vm=76.93 rv=75.96 sag=1.54 thr=1.94 spd=7 km=7.71
+[11-27 23:08:58] gps rejected: acc=4m jitter=524 badacc=0 jump=0 ok=1652
+[11-27 23:10:14] gps rejected: acc=4m jitter=542 badacc=0 jump=0 ok=1709
+[11-27 23:14:42] gps rejected: acc=4m jitter=551 badacc=0 jump=0 ok=1967
+[11-27 23:17:31] gps rejected: acc=31m jitter=564 badacc=0 jump=0 ok=2055
+[11-27 23:18:15] SOC 92 -> 90  vm=76.04 rv=73.61 sag=0.00 thr=0.76 spd=NaN km=10.63
+[11-27 23:19:50] gps rejected: acc=137m jitter=566 badacc=2 jump=0 ok=2056
+[11-28 16:09:02] boot -> service start
+[11-28 16:09:02] build v1.0.69
+[11-28 16:09:02] gap since last run: 966 min (odometer may be short)
+[11-28 16:09:03] gps rejected: acc=4m jitter=0 badacc=0 jump=0 ok=0
+[11-28 16:09:06] soc: window fresh; hold 90 (samples=2)
+[11-28 16:09:16] ODO_SCALE sample rejected: dash +24.00 vs app +10.74 -> ratio 2.2350 implausible (scale stays 1.0760)
+[11-28 16:09:16] trip set 23.99km <- 10.74km (odometer align; anchor shift +13.25)
+[11-28 16:10:04] gps rejected: acc=4m jitter=13 badacc=0 jump=0 ok=48
+[11-28 16:15:32] SOC 90 -> 88  vm=76.32 rv=75.07 sag=3.25 thr=2.41 spd=22 km=27.15
+[11-28 16:20:45] SOC 88 -> 86  vm=76.32 rv=73.00 sag=1.74 thr=2.09 spd=12 km=29.29
+[11-28 16:23:00] gps rejected: acc=4m jitter=16 badacc=0 jump=0 ok=820
+[11-28 16:23:21] SOC 86 -> 84  vm=74.37 rv=73.88 sag=0.00 thr=0.76 spd=0 km=30.20
+[11-28 16:23:22] SOC 84 -> 81  vm=74.24 rv=73.88 sag=0.00 thr=0.76 spd=0 km=30.20
+[11-28 16:23:23] SOC 81 -> 79  vm=73.90 rv=73.90 sag=0.00 thr=0.76 spd=0 km=30.20
+[11-28 16:23:26] SOC 79 -> 80  vm=73.90 rv=74.44 sag=1.25 thr=1.73 spd=0 km=30.20
+[11-28 16:23:28] SOC 80 -> 81  vm=73.88 rv=73.80 sag=0.19 thr=0.76 spd=2 km=30.20
+[11-28 16:23:29] SOC 81 -> 79  vm=73.88 rv=73.80 sag=0.05 thr=0.76 spd=1 km=30.20
+[11-28 16:23:43] SOC 79 -> 80  vm=73.87 rv=73.95 sag=1.59 thr=1.98 spd=0 km=30.20
+[11-28 16:23:45] SOC 80 -> 81  vm=73.85 rv=75.04 sag=1.13 thr=1.63 spd=0 km=30.20
+[11-28 16:26:49] gps rejected: acc=4m jitter=60 badacc=0 jump=0 ok=1004
+[11-28 16:27:09] SOC 81 -> 83  vm=76.96 rv=75.99 sag=0.00 thr=0.76 spd=0 km=31.87
+[11-28 16:27:10] SOC 83 -> 86  vm=76.96 rv=75.99 sag=0.00 thr=0.76 spd=0 km=31.87
+[11-28 16:29:03] SOC 86 -> 83  vm=72.95 rv=69.82 sag=5.22 thr=3.48 spd=33 km=32.93
+[11-28 16:32:55] gps rejected: acc=4m jitter=83 badacc=0 jump=0 ok=1347
+[11-28 16:33:34] SOC 83 -> 81  vm=74.62 rv=71.74 sag=3.18 thr=2.47 spd=22 km=35.08
+[11-28 16:37:22] SOC 81 -> 79  vm=72.48 rv=69.98 sag=5.31 thr=3.55 spd=35 km=37.23
+[11-28 16:40:11] gps rejected: acc=4m jitter=97 badacc=0 jump=0 ok=1768
+[11-28 16:40:32] SOC 79 -> 77  vm=71.97 rv=71.64 sag=0.00 thr=0.76 spd=0 km=38.80
+[11-28 16:40:33] SOC 77 -> 75  vm=71.86 rv=71.64 sag=0.00 thr=0.76 spd=0 km=38.80
+[11-28 16:40:34] SOC 75 -> 73  vm=71.67 rv=71.67 sag=0.00 thr=0.76 spd=0 km=38.80
+[11-28 16:40:36] SOC 73 -> 74  vm=71.66 rv=71.54 sag=0.21 thr=0.76 spd=3 km=38.80
+[11-28 16:40:40] SOC 74 -> 75  vm=71.64 rv=69.07 sag=1.20 thr=1.69 spd=2 km=38.80
+[11-28 16:41:31] gps rejected: acc=4m jitter=126 badacc=0 jump=0 ok=1819
+[11-28 16:42:32] gps rejected: acc=4m jitter=131 badacc=0 jump=0 ok=1873
+[11-28 16:45:18] gps rejected: acc=4m jitter=151 badacc=0 jump=0 ok=2019
+[11-28 16:45:38] SOC 75 -> 73  vm=71.57 rv=71.57 sag=0.00 thr=0.76 spd=0 km=39.69
+[11-28 16:45:39] SOC 73 -> 71  vm=71.57 rv=71.57 sag=0.00 thr=0.76 spd=0 km=39.69
+[11-28 16:45:40] SOC 71 -> 69  vm=71.57 rv=71.59 sag=0.00 thr=0.76 spd=0 km=39.69
+[11-28 16:46:15] SOC 69 -> 70  vm=71.64 rv=66.37 sag=1.69 thr=2.05 spd=0 km=39.69
+[11-28 16:46:16] SOC 70 -> 71  vm=71.64 rv=72.16 sag=1.61 thr=1.99 spd=7 km=39.69
+[11-28 16:50:26] gps rejected: acc=4m jitter=208 badacc=0 jump=0 ok=2268
+[11-28 16:50:47] SOC 71 -> 69  vm=71.51 rv=71.51 sag=0.00 thr=0.76 spd=0 km=40.99
+[11-28 16:50:48] SOC 69 -> 67  vm=71.51 rv=71.51 sag=0.00 thr=0.76 spd=0 km=40.99
+[11-28 16:50:49] SOC 67 -> 65  vm=71.51 rv=71.51 sag=0.00 thr=0.76 spd=0 km=40.99
+[11-28 16:51:27] gps rejected: acc=4m jitter=269 badacc=0 jump=0 ok=2268
+[11-28 16:51:48] SOC 65 -> 63  vm=71.62 rv=71.67 sag=0.00 thr=0.76 spd=0 km=40.99
+[11-28 16:51:49] SOC 63 -> 61  vm=71.62 rv=71.67 sag=0.00 thr=0.76 spd=0 km=40.99
+[11-28 16:52:27] rest cal #1 @120s parked
+[11-28 16:52:27] soc anchored at rest v=74.3 soc=15 km=40.99
+[11-28 16:52:27] SOC 61 -> 59  vm=74.26 rv=74.28 sag=0.00 thr=0.76 spd=0 km=40.99
+[11-28 16:52:28] gps rejected: acc=4m jitter=270 badacc=0 jump=0 ok=2268
+[11-28 16:52:28] SOC 59 -> 57  vm=74.26 rv=74.31 sag=0.00 thr=0.76 spd=0 km=40.99
+[11-28 16:52:29] SOC 57 -> 55  vm=74.26 rv=74.28 sag=0.00 thr=0.76 spd=0 km=40.99
+[11-28 16:52:31] SOC 55 -> 57  vm=74.26 rv=74.28 sag=0.00 thr=0.76 spd=0 km=40.99
+[11-28 16:52:32] SOC 57 -> 59  vm=74.26 rv=74.28 sag=0.00 thr=0.76 spd=0 km=40.99
+[11-28 16:52:33] SOC 59 -> 61  vm=74.26 rv=74.28 sag=0.00 thr=0.76 spd=0 km=40.99
+[11-28 16:52:34] SOC 61 -> 63  vm=74.26 rv=74.31 sag=0.00 thr=0.76 spd=0 km=40.99
+[11-28 16:52:35] SOC 63 -> 65  vm=74.26 rv=74.28 sag=0.00 thr=0.76 spd=0 km=40.99
+[11-28 16:52:36] SOC 65 -> 67  vm=74.26 rv=74.28 sag=0.00 thr=0.76 spd=0 km=40.99
+[11-28 16:52:37] SOC 67 -> 69  vm=74.26 rv=74.31 sag=0.00 thr=0.76 spd=0 km=40.99
+[11-28 16:52:38] SOC 69 -> 71  vm=74.26 rv=74.31 sag=0.00 thr=0.76 spd=0 km=40.99
+[11-28 16:53:31] gps rejected: acc=4m jitter=270 badacc=0 jump=0 ok=2268
+[11-28 16:54:28] SOC 71 -> 69  vm=72.28 rv=74.26 sag=0.00 thr=0.76 spd=0 km=41.01
+[11-28 16:54:29] SOC 69 -> 67  vm=72.28 rv=74.28 sag=0.00 thr=0.76 spd=0 km=41.01
+[11-28 16:54:32] gps rejected: acc=4m jitter=292 badacc=0 jump=0 ok=2278
+[11-28 16:54:48] SOC 67 -> 69  vm=74.26 rv=74.31 sag=0.00 thr=0.76 spd=0 km=41.01
+[11-28 16:54:49] SOC 69 -> 71  vm=74.26 rv=74.31 sag=0.00 thr=0.76 spd=0 km=41.01
+[11-28 16:55:35] gps rejected: acc=4m jitter=329 badacc=0 jump=0 ok=2283
+[11-28 16:56:19] SOC 71 -> 69  vm=71.72 rv=71.64 sag=0.00 thr=0.76 spd=0 km=41.06
+[11-28 17:04:22] gps rejected: acc=4m jitter=358 badacc=0 jump=0 ok=2780
+[11-28 17:04:42] SOC 69 -> 67  vm=73.13 rv=73.23 sag=0.00 thr=0.76 spd=0 km=44.50
+[11-28 17:06:27] gps rejected: acc=4m jitter=375 badacc=0 jump=0 ok=2884
+[11-28 17:07:50] gps rejected: acc=4m jitter=407 badacc=0 jump=0 ok=2934
+[11-28 17:12:22] gps rejected: acc=4m jitter=426 badacc=0 jump=0 ok=3187
+[11-28 17:13:44] gps rejected: acc=4m jitter=440 badacc=0 jump=0 ok=3254
+[11-28 17:14:05] SOC 67 -> 65  vm=73.35 rv=72.97 sag=0.00 thr=0.76 spd=0 km=46.70
+[11-28 17:14:11] SOC 65 -> 63  vm=73.13 rv=73.13 sag=0.00 thr=0.76 spd=0 km=46.70
+[11-28 17:14:13] SOC 63 -> 61  vm=73.13 rv=73.02 sag=0.00 thr=0.76 spd=0 km=46.70
+[11-28 17:14:20] SOC 61 -> 62  vm=73.10 rv=73.10 sag=0.23 thr=NaN spd=3 km=46.70
+[11-28 17:14:45] gps rejected: acc=4m jitter=478 badacc=0 jump=0 ok=3257
+[11-28 17:15:47] gps rejected: acc=4m jitter=478 badacc=0 jump=0 ok=3257
+[11-28 17:16:40] rest cal #1 @124s parked
+[11-28 17:16:40] soc anchored at rest v=73.1 soc=59 km=46.71
+[11-28 17:16:50] gps rejected: acc=4m jitter=478 badacc=0 jump=0 ok=3257
+[11-28 17:17:53] gps rejected: acc=4m jitter=478 badacc=0 jump=0 ok=3257
+[11-28 19:56:36] boot -> service start
+[11-28 19:56:36] build v1.0.69
+[11-28 19:56:36] gap since last run: 158 min (odometer may be short)
+[11-28 19:56:36] restored last soc=65 (2h ago)
+[11-28 19:56:37] gps rejected: acc=4m jitter=0 badacc=0 jump=0 ok=0
+[11-28 19:56:39] soc: window fresh; hold 66 (samples=2)
+[11-28 19:57:03] SOC 65 -> 63  vm=68.78 rv=68.68 sag=0.00 thr=0.76 spd=0 km=46.71
+[11-28 19:57:04] SOC 63 -> 61  vm=68.78 rv=68.68 sag=0.00 thr=0.76 spd=0 km=46.71
+[11-28 19:57:37] ODO_SCALE sample rejected: dash +42.00 vs app +22.86 -> ratio 1.8372 implausible (scale stays 1.0760)
+[11-28 19:57:37] trip set 65.96km <- 46.85km (odometer align; anchor shift +19.12)
+[11-28 20:04:11] gps rejected: acc=4m jitter=29 badacc=0 jump=0 ok=423
+[11-28 20:05:12] gps rejected: acc=10m jitter=51 badacc=0 jump=0 ok=429
+[11-29 14:19:12] boot -> service start
+[11-29 14:19:12] build v1.0.69
+[11-29 14:19:12] soc anchor older than 18h; cleared
+[11-29 14:19:12] gap since last run: 1093 min (odometer may be short)
+[11-29 14:19:14] soc: window fresh; hold 100 (samples=1)
+[11-29 14:19:16] soc bootstrap v=78.8(peak 78.8) soc=100 km=68.74 (temp anchor; will re-calibrate at rest)
+[11-29 14:19:22] boot full charge: trip reset (68.74 km folded into odo accum 695.78)
+[11-29 14:19:22] full anchor @ 81.2V / 0.0km
+[11-29 14:19:25] gps rejected: acc=6m jitter=0 badacc=0 jump=0 ok=0
+[11-29 14:19:47] trip set 0.22km <- 0.00km (odometer align; anchor shift +0.22)
+[11-29 14:20:26] gps rejected: acc=6m jitter=28 badacc=0 jump=0 ok=31
+[11-29 14:23:08] gps rejected: acc=4m jitter=30 badacc=0 jump=0 ok=189
+[11-29 14:24:50] gps rejected: acc=4m jitter=30 badacc=0 jump=0 ok=290
+[11-29 14:25:11] SOC 100 -> 98  vm=77.64 rv=77.80 sag=0.00 thr=0.76 spd=0 km=2.21
+[11-29 14:25:12] SOC 98 -> 96  vm=77.67 rv=77.83 sag=0.00 thr=0.76 spd=0 km=2.21
+[11-29 14:28:02] gps rejected: acc=4m jitter=59 badacc=0 jump=0 ok=453
+[11-29 14:28:22] SOC 96 -> 94  vm=77.30 rv=77.46 sag=0.00 thr=0.76 spd=0 km=3.39
+[11-29 14:29:03] gps rejected: acc=4m jitter=120 badacc=0 jump=0 ok=453
+[11-29 14:29:35] SOC 94 -> 96  vm=77.75 rv=77.51 sag=0.00 thr=0.76 spd=0 km=3.39
+[11-29 14:30:29] gps rejected: acc=4m jitter=120 badacc=0 jump=0 ok=499
+[11-29 14:32:52] SOC 96 -> 94  vm=75.21 rv=73.26 sag=3.15 thr=2.49 spd=22 km=4.49
+[11-29 14:35:04] gps rejected: acc=13m jitter=120 badacc=0 jump=1 ok=710
+[11-29 14:36:53] gps rejected: acc=54m jitter=120 badacc=1 jump=1 ok=818
+[11-29 14:37:16] SOC 94 -> 92  vm=74.18 rv=71.07 sag=3.05 thr=3.06 spd=NaN km=6.71
+[11-29 14:38:25] gps rejected: acc=5m jitter=120 badacc=9 jump=2 ok=851
+[11-29 14:41:07] SOC 92 -> 90  vm=76.30 rv=76.07 sag=5.26 thr=0.76 spd=34 km=8.91
+[11-29 14:44:53] SOC 90 -> 88  vm=72.92 rv=72.73 sag=4.92 thr=2.77 spd=30 km=11.11
+[11-29 14:48:39] SOC 88 -> 86  vm=74.58 rv=70.11 sag=5.09 thr=3.27 spd=31 km=13.31
+[11-29 14:49:22] gps rejected: acc=4m jitter=121 badacc=9 jump=2 ok=1507
+[11-29 14:49:58] SOC 86 -> 84  vm=75.47 rv=75.60 sag=0.00 thr=0.76 spd=0 km=13.59
+[11-29 14:50:23] gps rejected: acc=4m jitter=167 badacc=9 jump=2 ok=1518
+[11-29 14:51:24] gps rejected: acc=4m jitter=167 badacc=9 jump=2 ok=1518
+[11-29 14:51:38] rest cal #1 @120s parked
+[11-29 14:51:38] soc anchor nudge+0 v=75.5 socV=61 socKm=84 km=13.59 rejects=1
+[11-29 14:52:25] gps rejected: acc=4m jitter=167 badacc=9 jump=2 ok=1518
+[11-29 14:53:28] gps rejected: acc=4m jitter=167 badacc=9 jump=2 ok=1518
+[11-29 14:54:31] gps rejected: acc=4m jitter=167 badacc=9 jump=2 ok=1518
+[11-29 14:54:40] rest cal #2 @302s parked
+[11-29 14:54:40] soc anchored at rest v=75.5 soc=61 km=13.59
+[11-29 14:55:34] gps rejected: acc=4m jitter=167 badacc=9 jump=2 ok=1518
+[11-29 14:56:37] gps rejected: acc=4m jitter=167 badacc=9 jump=2 ok=1518
+[11-29 14:57:40] gps rejected: acc=4m jitter=167 badacc=9 jump=2 ok=1518
+[11-29 14:57:41] rest cal #3 @483s parked
+[11-29 14:57:41] soc stale rest 75.5V -> 84% > ledger 61%; ignore
+[11-29 14:58:43] gps rejected: acc=10m jitter=167 badacc=9 jump=2 ok=1518
+[11-29 14:59:46] gps rejected: acc=4m jitter=167 badacc=9 jump=2 ok=1518
+[11-29 15:00:49] gps rejected: acc=4m jitter=167 badacc=9 jump=2 ok=1518
+[11-29 15:01:52] gps rejected: acc=4m jitter=167 badacc=9 jump=2 ok=1518
+[11-29 15:02:55] gps rejected: acc=4m jitter=167 badacc=9 jump=2 ok=1518
+[11-29 15:03:58] gps rejected: acc=4m jitter=167 badacc=9 jump=2 ok=1518
+[11-29 15:05:01] gps rejected: acc=4m jitter=167 badacc=9 jump=2 ok=1518
+[11-29 15:06:04] gps rejected: acc=4m jitter=167 badacc=9 jump=2 ok=1518
+[11-29 15:07:07] gps rejected: acc=10m jitter=167 badacc=9 jump=2 ok=1518
+[11-29 15:08:10] gps rejected: acc=10m jitter=167 badacc=9 jump=2 ok=1518
+[11-29 18:54:47] boot -> service start
+[11-29 18:54:47] build v1.0.69
+[11-29 18:54:47] gap since last run: 226 min (odometer may be short)
+[11-29 18:54:47] restored last soc=84 (4h ago)
+[11-29 18:55:01] ODO_SCALE sample rejected: dash +33.00 vs app +13.37 -> ratio 2.4680 implausible (scale stays 1.0760)
+[11-29 18:55:01] trip set 33.22km <- 13.59km (odometer align; anchor shift +19.63)
+[11-29 18:55:51] gps rejected: acc=59m jitter=0 badacc=0 jump=0 ok=0
+[11-29 18:56:52] gps rejected: acc=11m jitter=0 badacc=0 jump=0 ok=0
+[11-29 18:57:51] rest cal #1 @120s parked
+[11-29 18:57:51] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-29 18:57:53] gps rejected: acc=31m jitter=0 badacc=0 jump=0 ok=0
+[11-29 18:58:54] gps rejected: acc=25m jitter=0 badacc=0 jump=0 ok=1
+[11-29 18:59:58] gps rejected: acc=23m jitter=5 badacc=0 jump=0 ok=15
+[11-29 19:00:59] gps rejected: acc=18m jitter=9 badacc=0 jump=0 ok=17
+[11-29 19:02:00] gps rejected: acc=92m jitter=9 badacc=0 jump=0 ok=17
+[11-29 19:02:09] rest cal #1 @122s parked
+[11-29 19:02:09] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-29 19:03:03] gps rejected: acc=16m jitter=9 badacc=0 jump=0 ok=17
+[11-29 19:04:06] gps rejected: acc=13m jitter=9 badacc=0 jump=0 ok=17
+[11-29 19:05:09] gps rejected: acc=10m jitter=9 badacc=0 jump=0 ok=17
+[11-29 19:05:11] rest cal #2 @304s parked
+[11-29 19:05:11] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-29 19:06:12] gps rejected: acc=11m jitter=9 badacc=0 jump=0 ok=17
+[11-29 19:07:15] gps rejected: acc=10m jitter=9 badacc=0 jump=0 ok=17
+[11-29 19:08:14] rest cal #3 @487s parked
+[11-29 19:08:14] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-29 19:08:18] gps rejected: acc=10m jitter=9 badacc=0 jump=0 ok=17
+[11-29 19:09:21] gps rejected: acc=11m jitter=9 badacc=0 jump=0 ok=17
+[11-29 19:10:24] gps rejected: acc=13m jitter=9 badacc=0 jump=0 ok=17
+[11-29 19:11:27] gps rejected: acc=12m jitter=9 badacc=0 jump=0 ok=17
+[11-29 19:12:30] gps rejected: acc=14m jitter=9 badacc=0 jump=0 ok=17
+[11-29 19:13:33] gps rejected: acc=12m jitter=9 badacc=0 jump=0 ok=17
+[11-29 19:14:36] gps rejected: acc=11m jitter=9 badacc=0 jump=0 ok=17
+[11-29 19:15:39] gps rejected: acc=12m jitter=9 badacc=0 jump=0 ok=17
+[11-29 19:16:42] gps rejected: acc=11m jitter=9 badacc=0 jump=0 ok=17
+[11-29 19:17:45] gps rejected: acc=16m jitter=9 badacc=0 jump=0 ok=17
+[11-29 19:18:46] gps rejected: acc=14m jitter=9 badacc=0 jump=0 ok=17
+[11-29 19:19:48] gps rejected: acc=13m jitter=9 badacc=0 jump=0 ok=17
+[11-29 19:19:59] rest cal #1 @124s parked
+[11-29 19:19:59] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-29 19:20:51] gps rejected: acc=16m jitter=9 badacc=0 jump=0 ok=17
+[11-29 19:21:54] gps rejected: acc=14m jitter=9 badacc=0 jump=0 ok=17
+[11-29 19:22:57] gps rejected: acc=22m jitter=9 badacc=0 jump=0 ok=17
+[11-29 19:22:59] rest cal #2 @304s parked
+[11-29 19:22:59] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-29 19:23:59] gps rejected: acc=13m jitter=9 badacc=0 jump=0 ok=17
+[11-29 19:25:02] gps rejected: acc=14m jitter=9 badacc=0 jump=0 ok=17
+[11-29 19:26:00] rest cal #3 @485s parked
+[11-29 19:26:00] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-29 19:26:05] gps rejected: acc=11m jitter=9 badacc=0 jump=0 ok=17
+[11-29 19:27:08] gps rejected: acc=26m jitter=9 badacc=0 jump=0 ok=17
+[11-29 19:28:11] gps rejected: acc=15m jitter=9 badacc=0 jump=0 ok=17
+[11-29 19:29:14] gps rejected: acc=14m jitter=9 badacc=0 jump=0 ok=17
+[11-29 19:30:17] gps rejected: acc=14m jitter=9 badacc=0 jump=0 ok=17
+[11-29 19:31:20] gps rejected: acc=17m jitter=9 badacc=0 jump=0 ok=17
+[11-29 19:32:23] gps rejected: acc=16m jitter=9 badacc=0 jump=0 ok=17
+[11-29 19:33:26] gps rejected: acc=134m jitter=9 badacc=0 jump=0 ok=17
+[11-29 19:34:29] gps rejected: acc=29m jitter=9 badacc=0 jump=0 ok=17
+[11-29 19:46:09] gps rejected: acc=15m jitter=10 badacc=3 jump=0 ok=20
+[11-29 19:47:10] gps rejected: acc=16m jitter=18 badacc=3 jump=0 ok=36
+[11-29 19:48:13] gps rejected: acc=28m jitter=18 badacc=3 jump=0 ok=36
+[11-29 19:48:53] rest cal #1 @120s parked
+[11-29 19:48:53] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-29 19:49:16] gps rejected: acc=42m jitter=18 badacc=3 jump=0 ok=36
+[11-29 19:50:19] gps rejected: acc=23m jitter=18 badacc=3 jump=0 ok=36
+[11-29 19:51:20] gps rejected: acc=38m jitter=18 badacc=4 jump=0 ok=36
+[11-29 19:52:21] gps rejected: acc=98m jitter=18 badacc=5 jump=0 ok=36
+[11-29 19:53:22] gps rejected: acc=47m jitter=18 badacc=7 jump=0 ok=36
+[11-29 19:54:23] gps rejected: acc=32m jitter=18 badacc=8 jump=0 ok=36
+[11-29 19:55:24] gps rejected: acc=40m jitter=18 badacc=9 jump=0 ok=36
+[11-29 19:56:27] gps rejected: acc=39m jitter=18 badacc=9 jump=0 ok=36
+[11-29 19:56:46] rest cal #1 @120s parked
+[11-29 19:56:46] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-29 19:57:30] gps rejected: acc=87m jitter=18 badacc=9 jump=0 ok=36
+[11-29 19:58:33] gps rejected: acc=167m jitter=18 badacc=9 jump=0 ok=36
+[11-29 19:59:37] gps rejected: acc=182m jitter=18 badacc=9 jump=0 ok=36
+[11-29 19:59:47] rest cal #2 @301s parked
+[11-29 19:59:47] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-29 20:00:40] gps rejected: acc=125m jitter=18 badacc=9 jump=0 ok=36
+[11-29 20:01:43] gps rejected: acc=22m jitter=18 badacc=9 jump=0 ok=36
+[11-29 20:02:46] gps rejected: acc=128m jitter=18 badacc=9 jump=0 ok=36
+[11-29 20:03:47] gps rejected: acc=119m jitter=18 badacc=9 jump=0 ok=36
+[11-29 20:04:48] rest cal #1 @120s parked
+[11-29 20:04:48] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-29 20:04:50] gps rejected: acc=79m jitter=18 badacc=9 jump=0 ok=36
+[11-29 20:05:53] gps rejected: acc=29m jitter=18 badacc=9 jump=0 ok=36
+[11-29 20:06:56] gps rejected: acc=16m jitter=18 badacc=9 jump=0 ok=36
+[11-29 20:07:48] rest cal #2 @300s parked
+[11-29 20:07:48] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-29 20:07:59] gps rejected: acc=45m jitter=18 badacc=9 jump=0 ok=36
+[11-29 20:09:02] gps rejected: acc=70m jitter=18 badacc=9 jump=0 ok=36
+[11-29 20:10:05] gps rejected: acc=33m jitter=18 badacc=9 jump=0 ok=36
+[11-29 20:10:49] rest cal #3 @481s parked
+[11-29 20:10:49] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-29 20:11:08] gps rejected: acc=117m jitter=18 badacc=9 jump=0 ok=36
+[11-29 20:12:11] gps rejected: acc=43m jitter=18 badacc=9 jump=0 ok=36
+[11-29 20:13:14] gps rejected: acc=38m jitter=18 badacc=9 jump=0 ok=36
+[11-29 20:14:17] gps rejected: acc=146m jitter=18 badacc=9 jump=0 ok=36
+[11-29 20:15:20] gps rejected: acc=80m jitter=18 badacc=9 jump=0 ok=36
+[11-29 20:16:23] gps rejected: acc=178m jitter=18 badacc=9 jump=0 ok=36
+[11-29 20:17:26] gps rejected: acc=98m jitter=18 badacc=9 jump=0 ok=36
+[11-29 20:18:29] gps rejected: acc=51m jitter=18 badacc=9 jump=0 ok=36
+[11-29 20:19:32] gps rejected: acc=13m jitter=18 badacc=9 jump=0 ok=36
+[11-29 20:20:35] gps rejected: acc=15m jitter=18 badacc=9 jump=0 ok=36
+[11-29 20:22:08] gps rejected: acc=18m jitter=18 badacc=9 jump=0 ok=36
+[11-29 20:23:12] gps rejected: acc=12m jitter=21 badacc=9 jump=1 ok=40
+[11-29 20:24:13] gps rejected: acc=14m jitter=31 badacc=9 jump=1 ok=63
+[11-29 20:25:17] gps rejected: acc=12m jitter=31 badacc=9 jump=1 ok=64
+[11-29 20:26:18] gps rejected: acc=12m jitter=31 badacc=9 jump=1 ok=73
+[11-29 20:27:20] gps rejected: acc=11m jitter=31 badacc=9 jump=1 ok=73
+[11-29 20:27:39] rest cal #1 @120s parked
+[11-29 20:27:39] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-29 20:28:21] gps rejected: acc=26m jitter=33 badacc=9 jump=1 ok=74
+[11-29 20:29:22] gps rejected: acc=18m jitter=39 badacc=24 jump=2 ok=100
+[11-29 20:31:48] gps rejected: acc=22m jitter=54 badacc=24 jump=2 ok=102
+[11-29 20:33:22] gps rejected: acc=47m jitter=67 badacc=27 jump=4 ok=116
+[11-29 20:34:33] gps rejected: acc=49m jitter=72 badacc=29 jump=8 ok=136
+[11-29 20:35:59] gps rejected: acc=50m jitter=75 badacc=33 jump=10 ok=147
+[11-29 20:37:00] gps rejected: acc=14m jitter=79 badacc=46 jump=11 ok=169
+[11-29 20:38:01] gps rejected: acc=14m jitter=80 badacc=46 jump=11 ok=170
+[11-29 20:39:04] gps rejected: acc=20m jitter=80 badacc=46 jump=11 ok=170
+[11-29 20:39:39] rest cal #1 @121s parked
+[11-29 20:39:39] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-29 20:40:07] gps rejected: acc=12m jitter=80 badacc=46 jump=11 ok=170
+[11-29 20:41:08] gps rejected: acc=13m jitter=80 badacc=46 jump=11 ok=170
+[11-29 20:42:09] gps rejected: acc=25m jitter=92 badacc=46 jump=11 ok=181
+[11-29 20:43:10] gps rejected: acc=13m jitter=95 badacc=46 jump=11 ok=191
+[11-29 20:44:13] gps rejected: acc=10m jitter=95 badacc=46 jump=11 ok=191
+[11-29 20:44:29] rest cal #1 @120s parked
+[11-29 20:44:29] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-29 20:45:16] gps rejected: acc=11m jitter=95 badacc=46 jump=11 ok=191
+[11-29 20:46:19] gps rejected: acc=12m jitter=95 badacc=46 jump=11 ok=191
+[11-29 20:47:22] gps rejected: acc=11m jitter=95 badacc=46 jump=11 ok=191
+[11-29 20:47:29] rest cal #2 @300s parked
+[11-29 20:47:29] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-29 20:48:25] gps rejected: acc=10m jitter=95 badacc=46 jump=11 ok=191
+[11-29 20:49:28] gps rejected: acc=10m jitter=95 badacc=46 jump=11 ok=191
+[11-29 20:50:30] rest cal #3 @481s parked
+[11-29 20:50:30] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-29 20:50:31] gps rejected: acc=11m jitter=95 badacc=46 jump=11 ok=191
+[11-29 20:51:34] gps rejected: acc=10m jitter=95 badacc=46 jump=11 ok=191
+[11-29 20:52:37] gps rejected: acc=10m jitter=95 badacc=46 jump=11 ok=191
+[11-29 20:53:40] gps rejected: acc=10m jitter=95 badacc=46 jump=11 ok=191
+[11-29 20:54:43] gps rejected: acc=12m jitter=95 badacc=46 jump=11 ok=191
+[11-29 20:55:46] gps rejected: acc=24m jitter=95 badacc=46 jump=11 ok=191
+[11-29 20:56:49] gps rejected: acc=13m jitter=95 badacc=46 jump=11 ok=191
+[11-29 20:57:52] gps rejected: acc=11m jitter=95 badacc=46 jump=11 ok=191
+[11-29 20:58:55] gps rejected: acc=10m jitter=95 badacc=46 jump=11 ok=191
+[11-29 20:59:58] gps rejected: acc=13m jitter=95 badacc=46 jump=11 ok=191
+[11-29 21:01:01] gps rejected: acc=12m jitter=95 badacc=46 jump=11 ok=191
+[11-29 21:02:04] gps rejected: acc=36m jitter=95 badacc=46 jump=11 ok=191
+[11-29 21:03:07] gps rejected: acc=11m jitter=95 badacc=46 jump=11 ok=191
+[11-29 21:04:10] gps rejected: acc=10m jitter=95 badacc=46 jump=11 ok=191
+[11-29 21:05:13] gps rejected: acc=11m jitter=95 badacc=46 jump=11 ok=191
+[11-29 21:06:16] gps rejected: acc=10m jitter=95 badacc=46 jump=11 ok=191
+[11-29 21:07:19] gps rejected: acc=11m jitter=95 badacc=46 jump=11 ok=191
+[11-29 21:08:22] gps rejected: acc=12m jitter=95 badacc=46 jump=11 ok=191
+[11-29 21:09:25] gps rejected: acc=12m jitter=95 badacc=46 jump=11 ok=191
+[11-29 21:10:28] gps rejected: acc=10m jitter=95 badacc=46 jump=11 ok=191
+[11-29 21:11:31] gps rejected: acc=10m jitter=95 badacc=46 jump=11 ok=191
+[11-29 21:12:34] gps rejected: acc=10m jitter=95 badacc=46 jump=11 ok=191
+[11-29 21:13:37] gps rejected: acc=10m jitter=95 badacc=46 jump=11 ok=191
+[11-29 21:14:40] gps rejected: acc=11m jitter=95 badacc=46 jump=11 ok=191
+[11-29 21:15:43] gps rejected: acc=11m jitter=95 badacc=46 jump=11 ok=191
+[11-29 21:16:46] gps rejected: acc=13m jitter=95 badacc=46 jump=11 ok=191
+[11-29 21:17:49] gps rejected: acc=34m jitter=95 badacc=46 jump=11 ok=191
+[11-29 21:18:52] gps rejected: acc=83m jitter=95 badacc=46 jump=11 ok=191
+[11-29 21:19:53] gps rejected: acc=91m jitter=95 badacc=46 jump=11 ok=191
+[11-29 21:20:54] gps rejected: acc=137m jitter=95 badacc=46 jump=11 ok=191
+[11-29 21:21:07] rest cal #1 @120s parked
+[11-29 21:21:07] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-29 21:21:57] gps rejected: acc=45m jitter=95 badacc=46 jump=11 ok=191
+[11-29 21:23:00] gps rejected: acc=143m jitter=95 badacc=46 jump=11 ok=191
+[11-29 21:24:03] gps rejected: acc=15m jitter=95 badacc=46 jump=11 ok=191
+[11-29 21:24:08] rest cal #2 @301s parked
+[11-29 21:24:08] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-29 21:25:06] gps rejected: acc=60m jitter=95 badacc=46 jump=11 ok=191
+[11-29 21:26:09] gps rejected: acc=105m jitter=95 badacc=46 jump=11 ok=191
+[11-29 21:27:08] rest cal #3 @481s parked
+[11-29 21:27:08] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-29 21:27:12] gps rejected: acc=100m jitter=95 badacc=46 jump=11 ok=191
+[11-29 21:28:15] gps rejected: acc=82m jitter=95 badacc=46 jump=11 ok=191
+[11-29 21:29:18] gps rejected: acc=140m jitter=95 badacc=46 jump=11 ok=191
+[11-29 21:30:21] gps rejected: acc=58m jitter=95 badacc=46 jump=11 ok=191
+[11-29 21:31:24] gps rejected: acc=65m jitter=95 badacc=46 jump=11 ok=191
+[11-29 21:32:27] gps rejected: acc=50m jitter=95 badacc=46 jump=11 ok=191
+[11-29 21:33:30] gps rejected: acc=149m jitter=95 badacc=46 jump=11 ok=191
+[11-29 21:34:33] gps rejected: acc=164m jitter=95 badacc=46 jump=11 ok=191
+[11-29 21:35:36] gps rejected: acc=118m jitter=95 badacc=46 jump=11 ok=191
+[11-29 21:36:43] gps rejected: acc=204m jitter=95 badacc=46 jump=11 ok=191
+[11-29 21:37:44] gps rejected: acc=111m jitter=95 badacc=46 jump=11 ok=191
+[11-29 21:38:47] gps rejected: acc=83m jitter=95 badacc=46 jump=11 ok=191
+[11-29 21:39:50] gps rejected: acc=184m jitter=95 badacc=46 jump=11 ok=191
+[11-29 21:40:51] gps rejected: acc=111m jitter=95 badacc=46 jump=11 ok=191
+[11-29 21:41:52] gps rejected: acc=172m jitter=95 badacc=47 jump=11 ok=191
+[11-29 21:42:53] gps rejected: acc=167m jitter=95 badacc=49 jump=11 ok=191
+[11-29 21:43:54] gps rejected: acc=106m jitter=95 badacc=51 jump=11 ok=191
+[11-29 21:44:57] gps rejected: acc=120m jitter=95 badacc=51 jump=11 ok=191
+[11-29 21:46:05] gps rejected: acc=205m jitter=95 badacc=52 jump=11 ok=191
+[11-29 21:47:06] gps rejected: acc=14m jitter=95 badacc=53 jump=11 ok=191
+[11-29 21:48:07] gps rejected: acc=15m jitter=107 badacc=53 jump=11 ok=192
+[11-29 21:49:08] gps rejected: acc=16m jitter=139 badacc=53 jump=11 ok=197
+[11-29 21:50:09] gps rejected: acc=15m jitter=139 badacc=53 jump=11 ok=197
+[11-29 21:51:01] rest cal #1 @120s parked
+[11-29 21:51:01] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-29 21:51:12] gps rejected: acc=11m jitter=139 badacc=53 jump=11 ok=197
+[11-29 21:52:15] gps rejected: acc=13m jitter=139 badacc=53 jump=11 ok=197
+[11-29 21:53:18] gps rejected: acc=15m jitter=139 badacc=53 jump=11 ok=197
+[11-29 21:54:03] rest cal #2 @302s parked
+[11-29 21:54:03] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-29 21:54:21] gps rejected: acc=140m jitter=139 badacc=53 jump=11 ok=197
+[11-29 21:55:24] gps rejected: acc=36m jitter=139 badacc=53 jump=11 ok=197
+[11-29 21:56:27] gps rejected: acc=12m jitter=139 badacc=53 jump=11 ok=197
+[11-29 21:57:03] rest cal #3 @482s parked
+[11-29 21:57:03] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-29 21:57:30] gps rejected: acc=13m jitter=139 badacc=53 jump=11 ok=197
+[11-29 21:58:33] gps rejected: acc=16m jitter=139 badacc=53 jump=11 ok=197
+[11-29 21:59:36] gps rejected: acc=22m jitter=139 badacc=53 jump=11 ok=197
+[11-29 22:00:39] gps rejected: acc=12m jitter=139 badacc=53 jump=11 ok=197
+[11-29 22:01:42] gps rejected: acc=11m jitter=139 badacc=53 jump=11 ok=197
+[11-29 22:02:44] gps rejected: acc=15m jitter=139 badacc=53 jump=11 ok=197
+[11-29 22:03:47] gps rejected: acc=51m jitter=139 badacc=53 jump=11 ok=197
+[11-29 22:04:50] gps rejected: acc=214m jitter=139 badacc=53 jump=11 ok=197
+[11-29 22:05:51] gps rejected: acc=148m jitter=139 badacc=58 jump=11 ok=197
+[11-29 22:06:52] gps rejected: acc=142m jitter=139 badacc=60 jump=11 ok=197
+[11-29 22:07:55] gps rejected: acc=37m jitter=139 badacc=60 jump=11 ok=197
+[11-29 22:08:14] rest cal #1 @120s parked
+[11-29 22:08:14] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-29 22:08:58] gps rejected: acc=72m jitter=139 badacc=60 jump=11 ok=197
+[11-29 22:09:59] gps rejected: acc=75m jitter=139 badacc=60 jump=11 ok=197
+[11-29 22:11:02] gps rejected: acc=88m jitter=139 badacc=60 jump=11 ok=197
+[11-29 22:11:09] rest cal #1 @120s parked
+[11-29 22:11:09] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-29 22:12:05] gps rejected: acc=31m jitter=139 badacc=60 jump=11 ok=197
+[11-29 22:13:08] gps rejected: acc=67m jitter=139 badacc=60 jump=11 ok=197
+[11-29 22:14:10] rest cal #2 @301s parked
+[11-29 22:14:10] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-29 22:14:11] gps rejected: acc=69m jitter=139 badacc=60 jump=11 ok=197
+[11-29 22:15:14] gps rejected: acc=50m jitter=139 badacc=60 jump=11 ok=197
+[11-29 22:16:17] gps rejected: acc=65m jitter=139 badacc=60 jump=11 ok=197
+[11-29 22:17:10] rest cal #3 @481s parked
+[11-29 22:17:10] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-29 22:17:20] gps rejected: acc=42m jitter=139 badacc=60 jump=11 ok=197
+[11-29 22:18:23] gps rejected: acc=98m jitter=139 badacc=60 jump=11 ok=197
+[11-29 22:19:26] gps rejected: acc=37m jitter=139 badacc=60 jump=11 ok=197
+[11-29 22:20:29] gps rejected: acc=36m jitter=139 badacc=60 jump=11 ok=197
+[11-29 22:21:32] gps rejected: acc=34m jitter=139 badacc=60 jump=11 ok=197
+[11-29 22:22:35] gps rejected: acc=34m jitter=139 badacc=60 jump=11 ok=197
+[11-29 22:23:38] gps rejected: acc=23m jitter=139 badacc=60 jump=11 ok=197
+[11-29 22:24:41] gps rejected: acc=35m jitter=139 badacc=60 jump=11 ok=197
+[11-29 22:25:44] gps rejected: acc=18m jitter=139 badacc=60 jump=11 ok=197
+[11-29 22:26:47] gps rejected: acc=26m jitter=139 badacc=60 jump=11 ok=197
+[11-29 22:27:50] gps rejected: acc=72m jitter=139 badacc=60 jump=11 ok=197
+[11-29 22:28:53] gps rejected: acc=53m jitter=139 badacc=60 jump=11 ok=197
+[11-29 22:29:56] gps rejected: acc=15m jitter=139 badacc=60 jump=11 ok=197
+[11-29 22:30:59] gps rejected: acc=16m jitter=139 badacc=60 jump=11 ok=197
+[11-29 22:32:02] gps rejected: acc=15m jitter=139 badacc=60 jump=11 ok=197
+[11-29 22:33:05] gps rejected: acc=18m jitter=139 badacc=60 jump=11 ok=197
+[11-29 22:34:08] gps rejected: acc=18m jitter=139 badacc=60 jump=11 ok=197
+[11-29 22:35:11] gps rejected: acc=26m jitter=139 badacc=60 jump=11 ok=197
+[11-29 22:36:14] gps rejected: acc=15m jitter=139 badacc=60 jump=11 ok=197
+[11-29 22:37:17] gps rejected: acc=19m jitter=139 badacc=60 jump=11 ok=197
+[11-29 22:38:20] gps rejected: acc=17m jitter=139 badacc=60 jump=11 ok=197
+[11-29 22:39:23] gps rejected: acc=23m jitter=139 badacc=60 jump=11 ok=197
+[11-29 22:40:26] gps rejected: acc=15m jitter=139 badacc=60 jump=11 ok=197
+[11-29 22:41:29] gps rejected: acc=20m jitter=139 badacc=60 jump=11 ok=197
+[11-29 22:42:32] gps rejected: acc=13m jitter=139 badacc=60 jump=11 ok=197
+[11-29 22:43:35] gps rejected: acc=15m jitter=139 badacc=60 jump=11 ok=197
+[11-29 22:44:38] gps rejected: acc=24m jitter=139 badacc=60 jump=11 ok=197
+[11-29 22:45:41] gps rejected: acc=35m jitter=139 badacc=60 jump=11 ok=197
+[11-29 22:46:44] gps rejected: acc=28m jitter=139 badacc=60 jump=11 ok=197
+[11-29 22:47:47] gps rejected: acc=29m jitter=139 badacc=60 jump=11 ok=197
+[11-29 22:48:50] gps rejected: acc=19m jitter=139 badacc=60 jump=11 ok=197
+[11-29 22:49:53] gps rejected: acc=27m jitter=139 badacc=60 jump=11 ok=197
+[11-29 22:50:56] gps rejected: acc=20m jitter=139 badacc=60 jump=11 ok=197
+[11-29 22:51:59] gps rejected: acc=10m jitter=139 badacc=60 jump=11 ok=197
+[11-29 22:53:02] gps rejected: acc=13m jitter=139 badacc=60 jump=11 ok=197
+[11-29 22:54:06] gps rejected: acc=19m jitter=139 badacc=73 jump=13 ok=212
+[11-29 22:55:07] gps rejected: acc=14m jitter=152 badacc=73 jump=13 ok=228
+[11-29 22:56:08] gps rejected: acc=48m jitter=163 badacc=85 jump=14 ok=242
+[11-29 22:57:09] gps rejected: acc=10m jitter=163 badacc=94 jump=14 ok=242
+[11-29 22:58:10] gps rejected: acc=10m jitter=163 badacc=94 jump=14 ok=242
+[11-29 22:58:20] rest cal #1 @120s parked
+[11-29 22:58:20] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-29 22:59:13] gps rejected: acc=10m jitter=163 badacc=94 jump=14 ok=242
+[11-29 23:00:16] gps rejected: acc=10m jitter=163 badacc=94 jump=14 ok=242
+[11-29 23:01:19] gps rejected: acc=10m jitter=163 badacc=94 jump=14 ok=242
+[11-29 23:01:22] rest cal #2 @302s parked
+[11-29 23:01:22] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-29 23:02:22] gps rejected: acc=11m jitter=163 badacc=94 jump=14 ok=242
+[11-29 23:03:25] gps rejected: acc=11m jitter=163 badacc=94 jump=14 ok=242
+[11-29 23:04:24] rest cal #3 @484s parked
+[11-29 23:04:24] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-29 23:04:28] gps rejected: acc=11m jitter=163 badacc=94 jump=14 ok=242
+[11-29 23:05:31] gps rejected: acc=11m jitter=163 badacc=94 jump=14 ok=242
+[11-29 23:06:34] gps rejected: acc=11m jitter=163 badacc=94 jump=14 ok=242
+[11-29 23:07:37] gps rejected: acc=10m jitter=163 badacc=94 jump=14 ok=242
+[11-29 23:08:40] gps rejected: acc=11m jitter=163 badacc=94 jump=14 ok=242
+[11-29 23:09:43] gps rejected: acc=12m jitter=163 badacc=94 jump=14 ok=242
+[11-29 23:10:46] gps rejected: acc=12m jitter=163 badacc=94 jump=14 ok=242
+[11-29 23:11:49] gps rejected: acc=11m jitter=163 badacc=94 jump=14 ok=242
+[11-29 23:12:52] gps rejected: acc=16m jitter=163 badacc=94 jump=14 ok=242
+[11-29 23:13:55] gps rejected: acc=15m jitter=163 badacc=94 jump=14 ok=242
+[11-29 23:14:58] gps rejected: acc=15m jitter=163 badacc=94 jump=14 ok=242
+[11-29 23:15:59] gps rejected: acc=27m jitter=163 badacc=94 jump=14 ok=243
+[11-29 23:17:00] gps rejected: acc=26m jitter=166 badacc=94 jump=14 ok=243
+[11-29 23:17:52] rest cal #1 @120s parked
+[11-29 23:17:52] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-29 23:18:03] gps rejected: acc=20m jitter=166 badacc=94 jump=14 ok=243
+[11-29 23:19:06] gps rejected: acc=21m jitter=166 badacc=94 jump=14 ok=243
+[11-29 23:20:09] gps rejected: acc=18m jitter=166 badacc=94 jump=14 ok=243
+[11-29 23:20:52] rest cal #2 @300s parked
+[11-29 23:20:52] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-29 23:21:12] gps rejected: acc=39m jitter=166 badacc=94 jump=14 ok=243
+[11-29 23:22:15] gps rejected: acc=25m jitter=166 badacc=94 jump=14 ok=243
+[11-29 23:23:18] gps rejected: acc=18m jitter=166 badacc=94 jump=14 ok=243
+[11-29 23:23:53] rest cal #3 @481s parked
+[11-29 23:23:53] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-29 23:24:21] gps rejected: acc=25m jitter=166 badacc=94 jump=14 ok=243
+[11-29 23:25:24] gps rejected: acc=16m jitter=166 badacc=94 jump=14 ok=243
+[11-29 23:26:27] gps rejected: acc=15m jitter=166 badacc=94 jump=14 ok=243
+[11-29 23:27:30] gps rejected: acc=26m jitter=166 badacc=94 jump=14 ok=243
+[11-29 23:28:33] gps rejected: acc=20m jitter=166 badacc=94 jump=14 ok=243
+[11-29 23:29:36] gps rejected: acc=17m jitter=166 badacc=94 jump=14 ok=243
+[11-29 23:30:39] gps rejected: acc=30m jitter=166 badacc=94 jump=14 ok=243
+[11-29 23:31:40] gps rejected: acc=19m jitter=166 badacc=94 jump=14 ok=243
+[11-29 23:32:42] gps rejected: acc=22m jitter=166 badacc=94 jump=14 ok=243
+[11-29 23:33:28] rest cal #1 @120s parked
+[11-29 23:33:28] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-29 23:33:45] gps rejected: acc=29m jitter=166 badacc=94 jump=14 ok=243
+[11-29 23:34:48] gps rejected: acc=49m jitter=166 badacc=94 jump=14 ok=243
+[11-29 23:35:51] gps rejected: acc=32m jitter=166 badacc=94 jump=14 ok=243
+[11-29 23:36:30] rest cal #2 @302s parked
+[11-29 23:36:30] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-29 23:36:54] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-29 23:37:55] gps rejected: acc=10m jitter=166 badacc=94 jump=15 ok=249
+[11-29 23:38:56] rest cal #1 @120s parked
+[11-29 23:38:56] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-29 23:38:58] gps rejected: acc=10m jitter=166 badacc=94 jump=15 ok=249
+[11-29 23:40:01] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-29 23:41:04] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-29 23:41:56] rest cal #2 @300s parked
+[11-29 23:41:56] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-29 23:42:07] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-29 23:43:10] gps rejected: acc=10m jitter=166 badacc=94 jump=15 ok=249
+[11-29 23:44:13] gps rejected: acc=15m jitter=166 badacc=94 jump=15 ok=249
+[11-29 23:44:57] rest cal #3 @481s parked
+[11-29 23:44:57] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-29 23:45:16] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-29 23:46:19] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-29 23:47:22] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-29 23:48:25] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-29 23:49:28] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-29 23:50:31] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-29 23:51:34] gps rejected: acc=10m jitter=166 badacc=94 jump=15 ok=249
+[11-29 23:52:37] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-29 23:53:40] gps rejected: acc=14m jitter=166 badacc=94 jump=15 ok=249
+[11-29 23:54:43] gps rejected: acc=13m jitter=166 badacc=94 jump=15 ok=249
+[11-29 23:55:46] gps rejected: acc=13m jitter=166 badacc=94 jump=15 ok=249
+[11-29 23:56:49] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-29 23:57:52] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-29 23:58:55] gps rejected: acc=15m jitter=166 badacc=94 jump=15 ok=249
+[11-29 23:59:58] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:01:01] gps rejected: acc=13m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:02:04] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:03:07] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:04:10] gps rejected: acc=10m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:05:13] gps rejected: acc=10m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:06:16] gps rejected: acc=10m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:07:19] gps rejected: acc=10m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:08:22] gps rejected: acc=10m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:09:25] gps rejected: acc=10m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:10:28] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:11:31] gps rejected: acc=10m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:12:34] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:13:37] gps rejected: acc=10m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:14:40] gps rejected: acc=10m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:15:43] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:16:46] gps rejected: acc=10m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:17:49] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:18:52] gps rejected: acc=10m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:19:55] gps rejected: acc=10m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:20:58] gps rejected: acc=10m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:22:01] gps rejected: acc=10m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:23:04] gps rejected: acc=10m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:24:07] gps rejected: acc=10m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:25:10] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:26:13] gps rejected: acc=14m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:27:16] gps rejected: acc=10m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:28:19] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:29:22] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:30:25] gps rejected: acc=10m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:31:28] gps rejected: acc=10m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:32:31] gps rejected: acc=15m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:33:34] gps rejected: acc=14m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:34:37] gps rejected: acc=14m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:35:40] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:36:43] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:37:46] gps rejected: acc=10m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:38:49] gps rejected: acc=13m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:39:52] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:40:55] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:41:58] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:43:01] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:44:04] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:45:07] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:46:10] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:47:13] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:48:16] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:49:19] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:50:22] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:51:25] gps rejected: acc=10m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:52:28] gps rejected: acc=10m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:53:31] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:54:34] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:55:37] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:56:40] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:57:43] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:58:46] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 00:59:49] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:00:50] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:01:52] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:02:03] rest cal #1 @121s parked
+[11-30 01:02:03] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 01:02:55] gps rejected: acc=14m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:03:58] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:05:01] gps rejected: acc=13m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:05:06] rest cal #2 @304s parked
+[11-30 01:05:06] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 01:06:04] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:07:07] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:08:09] rest cal #3 @487s parked
+[11-30 01:08:09] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 01:08:10] gps rejected: acc=10m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:09:13] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:10:16] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:11:19] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:12:22] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:13:25] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:14:28] gps rejected: acc=10m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:15:31] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:16:34] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:17:37] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:18:40] gps rejected: acc=10m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:19:43] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:20:46] gps rejected: acc=13m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:21:49] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:22:52] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:23:55] gps rejected: acc=10m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:24:58] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:26:01] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:27:04] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:28:07] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:29:10] gps rejected: acc=13m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:30:13] gps rejected: acc=13m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:31:16] gps rejected: acc=13m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:32:19] gps rejected: acc=14m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:33:22] gps rejected: acc=16m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:34:25] gps rejected: acc=18m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:35:28] gps rejected: acc=14m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:36:31] gps rejected: acc=14m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:37:34] gps rejected: acc=16m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:38:37] gps rejected: acc=17m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:39:40] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:40:43] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:41:46] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:42:49] gps rejected: acc=15m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:43:52] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:44:55] gps rejected: acc=28m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:45:58] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:47:01] gps rejected: acc=13m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:48:04] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:49:07] gps rejected: acc=15m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:50:10] gps rejected: acc=13m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:51:13] gps rejected: acc=13m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:52:16] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:53:19] gps rejected: acc=13m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:54:22] gps rejected: acc=14m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:55:25] gps rejected: acc=13m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:56:28] gps rejected: acc=13m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:57:31] gps rejected: acc=14m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:58:34] gps rejected: acc=13m jitter=166 badacc=94 jump=15 ok=249
+[11-30 01:59:37] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:00:40] gps rejected: acc=13m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:01:43] gps rejected: acc=15m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:02:46] gps rejected: acc=26m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:03:49] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:04:52] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:05:55] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:06:58] gps rejected: acc=14m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:08:01] gps rejected: acc=14m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:09:04] gps rejected: acc=14m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:10:07] gps rejected: acc=13m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:11:10] gps rejected: acc=14m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:12:13] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:13:16] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:14:19] gps rejected: acc=13m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:15:22] gps rejected: acc=16m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:16:25] gps rejected: acc=22m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:17:28] gps rejected: acc=35m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:18:31] gps rejected: acc=14m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:19:34] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:20:37] gps rejected: acc=13m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:21:40] gps rejected: acc=20m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:22:43] gps rejected: acc=16m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:23:46] gps rejected: acc=28m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:24:49] gps rejected: acc=19m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:25:52] gps rejected: acc=16m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:26:55] gps rejected: acc=14m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:27:58] gps rejected: acc=15m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:29:01] gps rejected: acc=21m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:30:04] gps rejected: acc=18m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:31:07] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:32:10] gps rejected: acc=13m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:33:13] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:34:16] gps rejected: acc=16m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:35:19] gps rejected: acc=13m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:36:22] gps rejected: acc=13m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:37:25] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:38:28] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:39:31] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:40:34] gps rejected: acc=14m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:41:37] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:42:40] gps rejected: acc=21m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:43:43] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:44:46] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:45:49] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:46:52] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:47:55] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:48:58] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:50:01] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:51:04] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:52:07] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:53:10] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:54:13] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:55:16] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:56:19] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:57:22] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:58:25] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 02:59:28] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:00:31] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:01:34] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:02:37] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:03:40] gps rejected: acc=10m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:04:43] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:05:46] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:06:49] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:07:52] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:08:55] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:09:58] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:11:01] gps rejected: acc=14m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:12:04] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:13:07] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:14:10] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:15:13] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:16:16] gps rejected: acc=13m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:17:19] gps rejected: acc=14m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:18:22] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:19:25] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:20:28] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:21:31] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:22:34] gps rejected: acc=13m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:23:37] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:24:40] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:25:43] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:26:46] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:27:49] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:28:52] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:29:55] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:30:58] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:32:01] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:33:04] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:34:07] gps rejected: acc=10m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:35:10] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:36:13] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:37:16] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:38:19] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:39:22] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:40:25] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:41:28] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:42:31] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:43:34] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:44:37] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:45:40] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:46:43] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:47:46] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:48:49] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:49:52] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:50:55] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:51:58] gps rejected: acc=12m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:53:01] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:54:04] gps rejected: acc=13m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:55:07] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:56:10] gps rejected: acc=11m jitter=166 badacc=94 jump=15 ok=249
+[11-30 03:57:11] gps rejected: acc=12m jitter=176 badacc=94 jump=15 ok=250
+[11-30 03:58:14] gps rejected: acc=12m jitter=179 badacc=94 jump=15 ok=250
+[11-30 03:58:57] rest cal #1 @120s parked
+[11-30 03:58:57] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 03:59:17] gps rejected: acc=12m jitter=179 badacc=94 jump=15 ok=250
+[11-30 04:00:20] gps rejected: acc=12m jitter=179 badacc=94 jump=15 ok=250
+[11-30 04:01:23] gps rejected: acc=12m jitter=179 badacc=94 jump=15 ok=250
+[11-30 04:01:58] rest cal #2 @301s parked
+[11-30 04:01:58] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 04:02:26] gps rejected: acc=13m jitter=179 badacc=94 jump=15 ok=250
+[11-30 04:03:29] gps rejected: acc=38m jitter=179 badacc=94 jump=15 ok=250
+[11-30 04:04:32] gps rejected: acc=30m jitter=179 badacc=94 jump=15 ok=250
+[11-30 04:04:58] rest cal #3 @481s parked
+[11-30 04:04:58] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 04:05:35] gps rejected: acc=14m jitter=179 badacc=94 jump=15 ok=250
+[11-30 04:06:38] gps rejected: acc=12m jitter=179 badacc=94 jump=15 ok=250
+[11-30 04:07:41] gps rejected: acc=13m jitter=179 badacc=94 jump=15 ok=250
+[11-30 04:08:44] gps rejected: acc=13m jitter=179 badacc=94 jump=15 ok=250
+[11-30 04:09:47] gps rejected: acc=16m jitter=179 badacc=94 jump=15 ok=250
+[11-30 04:10:50] gps rejected: acc=11m jitter=179 badacc=94 jump=15 ok=250
+[11-30 04:11:53] gps rejected: acc=14m jitter=179 badacc=94 jump=15 ok=250
+[11-30 04:12:56] gps rejected: acc=12m jitter=179 badacc=94 jump=15 ok=250
+[11-30 04:13:59] gps rejected: acc=13m jitter=179 badacc=94 jump=15 ok=250
+[11-30 04:15:02] gps rejected: acc=12m jitter=179 badacc=94 jump=15 ok=250
+[11-30 04:16:05] gps rejected: acc=13m jitter=179 badacc=94 jump=15 ok=250
+[11-30 04:17:08] gps rejected: acc=13m jitter=179 badacc=94 jump=15 ok=250
+[11-30 04:18:11] gps rejected: acc=15m jitter=179 badacc=94 jump=15 ok=250
+[11-30 04:19:14] gps rejected: acc=13m jitter=179 badacc=94 jump=15 ok=250
+[11-30 04:20:17] gps rejected: acc=11m jitter=179 badacc=94 jump=15 ok=250
+[11-30 04:21:20] gps rejected: acc=11m jitter=179 badacc=94 jump=15 ok=250
+[11-30 04:22:23] gps rejected: acc=11m jitter=179 badacc=94 jump=15 ok=250
+[11-30 04:23:26] gps rejected: acc=11m jitter=179 badacc=94 jump=15 ok=250
+[11-30 04:24:29] gps rejected: acc=13m jitter=179 badacc=94 jump=15 ok=250
+[11-30 04:25:32] gps rejected: acc=11m jitter=179 badacc=94 jump=15 ok=250
+[11-30 04:26:35] gps rejected: acc=11m jitter=179 badacc=94 jump=15 ok=250
+[11-30 04:27:38] gps rejected: acc=11m jitter=179 badacc=94 jump=15 ok=250
+[11-30 04:28:41] gps rejected: acc=10m jitter=179 badacc=94 jump=15 ok=250
+[11-30 04:29:44] gps rejected: acc=10m jitter=179 badacc=94 jump=15 ok=250
+[11-30 04:30:46] gps rejected: acc=10m jitter=179 badacc=94 jump=15 ok=250
+[11-30 04:31:49] gps rejected: acc=11m jitter=179 badacc=94 jump=15 ok=250
+[11-30 04:32:52] gps rejected: acc=12m jitter=179 badacc=94 jump=15 ok=250
+[11-30 04:33:55] gps rejected: acc=11m jitter=179 badacc=94 jump=15 ok=250
+[11-30 04:34:56] gps rejected: acc=11m jitter=179 badacc=94 jump=15 ok=250
+[11-30 04:35:59] gps rejected: acc=11m jitter=179 badacc=94 jump=15 ok=250
+[11-30 04:37:02] gps rejected: acc=10m jitter=179 badacc=94 jump=15 ok=250
+[11-30 04:38:04] gps rejected: acc=11m jitter=179 badacc=94 jump=15 ok=250
+[11-30 04:39:13] gps rejected: acc=12m jitter=179 badacc=94 jump=15 ok=251
+[11-30 04:40:11] rest cal #1 @120s parked
+[11-30 04:40:11] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 04:40:14] gps rejected: acc=11m jitter=179 badacc=94 jump=15 ok=251
+[11-30 04:41:17] gps rejected: acc=11m jitter=179 badacc=94 jump=15 ok=251
+[11-30 04:42:19] gps rejected: acc=11m jitter=179 badacc=94 jump=15 ok=251
+[11-30 04:43:11] rest cal #2 @300s parked
+[11-30 04:43:11] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 04:43:20] gps rejected: acc=10m jitter=179 badacc=94 jump=15 ok=251
+[11-30 04:44:23] gps rejected: acc=10m jitter=179 badacc=94 jump=15 ok=251
+[11-30 04:45:41] gps rejected: acc=10m jitter=179 badacc=94 jump=15 ok=251
+[11-30 04:46:12] rest cal #3 @481s parked
+[11-30 04:46:12] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 04:46:43] gps rejected: acc=11m jitter=179 badacc=94 jump=15 ok=251
+[11-30 04:47:44] gps rejected: acc=11m jitter=179 badacc=94 jump=15 ok=251
+[11-30 04:48:47] gps rejected: acc=12m jitter=179 badacc=94 jump=15 ok=251
+[11-30 04:49:51] gps rejected: acc=12m jitter=179 badacc=94 jump=15 ok=251
+[11-30 04:50:54] gps rejected: acc=12m jitter=179 badacc=94 jump=15 ok=251
+[11-30 04:51:57] gps rejected: acc=12m jitter=179 badacc=94 jump=15 ok=251
+[11-30 04:53:00] gps rejected: acc=13m jitter=179 badacc=94 jump=15 ok=251
+[11-30 04:54:03] gps rejected: acc=11m jitter=179 badacc=94 jump=15 ok=251
+[11-30 04:55:06] gps rejected: acc=12m jitter=179 badacc=94 jump=15 ok=251
+[11-30 04:56:09] gps rejected: acc=12m jitter=179 badacc=94 jump=15 ok=251
+[11-30 04:57:10] gps rejected: acc=14m jitter=179 badacc=94 jump=15 ok=251
+[11-30 04:58:13] gps rejected: acc=12m jitter=179 badacc=94 jump=15 ok=251
+[11-30 04:59:15] gps rejected: acc=13m jitter=179 badacc=94 jump=15 ok=251
+[11-30 05:00:18] gps rejected: acc=12m jitter=179 badacc=94 jump=15 ok=251
+[11-30 05:01:21] gps rejected: acc=12m jitter=179 badacc=94 jump=15 ok=251
+[11-30 05:02:31] gps rejected: acc=15m jitter=179 badacc=94 jump=15 ok=251
+[11-30 05:03:34] gps rejected: acc=12m jitter=179 badacc=94 jump=15 ok=251
+[11-30 05:04:37] gps rejected: acc=17m jitter=179 badacc=94 jump=15 ok=251
+[11-30 05:05:39] gps rejected: acc=12m jitter=179 badacc=94 jump=15 ok=251
+[11-30 05:06:46] gps rejected: acc=13m jitter=179 badacc=94 jump=15 ok=251
+[11-30 05:07:47] gps rejected: acc=11m jitter=179 badacc=94 jump=15 ok=251
+[11-30 05:08:48] rest cal #1 @120s parked
+[11-30 05:08:48] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 05:08:50] gps rejected: acc=10m jitter=179 badacc=94 jump=15 ok=251
+[11-30 05:09:53] gps rejected: acc=11m jitter=179 badacc=94 jump=15 ok=251
+[11-30 05:10:55] gps rejected: acc=15m jitter=179 badacc=94 jump=15 ok=251
+[11-30 05:12:14] gps rejected: acc=13m jitter=179 badacc=94 jump=16 ok=251
+[11-30 05:13:15] gps rejected: acc=13m jitter=179 badacc=94 jump=16 ok=251
+[11-30 05:14:15] rest cal #1 @120s parked
+[11-30 05:14:15] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 05:14:17] gps rejected: acc=15m jitter=179 badacc=94 jump=16 ok=251
+[11-30 05:15:20] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=251
+[11-30 05:16:23] gps rejected: acc=10m jitter=179 badacc=94 jump=16 ok=251
+[11-30 05:17:15] rest cal #2 @300s parked
+[11-30 05:17:15] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 05:17:26] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=251
+[11-30 05:18:29] gps rejected: acc=13m jitter=179 badacc=94 jump=16 ok=251
+[11-30 05:19:32] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=251
+[11-30 05:20:15] rest cal #3 @480s parked
+[11-30 05:20:15] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 05:20:35] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=251
+[11-30 05:21:38] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=251
+[11-30 05:22:41] gps rejected: acc=13m jitter=179 badacc=94 jump=16 ok=251
+[11-30 05:23:44] gps rejected: acc=12m jitter=179 badacc=94 jump=16 ok=251
+[11-30 05:24:47] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=251
+[11-30 05:25:49] gps rejected: acc=12m jitter=179 badacc=94 jump=16 ok=251
+[11-30 05:26:52] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=251
+[11-30 05:27:55] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=251
+[11-30 05:28:59] gps rejected: acc=10m jitter=179 badacc=94 jump=16 ok=251
+[11-30 05:30:01] gps rejected: acc=10m jitter=179 badacc=94 jump=16 ok=251
+[11-30 05:31:04] gps rejected: acc=10m jitter=179 badacc=94 jump=16 ok=251
+[11-30 05:32:07] gps rejected: acc=10m jitter=179 badacc=94 jump=16 ok=251
+[11-30 05:33:10] gps rejected: acc=10m jitter=179 badacc=94 jump=16 ok=251
+[11-30 05:34:13] gps rejected: acc=10m jitter=179 badacc=94 jump=16 ok=251
+[11-30 05:35:16] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=251
+[11-30 05:36:17] gps rejected: acc=10m jitter=179 badacc=94 jump=16 ok=251
+[11-30 05:37:19] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=251
+[11-30 05:38:20] gps rejected: acc=10m jitter=179 badacc=94 jump=16 ok=251
+[11-30 05:39:23] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=251
+[11-30 05:40:26] gps rejected: acc=10m jitter=179 badacc=94 jump=16 ok=251
+[11-30 05:41:29] gps rejected: acc=10m jitter=179 badacc=94 jump=16 ok=251
+[11-30 05:42:32] gps rejected: acc=10m jitter=179 badacc=94 jump=16 ok=251
+[11-30 05:43:35] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=251
+[11-30 05:44:37] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=251
+[11-30 05:45:38] gps rejected: acc=10m jitter=179 badacc=94 jump=16 ok=251
+[11-30 05:46:41] gps rejected: acc=10m jitter=179 badacc=94 jump=16 ok=251
+[11-30 05:47:44] gps rejected: acc=10m jitter=179 badacc=94 jump=16 ok=251
+[11-30 05:48:47] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=251
+[11-30 05:49:49] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=251
+[11-30 05:50:53] gps rejected: acc=10m jitter=179 badacc=94 jump=16 ok=251
+[11-30 05:51:54] gps rejected: acc=10m jitter=179 badacc=94 jump=16 ok=251
+[11-30 05:52:57] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=251
+[11-30 05:54:00] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=251
+[11-30 05:55:03] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=251
+[11-30 05:56:06] gps rejected: acc=12m jitter=179 badacc=94 jump=16 ok=251
+[11-30 05:57:09] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=251
+[11-30 05:58:12] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=251
+[11-30 05:59:15] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:00:18] gps rejected: acc=13m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:01:21] gps rejected: acc=12m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:02:24] gps rejected: acc=13m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:03:27] gps rejected: acc=15m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:04:30] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:05:33] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:06:36] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:07:39] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:08:42] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:09:45] gps rejected: acc=10m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:10:48] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:11:51] gps rejected: acc=10m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:12:54] gps rejected: acc=12m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:13:57] gps rejected: acc=13m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:15:00] gps rejected: acc=12m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:16:03] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:17:06] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:18:09] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:19:12] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:20:15] gps rejected: acc=13m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:21:18] gps rejected: acc=13m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:22:21] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:23:24] gps rejected: acc=12m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:24:27] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:25:30] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:26:33] gps rejected: acc=10m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:27:36] gps rejected: acc=10m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:28:39] gps rejected: acc=10m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:29:42] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:30:47] gps rejected: acc=10m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:31:49] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:32:52] gps rejected: acc=10m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:33:55] gps rejected: acc=10m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:34:57] gps rejected: acc=10m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:36:00] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:37:03] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:38:06] gps rejected: acc=13m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:39:09] gps rejected: acc=10m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:40:12] gps rejected: acc=10m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:41:15] gps rejected: acc=12m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:42:18] gps rejected: acc=10m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:43:21] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:44:24] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:45:27] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:46:30] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:47:33] gps rejected: acc=12m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:48:36] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:49:39] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:50:42] gps rejected: acc=12m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:51:45] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:52:48] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:53:51] gps rejected: acc=13m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:54:54] gps rejected: acc=12m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:55:57] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:57:00] gps rejected: acc=14m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:58:01] gps rejected: acc=13m jitter=179 badacc=94 jump=16 ok=251
+[11-30 06:59:03] gps rejected: acc=12m jitter=179 badacc=94 jump=16 ok=251
+[11-30 07:00:06] gps rejected: acc=12m jitter=179 badacc=94 jump=16 ok=251
+[11-30 07:01:09] gps rejected: acc=12m jitter=179 badacc=94 jump=16 ok=251
+[11-30 07:02:12] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=251
+[11-30 07:03:14] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=251
+[11-30 07:04:17] gps rejected: acc=12m jitter=179 badacc=94 jump=16 ok=251
+[11-30 07:05:19] gps rejected: acc=16m jitter=179 badacc=94 jump=16 ok=254
+[11-30 07:06:20] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=257
+[11-30 07:07:23] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=257
+[11-30 07:07:24] rest cal #1 @120s parked
+[11-30 07:07:24] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 07:08:26] gps rejected: acc=10m jitter=179 badacc=94 jump=16 ok=257
+[11-30 07:09:29] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=257
+[11-30 07:10:25] rest cal #2 @301s parked
+[11-30 07:10:25] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 07:10:32] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=257
+[11-30 07:11:35] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=257
+[11-30 07:12:38] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=257
+[11-30 07:13:25] rest cal #3 @481s parked
+[11-30 07:13:25] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 07:13:41] gps rejected: acc=12m jitter=179 badacc=94 jump=16 ok=257
+[11-30 07:14:44] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=257
+[11-30 07:15:48] gps rejected: acc=12m jitter=179 badacc=94 jump=16 ok=257
+[11-30 07:16:50] gps rejected: acc=12m jitter=179 badacc=94 jump=16 ok=257
+[11-30 07:17:53] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=257
+[11-30 07:18:56] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=257
+[11-30 07:19:59] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=257
+[11-30 07:21:02] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=257
+[11-30 07:22:03] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=257
+[11-30 07:23:06] gps rejected: acc=10m jitter=179 badacc=94 jump=16 ok=257
+[11-30 07:24:09] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=257
+[11-30 07:25:12] gps rejected: acc=11m jitter=179 badacc=94 jump=16 ok=257
+[11-30 07:26:15] gps rejected: acc=10m jitter=179 badacc=94 jump=16 ok=257
+[11-30 07:27:18] gps rejected: acc=15m jitter=179 badacc=94 jump=16 ok=257
+[11-30 07:28:19] gps rejected: acc=60m jitter=179 badacc=94 jump=16 ok=257
+[11-30 07:29:21] gps rejected: acc=99m jitter=179 badacc=94 jump=16 ok=257
+[11-30 07:30:35] gps rejected: acc=104m jitter=179 badacc=96 jump=16 ok=257
+[11-30 07:31:36] gps rejected: acc=18m jitter=181 badacc=97 jump=16 ok=257
+[11-30 07:32:37] gps rejected: acc=75m jitter=184 badacc=110 jump=16 ok=265
+[11-30 07:33:38] gps rejected: acc=24m jitter=186 badacc=131 jump=16 ok=273
+[11-30 07:34:39] gps rejected: acc=12m jitter=196 badacc=131 jump=16 ok=296
+[11-30 07:35:42] gps rejected: acc=14m jitter=199 badacc=131 jump=16 ok=296
+[11-30 07:36:37] rest cal #1 @120s parked
+[11-30 07:36:37] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 07:36:45] gps rejected: acc=48m jitter=199 badacc=131 jump=16 ok=296
+[11-30 07:37:47] gps rejected: acc=15m jitter=209 badacc=131 jump=16 ok=315
+[11-30 07:39:30] gps rejected: acc=13m jitter=210 badacc=131 jump=16 ok=315
+[11-30 07:40:31] gps rejected: acc=15m jitter=220 badacc=131 jump=16 ok=322
+[11-30 07:41:32] gps rejected: acc=4m jitter=223 badacc=131 jump=16 ok=331
+[11-30 07:42:33] gps rejected: acc=4m jitter=228 badacc=131 jump=16 ok=331
+[11-30 07:44:39] gps rejected: acc=4m jitter=228 badacc=131 jump=16 ok=439
+[11-30 07:45:00] soc: window fresh; hold 53 (samples=2)
+[11-30 07:45:01] SOC 74 -> 72  vm=NaN rv=65.04 sag=3.69 thr=3.53 spd=15 km=42.56
+[11-30 07:45:02] SOC 72 -> 70  vm=67.52 rv=65.02 sag=3.64 thr=3.50 spd=16 km=42.56
+[11-30 07:45:03] SOC 70 -> 68  vm=67.49 rv=64.99 sag=2.77 thr=2.85 spd=16 km=42.57
+[11-30 07:45:04] SOC 68 -> 66  vm=67.52 rv=65.80 sag=2.41 thr=2.58 spd=17 km=42.58
+[11-30 07:45:05] SOC 66 -> 64  vm=67.52 rv=64.94 sag=3.69 thr=3.53 spd=17 km=42.58
+[11-30 07:45:06] SOC 64 -> 62  vm=67.52 rv=64.91 sag=3.69 thr=3.53 spd=17 km=42.59
+[11-30 07:45:07] SOC 62 -> 60  vm=67.52 rv=64.86 sag=3.69 thr=3.53 spd=17 km=42.59
+[11-30 07:45:08] SOC 60 -> 58  vm=67.52 rv=65.07 sag=3.51 thr=3.40 spd=17 km=42.60
+[11-30 07:45:09] SOC 58 -> 56  vm=67.52 rv=65.10 sag=2.77 thr=2.85 spd=19 km=42.60
+[11-30 07:45:10] SOC 56 -> 54  vm=67.52 rv=65.91 sag=2.59 thr=2.70 spd=19 km=42.61
+[11-30 07:45:40] gps rejected: acc=4m jitter=234 badacc=131 jump=16 ok=486
+[11-30 07:49:17] gps rejected: acc=4m jitter=248 badacc=131 jump=16 ok=686
+[11-30 07:49:40] SOC 54 -> 52  vm=71.25 rv=72.08 sag=0.00 thr=0.76 spd=NaN km=43.73
+[11-30 07:49:41] SOC 52 -> 50  vm=70.97 rv=72.08 sag=0.00 thr=NaN spd=NaN km=43.73
+[11-30 07:49:42] SOC 50 -> 48  vm=71.25 rv=72.08 sag=0.00 thr=NaN spd=NaN km=43.73
+[11-30 07:50:27] gps rejected: acc=49m jitter=249 badacc=131 jump=16 ok=689
+[11-30 07:51:28] gps rejected: acc=5m jitter=249 badacc=131 jump=16 ok=693
+[11-30 07:52:30] gps rejected: acc=37m jitter=249 badacc=131 jump=16 ok=693
+[11-30 07:53:31] gps rejected: acc=4m jitter=249 badacc=134 jump=16 ok=693
+[11-30 07:54:34] gps rejected: acc=10m jitter=249 badacc=134 jump=16 ok=693
+[11-30 07:54:41] rest cal #1 @120s parked
+[11-30 07:54:41] soc anchored at rest v=71.7 soc=15 km=43.75
+[11-30 07:55:37] gps rejected: acc=10m jitter=249 badacc=134 jump=16 ok=693
+[11-30 07:56:39] gps rejected: acc=10m jitter=249 badacc=134 jump=16 ok=693
+[11-30 07:57:41] rest cal #2 @300s parked
+[11-30 07:57:41] soc stale rest 71.7V -> 38% > ledger 15%; ignore
+[11-30 07:57:42] gps rejected: acc=10m jitter=249 badacc=134 jump=16 ok=693
+[11-30 07:58:45] gps rejected: acc=10m jitter=249 badacc=134 jump=16 ok=693
+[11-30 07:59:48] gps rejected: acc=10m jitter=249 badacc=134 jump=16 ok=693
+[11-30 08:00:42] rest cal #3 @481s parked
+[11-30 08:00:42] soc stale rest 71.7V -> 38% > ledger 15%; ignore
+[11-30 08:00:50] gps rejected: acc=10m jitter=249 badacc=134 jump=16 ok=693
+[11-30 08:01:53] gps rejected: acc=10m jitter=249 badacc=134 jump=16 ok=693
+[11-30 08:02:56] gps rejected: acc=10m jitter=249 badacc=134 jump=16 ok=693
+[11-30 08:03:57] gps rejected: acc=10m jitter=249 badacc=134 jump=16 ok=693
+[11-30 08:05:00] gps rejected: acc=10m jitter=249 badacc=134 jump=16 ok=693
+[11-30 08:06:03] gps rejected: acc=10m jitter=249 badacc=134 jump=16 ok=693
+[11-30 08:07:06] gps rejected: acc=10m jitter=249 badacc=134 jump=16 ok=693
+[11-30 08:08:09] gps rejected: acc=10m jitter=249 badacc=134 jump=16 ok=693
+[11-30 08:09:11] gps rejected: acc=10m jitter=249 badacc=134 jump=16 ok=693
+[11-30 08:10:14] gps rejected: acc=10m jitter=249 badacc=134 jump=16 ok=693
+[11-30 08:11:17] gps rejected: acc=10m jitter=249 badacc=134 jump=16 ok=693
+[11-30 08:12:21] gps rejected: acc=12m jitter=249 badacc=134 jump=16 ok=693
+[11-30 08:13:24] gps rejected: acc=10m jitter=249 badacc=134 jump=16 ok=693
+[11-30 08:14:27] gps rejected: acc=10m jitter=249 badacc=134 jump=16 ok=693
+[11-30 08:15:30] gps rejected: acc=10m jitter=249 badacc=134 jump=16 ok=693
+[11-30 08:16:33] gps rejected: acc=10m jitter=249 badacc=134 jump=16 ok=693
+[11-30 08:17:36] gps rejected: acc=10m jitter=249 badacc=134 jump=16 ok=693
+[11-30 08:18:39] gps rejected: acc=10m jitter=249 badacc=134 jump=16 ok=693
+[11-30 08:19:42] gps rejected: acc=10m jitter=249 badacc=134 jump=16 ok=693
+[11-30 08:20:45] gps rejected: acc=10m jitter=249 badacc=134 jump=16 ok=693
+[11-30 08:21:48] gps rejected: acc=10m jitter=249 badacc=134 jump=16 ok=693
+[11-30 08:22:51] gps rejected: acc=10m jitter=249 badacc=134 jump=16 ok=693
+[11-30 08:23:54] gps rejected: acc=10m jitter=249 badacc=134 jump=16 ok=693
+[11-30 08:24:57] gps rejected: acc=10m jitter=249 badacc=134 jump=16 ok=693
+[11-30 08:26:00] gps rejected: acc=10m jitter=249 badacc=134 jump=16 ok=693
+[11-30 08:27:03] gps rejected: acc=10m jitter=249 badacc=134 jump=16 ok=693
+[11-30 08:28:06] gps rejected: acc=10m jitter=249 badacc=134 jump=16 ok=693
+[11-30 08:29:09] gps rejected: acc=10m jitter=249 badacc=134 jump=16 ok=693
+[11-30 08:30:12] gps rejected: acc=16m jitter=249 badacc=134 jump=16 ok=693
+[11-30 08:31:15] gps rejected: acc=11m jitter=249 badacc=134 jump=16 ok=693
+[11-30 08:32:18] gps rejected: acc=12m jitter=249 badacc=134 jump=16 ok=693
+[11-30 08:33:21] gps rejected: acc=13m jitter=249 badacc=134 jump=16 ok=693
+[11-30 08:34:24] gps rejected: acc=13m jitter=249 badacc=134 jump=16 ok=693
+[11-30 08:35:27] gps rejected: acc=13m jitter=249 badacc=134 jump=16 ok=693
+[11-30 08:36:30] gps rejected: acc=12m jitter=249 badacc=134 jump=16 ok=693
+[11-30 08:37:33] gps rejected: acc=14m jitter=249 badacc=134 jump=16 ok=693
+[11-30 08:38:36] gps rejected: acc=15m jitter=249 badacc=134 jump=16 ok=693
+[11-30 08:39:39] gps rejected: acc=18m jitter=249 badacc=134 jump=16 ok=693
+[11-30 08:40:42] gps rejected: acc=35m jitter=249 badacc=134 jump=16 ok=693
+[11-30 08:41:45] gps rejected: acc=14m jitter=249 badacc=134 jump=16 ok=693
+[11-30 08:42:48] gps rejected: acc=13m jitter=249 badacc=134 jump=16 ok=693
+[11-30 08:43:51] gps rejected: acc=13m jitter=249 badacc=134 jump=16 ok=693
+[11-30 08:44:54] gps rejected: acc=15m jitter=249 badacc=134 jump=16 ok=693
+[11-30 08:45:57] gps rejected: acc=15m jitter=249 badacc=134 jump=16 ok=693
+[11-30 08:46:58] gps rejected: acc=18m jitter=251 badacc=134 jump=16 ok=711
+[11-30 08:47:59] gps rejected: acc=13m jitter=251 badacc=134 jump=16 ok=711
+[11-30 08:48:39] rest cal #1 @120s parked
+[11-30 08:48:39] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 08:49:02] gps rejected: acc=20m jitter=251 badacc=134 jump=16 ok=711
+[11-30 08:50:05] gps rejected: acc=15m jitter=251 badacc=134 jump=16 ok=711
+[11-30 08:51:08] gps rejected: acc=30m jitter=251 badacc=134 jump=16 ok=711
+[11-30 08:51:39] rest cal #2 @300s parked
+[11-30 08:51:39] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 08:52:11] gps rejected: acc=82m jitter=251 badacc=134 jump=16 ok=711
+[11-30 08:53:14] gps rejected: acc=178m jitter=251 badacc=134 jump=16 ok=711
+[11-30 08:54:15] gps rejected: acc=92m jitter=251 badacc=134 jump=16 ok=711
+[11-30 08:55:16] gps rejected: acc=100m jitter=251 badacc=136 jump=16 ok=711
+[11-30 08:56:17] gps rejected: acc=14m jitter=251 badacc=137 jump=16 ok=711
+[11-30 08:57:18] gps rejected: acc=76m jitter=251 badacc=137 jump=16 ok=711
+[11-30 08:57:34] rest cal #1 @120s parked
+[11-30 08:57:34] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 08:58:21] gps rejected: acc=126m jitter=251 badacc=137 jump=16 ok=711
+[11-30 08:59:24] gps rejected: acc=20m jitter=251 badacc=137 jump=16 ok=711
+[11-30 09:00:27] gps rejected: acc=137m jitter=251 badacc=137 jump=16 ok=711
+[11-30 09:00:35] rest cal #2 @301s parked
+[11-30 09:00:35] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 09:01:29] gps rejected: acc=57m jitter=251 badacc=137 jump=16 ok=711
+[11-30 09:02:32] gps rejected: acc=11m jitter=251 badacc=137 jump=16 ok=711
+[11-30 09:03:35] gps rejected: acc=23m jitter=251 badacc=137 jump=16 ok=711
+[11-30 09:03:36] rest cal #3 @482s parked
+[11-30 09:03:36] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 09:04:38] gps rejected: acc=26m jitter=251 badacc=137 jump=16 ok=711
+[11-30 09:05:41] gps rejected: acc=17m jitter=251 badacc=137 jump=16 ok=711
+[11-30 09:06:44] gps rejected: acc=17m jitter=251 badacc=137 jump=16 ok=711
+[11-30 09:07:45] gps rejected: acc=29m jitter=255 badacc=137 jump=16 ok=716
+[11-30 09:08:46] gps rejected: acc=14m jitter=269 badacc=137 jump=16 ok=728
+[11-30 09:09:47] gps rejected: acc=15m jitter=270 badacc=137 jump=16 ok=728
+[11-30 09:10:24] rest cal #1 @120s parked
+[11-30 09:10:24] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 09:10:50] gps rejected: acc=13m jitter=270 badacc=137 jump=16 ok=728
+[11-30 09:11:53] gps rejected: acc=14m jitter=270 badacc=137 jump=16 ok=728
+[11-30 09:12:56] gps rejected: acc=16m jitter=270 badacc=137 jump=16 ok=728
+[11-30 09:13:25] rest cal #2 @301s parked
+[11-30 09:13:25] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 09:13:59] gps rejected: acc=14m jitter=270 badacc=137 jump=16 ok=728
+[11-30 09:15:02] gps rejected: acc=11m jitter=270 badacc=137 jump=16 ok=728
+[11-30 09:16:05] gps rejected: acc=21m jitter=270 badacc=137 jump=16 ok=728
+[11-30 09:16:25] rest cal #3 @481s parked
+[11-30 09:16:25] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 09:17:08] gps rejected: acc=12m jitter=270 badacc=137 jump=16 ok=728
+[11-30 09:18:11] gps rejected: acc=14m jitter=270 badacc=137 jump=16 ok=728
+[11-30 09:19:14] gps rejected: acc=14m jitter=270 badacc=137 jump=16 ok=728
+[11-30 09:20:17] gps rejected: acc=16m jitter=270 badacc=137 jump=16 ok=728
+[11-30 09:21:18] gps rejected: acc=29m jitter=270 badacc=137 jump=16 ok=728
+[11-30 09:22:21] gps rejected: acc=13m jitter=270 badacc=137 jump=16 ok=728
+[11-30 09:23:24] gps rejected: acc=36m jitter=270 badacc=137 jump=16 ok=728
+[11-30 09:24:27] gps rejected: acc=13m jitter=270 badacc=137 jump=16 ok=728
+[11-30 09:25:30] gps rejected: acc=46m jitter=270 badacc=137 jump=16 ok=728
+[11-30 09:26:31] gps rejected: acc=41m jitter=270 badacc=137 jump=16 ok=728
+[11-30 09:27:34] gps rejected: acc=27m jitter=270 badacc=137 jump=16 ok=728
+[11-30 09:28:37] gps rejected: acc=15m jitter=270 badacc=137 jump=16 ok=728
+[11-30 09:29:40] gps rejected: acc=26m jitter=270 badacc=137 jump=16 ok=728
+[11-30 09:30:43] gps rejected: acc=24m jitter=270 badacc=137 jump=16 ok=728
+[11-30 09:31:46] gps rejected: acc=16m jitter=270 badacc=137 jump=16 ok=728
+[11-30 09:32:47] gps rejected: acc=21m jitter=283 badacc=137 jump=16 ok=740
+[11-30 09:33:49] gps rejected: acc=31m jitter=295 badacc=137 jump=16 ok=761
+[11-30 09:34:50] gps rejected: acc=52m jitter=309 badacc=137 jump=18 ok=781
+[11-30 09:35:51] gps rejected: acc=101m jitter=309 badacc=179 jump=18 ok=782
+[11-30 09:36:52] gps rejected: acc=42m jitter=312 badacc=192 jump=18 ok=786
+[11-30 09:37:54] gps rejected: acc=37m jitter=320 badacc=194 jump=19 ok=817
+[11-30 09:38:55] gps rejected: acc=56m jitter=327 badacc=206 jump=19 ok=833
+[11-30 09:39:59] gps rejected: acc=32m jitter=341 badacc=214 jump=20 ok=859
+[11-30 09:41:00] gps rejected: acc=25m jitter=370 badacc=214 jump=21 ok=870
+[11-30 09:42:02] gps rejected: acc=35m jitter=379 badacc=223 jump=21 ok=891
+[11-30 09:43:05] gps rejected: acc=24m jitter=391 badacc=224 jump=21 ok=908
+[11-30 09:44:07] gps rejected: acc=14m jitter=404 badacc=224 jump=21 ok=921
+[11-30 09:45:08] gps rejected: acc=18m jitter=410 badacc=224 jump=21 ok=927
+[11-30 09:46:11] gps rejected: acc=31m jitter=410 badacc=224 jump=21 ok=927
+[11-30 09:46:18] rest cal #1 @120s parked
+[11-30 09:46:18] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 09:47:14] gps rejected: acc=27m jitter=410 badacc=224 jump=21 ok=927
+[11-30 09:48:17] gps rejected: acc=26m jitter=410 badacc=224 jump=21 ok=927
+[11-30 09:49:19] rest cal #2 @301s parked
+[11-30 09:49:19] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 09:49:20] gps rejected: acc=15m jitter=410 badacc=224 jump=21 ok=927
+[11-30 09:50:23] gps rejected: acc=17m jitter=410 badacc=224 jump=21 ok=927
+[11-30 09:51:26] gps rejected: acc=19m jitter=410 badacc=224 jump=21 ok=927
+[11-30 09:52:19] rest cal #3 @481s parked
+[11-30 09:52:19] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 09:52:29] gps rejected: acc=17m jitter=410 badacc=224 jump=21 ok=927
+[11-30 09:53:32] gps rejected: acc=21m jitter=410 badacc=224 jump=21 ok=927
+[11-30 09:54:35] gps rejected: acc=17m jitter=410 badacc=224 jump=21 ok=927
+[11-30 09:55:38] gps rejected: acc=14m jitter=410 badacc=224 jump=21 ok=927
+[11-30 09:56:41] gps rejected: acc=16m jitter=410 badacc=224 jump=21 ok=927
+[11-30 09:57:44] gps rejected: acc=19m jitter=410 badacc=224 jump=21 ok=927
+[11-30 09:58:47] gps rejected: acc=17m jitter=410 badacc=224 jump=21 ok=927
+[11-30 09:59:50] gps rejected: acc=16m jitter=410 badacc=224 jump=21 ok=927
+[11-30 10:00:53] gps rejected: acc=15m jitter=410 badacc=224 jump=21 ok=927
+[11-30 10:01:56] gps rejected: acc=17m jitter=410 badacc=224 jump=21 ok=927
+[11-30 10:02:59] gps rejected: acc=143m jitter=410 badacc=224 jump=21 ok=927
+[11-30 10:04:02] gps rejected: acc=35m jitter=410 badacc=224 jump=21 ok=927
+[11-30 10:05:05] gps rejected: acc=22m jitter=410 badacc=224 jump=21 ok=927
+[11-30 10:06:08] gps rejected: acc=22m jitter=410 badacc=224 jump=21 ok=927
+[11-30 10:07:11] gps rejected: acc=19m jitter=410 badacc=224 jump=21 ok=927
+[11-30 10:08:14] gps rejected: acc=13m jitter=410 badacc=224 jump=21 ok=927
+[11-30 10:09:17] gps rejected: acc=19m jitter=410 badacc=224 jump=21 ok=927
+[11-30 10:10:20] gps rejected: acc=13m jitter=410 badacc=224 jump=21 ok=927
+[11-30 10:11:23] gps rejected: acc=13m jitter=410 badacc=224 jump=21 ok=927
+[11-30 10:12:26] gps rejected: acc=18m jitter=410 badacc=224 jump=21 ok=927
+[11-30 10:13:29] gps rejected: acc=21m jitter=410 badacc=224 jump=21 ok=927
+[11-30 10:14:32] gps rejected: acc=14m jitter=410 badacc=224 jump=21 ok=927
+[11-30 10:15:35] gps rejected: acc=13m jitter=410 badacc=224 jump=21 ok=927
+[11-30 10:16:38] gps rejected: acc=16m jitter=410 badacc=224 jump=21 ok=927
+[11-30 10:17:41] gps rejected: acc=13m jitter=410 badacc=224 jump=21 ok=927
+[11-30 10:18:44] gps rejected: acc=16m jitter=410 badacc=224 jump=21 ok=927
+[11-30 10:19:47] gps rejected: acc=20m jitter=410 badacc=224 jump=21 ok=927
+[11-30 10:20:50] gps rejected: acc=28m jitter=410 badacc=224 jump=21 ok=927
+[11-30 10:21:53] gps rejected: acc=15m jitter=410 badacc=224 jump=21 ok=927
+[11-30 10:22:56] gps rejected: acc=17m jitter=410 badacc=224 jump=21 ok=927
+[11-30 10:23:59] gps rejected: acc=16m jitter=410 badacc=224 jump=21 ok=927
+[11-30 10:25:02] gps rejected: acc=12m jitter=410 badacc=224 jump=21 ok=927
+[11-30 10:26:05] gps rejected: acc=13m jitter=410 badacc=224 jump=21 ok=927
+[11-30 10:27:08] gps rejected: acc=12m jitter=410 badacc=224 jump=21 ok=927
+[11-30 10:28:11] gps rejected: acc=16m jitter=410 badacc=224 jump=21 ok=927
+[11-30 10:29:14] gps rejected: acc=15m jitter=410 badacc=224 jump=21 ok=927
+[11-30 10:30:17] gps rejected: acc=12m jitter=410 badacc=224 jump=21 ok=927
+[11-30 10:31:20] gps rejected: acc=24m jitter=410 badacc=224 jump=21 ok=927
+[11-30 10:32:23] gps rejected: acc=13m jitter=410 badacc=224 jump=21 ok=927
+[11-30 10:33:26] gps rejected: acc=14m jitter=410 badacc=224 jump=21 ok=927
+[11-30 10:34:29] gps rejected: acc=17m jitter=410 badacc=224 jump=21 ok=927
+[11-30 10:35:32] gps rejected: acc=14m jitter=410 badacc=224 jump=21 ok=927
+[11-30 10:36:35] gps rejected: acc=12m jitter=410 badacc=224 jump=21 ok=927
+[11-30 10:37:38] gps rejected: acc=13m jitter=410 badacc=224 jump=21 ok=927
+[11-30 10:38:41] gps rejected: acc=13m jitter=410 badacc=224 jump=21 ok=927
+[11-30 10:39:44] gps rejected: acc=12m jitter=410 badacc=224 jump=21 ok=927
+[11-30 10:40:47] gps rejected: acc=12m jitter=410 badacc=224 jump=21 ok=927
+[11-30 10:41:50] gps rejected: acc=14m jitter=410 badacc=224 jump=21 ok=927
+[11-30 10:42:53] gps rejected: acc=12m jitter=410 badacc=224 jump=21 ok=927
+[11-30 10:43:56] gps rejected: acc=12m jitter=410 badacc=224 jump=21 ok=927
+[11-30 10:44:59] gps rejected: acc=11m jitter=410 badacc=224 jump=21 ok=927
+[11-30 10:46:02] gps rejected: acc=11m jitter=410 badacc=224 jump=21 ok=927
+[11-30 10:47:05] gps rejected: acc=14m jitter=410 badacc=224 jump=21 ok=927
+[11-30 10:48:08] gps rejected: acc=12m jitter=410 badacc=224 jump=21 ok=927
+[11-30 10:49:11] gps rejected: acc=10m jitter=410 badacc=224 jump=21 ok=927
+[11-30 10:50:14] gps rejected: acc=12m jitter=410 badacc=224 jump=21 ok=927
+[11-30 10:51:17] gps rejected: acc=11m jitter=410 badacc=224 jump=21 ok=927
+[11-30 10:52:20] gps rejected: acc=14m jitter=410 badacc=224 jump=21 ok=927
+[11-30 10:53:21] gps rejected: acc=14m jitter=411 badacc=224 jump=21 ok=929
+[11-30 10:54:22] gps rejected: acc=12m jitter=418 badacc=224 jump=21 ok=936
+[11-30 10:55:23] gps rejected: acc=15m jitter=420 badacc=224 jump=21 ok=936
+[11-30 10:56:03] rest cal #1 @120s parked
+[11-30 10:56:03] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 10:56:26] gps rejected: acc=13m jitter=420 badacc=224 jump=21 ok=936
+[11-30 10:57:29] gps rejected: acc=12m jitter=420 badacc=224 jump=21 ok=936
+[11-30 10:58:32] gps rejected: acc=12m jitter=420 badacc=224 jump=21 ok=936
+[11-30 10:59:04] rest cal #2 @301s parked
+[11-30 10:59:04] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 10:59:35] gps rejected: acc=12m jitter=420 badacc=224 jump=21 ok=936
+[11-30 11:00:38] gps rejected: acc=12m jitter=420 badacc=224 jump=21 ok=936
+[11-30 11:01:41] gps rejected: acc=12m jitter=420 badacc=224 jump=21 ok=936
+[11-30 11:02:04] rest cal #3 @481s parked
+[11-30 11:02:04] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 11:02:44] gps rejected: acc=30m jitter=420 badacc=224 jump=21 ok=936
+[11-30 11:03:47] gps rejected: acc=15m jitter=420 badacc=224 jump=21 ok=936
+[11-30 11:04:50] gps rejected: acc=12m jitter=420 badacc=224 jump=21 ok=936
+[11-30 11:05:53] gps rejected: acc=11m jitter=420 badacc=224 jump=21 ok=936
+[11-30 11:06:56] gps rejected: acc=13m jitter=420 badacc=224 jump=21 ok=936
+[11-30 11:07:59] gps rejected: acc=11m jitter=420 badacc=224 jump=21 ok=936
+[11-30 11:09:02] gps rejected: acc=11m jitter=420 badacc=224 jump=21 ok=936
+[11-30 11:10:05] gps rejected: acc=11m jitter=420 badacc=224 jump=21 ok=936
+[11-30 11:11:08] gps rejected: acc=13m jitter=420 badacc=224 jump=21 ok=936
+[11-30 11:12:11] gps rejected: acc=11m jitter=420 badacc=224 jump=21 ok=936
+[11-30 11:13:14] gps rejected: acc=15m jitter=420 badacc=224 jump=21 ok=936
+[11-30 11:14:17] gps rejected: acc=29m jitter=420 badacc=224 jump=21 ok=936
+[11-30 11:15:20] gps rejected: acc=18m jitter=420 badacc=224 jump=21 ok=936
+[11-30 11:16:23] gps rejected: acc=37m jitter=420 badacc=224 jump=21 ok=936
+[11-30 11:17:26] gps rejected: acc=31m jitter=420 badacc=224 jump=21 ok=936
+[11-30 11:18:29] gps rejected: acc=18m jitter=420 badacc=224 jump=21 ok=936
+[11-30 11:19:32] gps rejected: acc=30m jitter=420 badacc=224 jump=21 ok=936
+[11-30 11:20:35] gps rejected: acc=49m jitter=420 badacc=224 jump=21 ok=936
+[11-30 11:21:38] gps rejected: acc=58m jitter=420 badacc=224 jump=21 ok=936
+[11-30 11:22:41] gps rejected: acc=17m jitter=420 badacc=224 jump=21 ok=936
+[11-30 11:23:44] gps rejected: acc=14m jitter=420 badacc=224 jump=21 ok=936
+[11-30 11:24:47] gps rejected: acc=11m jitter=420 badacc=224 jump=21 ok=936
+[11-30 11:25:51] gps rejected: acc=31m jitter=422 badacc=224 jump=21 ok=944
+[11-30 11:26:52] gps rejected: acc=21m jitter=443 badacc=224 jump=21 ok=963
+[11-30 11:27:54] gps rejected: acc=18m jitter=462 badacc=224 jump=22 ok=975
+[11-30 11:28:55] gps rejected: acc=15m jitter=477 badacc=224 jump=22 ok=977
+[11-30 11:29:58] gps rejected: acc=13m jitter=477 badacc=224 jump=22 ok=977
+[11-30 11:30:12] rest cal #1 @120s parked
+[11-30 11:30:12] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 11:31:01] gps rejected: acc=13m jitter=477 badacc=224 jump=22 ok=977
+[11-30 11:32:04] gps rejected: acc=13m jitter=477 badacc=224 jump=22 ok=977
+[11-30 11:33:07] gps rejected: acc=11m jitter=477 badacc=224 jump=22 ok=977
+[11-30 11:33:13] rest cal #2 @301s parked
+[11-30 11:33:13] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 11:34:10] gps rejected: acc=12m jitter=477 badacc=224 jump=22 ok=977
+[11-30 11:35:13] gps rejected: acc=12m jitter=477 badacc=224 jump=22 ok=977
+[11-30 11:36:13] rest cal #3 @481s parked
+[11-30 11:36:13] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 11:36:16] gps rejected: acc=13m jitter=477 badacc=224 jump=22 ok=977
+[11-30 11:37:19] gps rejected: acc=12m jitter=477 badacc=224 jump=22 ok=977
+[11-30 11:38:22] gps rejected: acc=11m jitter=477 badacc=224 jump=22 ok=977
+[11-30 11:39:25] gps rejected: acc=14m jitter=477 badacc=224 jump=22 ok=977
+[11-30 11:40:28] gps rejected: acc=12m jitter=477 badacc=224 jump=22 ok=977
+[11-30 11:41:36] gps rejected: acc=19m jitter=486 badacc=224 jump=22 ok=995
+[11-30 11:42:37] gps rejected: acc=17m jitter=495 badacc=224 jump=22 ok=1009
+[11-30 11:43:38] gps rejected: acc=14m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 11:44:39] gps rejected: acc=14m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 11:44:56] rest cal #1 @120s parked
+[11-30 11:44:56] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 11:45:42] gps rejected: acc=13m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 11:46:45] gps rejected: acc=14m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 11:47:48] gps rejected: acc=15m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 11:47:56] rest cal #2 @300s parked
+[11-30 11:47:56] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 11:48:51] gps rejected: acc=22m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 11:49:54] gps rejected: acc=14m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 11:50:57] gps rejected: acc=13m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 11:50:57] rest cal #3 @481s parked
+[11-30 11:50:57] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 11:52:00] gps rejected: acc=15m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 11:53:03] gps rejected: acc=14m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 11:54:06] gps rejected: acc=12m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 11:55:09] gps rejected: acc=11m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 11:56:12] gps rejected: acc=12m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 11:57:15] gps rejected: acc=13m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 11:58:18] gps rejected: acc=12m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 11:59:21] gps rejected: acc=14m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:00:24] gps rejected: acc=13m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:01:27] gps rejected: acc=11m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:02:30] gps rejected: acc=10m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:03:33] gps rejected: acc=10m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:04:36] gps rejected: acc=10m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:05:39] gps rejected: acc=10m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:06:42] gps rejected: acc=10m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:07:45] gps rejected: acc=10m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:08:48] gps rejected: acc=10m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:09:51] gps rejected: acc=11m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:10:54] gps rejected: acc=10m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:11:57] gps rejected: acc=10m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:13:00] gps rejected: acc=10m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:14:03] gps rejected: acc=10m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:15:06] gps rejected: acc=10m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:16:09] gps rejected: acc=10m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:17:12] gps rejected: acc=10m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:18:15] gps rejected: acc=10m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:19:18] gps rejected: acc=10m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:20:21] gps rejected: acc=10m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:21:24] gps rejected: acc=10m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:22:27] gps rejected: acc=10m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:23:30] gps rejected: acc=11m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:24:33] gps rejected: acc=10m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:25:36] gps rejected: acc=10m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:26:39] gps rejected: acc=11m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:27:42] gps rejected: acc=10m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:28:45] gps rejected: acc=14m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:29:48] gps rejected: acc=11m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:30:51] gps rejected: acc=13m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:31:54] gps rejected: acc=10m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:32:57] gps rejected: acc=11m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:34:00] gps rejected: acc=12m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:35:03] gps rejected: acc=19m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:36:06] gps rejected: acc=13m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:37:09] gps rejected: acc=11m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:38:12] gps rejected: acc=14m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:39:15] gps rejected: acc=11m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:40:18] gps rejected: acc=12m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:41:21] gps rejected: acc=13m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:42:24] gps rejected: acc=12m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:43:27] gps rejected: acc=11m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:44:30] gps rejected: acc=10m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:45:33] gps rejected: acc=10m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:46:36] gps rejected: acc=12m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:47:39] gps rejected: acc=12m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:48:42] gps rejected: acc=11m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:49:45] gps rejected: acc=12m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:50:48] gps rejected: acc=12m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:51:51] gps rejected: acc=11m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:52:54] gps rejected: acc=11m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:53:57] gps rejected: acc=10m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:55:00] gps rejected: acc=10m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:56:03] gps rejected: acc=10m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:57:06] gps rejected: acc=12m jitter=511 badacc=224 jump=22 ok=1011
+[11-30 12:58:07] gps rejected: acc=15m jitter=512 badacc=224 jump=22 ok=1011
+[11-30 12:59:08] gps rejected: acc=9m jitter=518 badacc=224 jump=22 ok=1020
+[11-30 13:00:09] gps rejected: acc=38m jitter=518 badacc=224 jump=22 ok=1020
+[11-30 13:00:59] rest cal #1 @120s parked
+[11-30 13:00:59] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 13:01:10] gps rejected: acc=25m jitter=518 badacc=224 jump=22 ok=1020
+[11-30 13:02:12] gps rejected: acc=44m jitter=518 badacc=224 jump=22 ok=1020
+[11-30 13:03:15] gps rejected: acc=37m jitter=518 badacc=224 jump=22 ok=1020
+[11-30 13:04:00] rest cal #2 @301s parked
+[11-30 13:04:00] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 13:04:18] gps rejected: acc=44m jitter=518 badacc=224 jump=22 ok=1020
+[11-30 13:05:21] gps rejected: acc=15m jitter=518 badacc=224 jump=22 ok=1020
+[11-30 13:06:24] gps rejected: acc=10m jitter=518 badacc=224 jump=22 ok=1020
+[11-30 13:07:00] rest cal #3 @481s parked
+[11-30 13:07:00] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 13:07:27] gps rejected: acc=10m jitter=518 badacc=224 jump=22 ok=1020
+[11-30 13:08:30] gps rejected: acc=15m jitter=518 badacc=224 jump=22 ok=1020
+[11-30 13:09:33] gps rejected: acc=25m jitter=518 badacc=224 jump=22 ok=1020
+[11-30 13:10:36] gps rejected: acc=13m jitter=518 badacc=224 jump=22 ok=1020
+[11-30 13:11:39] gps rejected: acc=8m jitter=518 badacc=224 jump=22 ok=1020
+[11-30 13:12:40] gps rejected: acc=10m jitter=518 badacc=224 jump=22 ok=1023
+[11-30 13:13:41] gps rejected: acc=11m jitter=518 badacc=224 jump=22 ok=1023
+[11-30 13:14:01] rest cal #1 @120s parked
+[11-30 13:14:01] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 13:14:44] gps rejected: acc=10m jitter=518 badacc=224 jump=22 ok=1023
+[11-30 13:15:47] gps rejected: acc=10m jitter=518 badacc=224 jump=22 ok=1023
+[11-30 13:16:50] gps rejected: acc=11m jitter=518 badacc=224 jump=22 ok=1023
+[11-30 13:17:02] rest cal #2 @301s parked
+[11-30 13:17:02] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 13:17:53] gps rejected: acc=18m jitter=518 badacc=224 jump=22 ok=1023
+[11-30 13:18:54] gps rejected: acc=6m jitter=518 badacc=224 jump=22 ok=1023
+[11-30 13:19:55] gps rejected: acc=11m jitter=518 badacc=224 jump=22 ok=1023
+[11-30 13:20:56] gps rejected: acc=10m jitter=519 badacc=224 jump=22 ok=1024
+[11-30 13:21:59] gps rejected: acc=16m jitter=519 badacc=224 jump=22 ok=1024
+[11-30 13:22:13] rest cal #1 @120s parked
+[11-30 13:22:13] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 13:23:02] gps rejected: acc=12m jitter=519 badacc=224 jump=22 ok=1024
+[11-30 13:24:05] gps rejected: acc=10m jitter=519 badacc=224 jump=22 ok=1024
+[11-30 13:25:08] gps rejected: acc=11m jitter=519 badacc=224 jump=22 ok=1024
+[11-30 13:25:14] rest cal #2 @301s parked
+[11-30 13:25:14] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 13:26:11] gps rejected: acc=10m jitter=519 badacc=224 jump=22 ok=1024
+[11-30 13:27:14] gps rejected: acc=10m jitter=519 badacc=224 jump=22 ok=1024
+[11-30 13:28:14] rest cal #3 @481s parked
+[11-30 13:28:14] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 13:28:17] gps rejected: acc=15m jitter=519 badacc=224 jump=22 ok=1024
+[11-30 13:29:20] gps rejected: acc=21m jitter=519 badacc=224 jump=22 ok=1024
+[11-30 13:30:23] gps rejected: acc=22m jitter=519 badacc=224 jump=22 ok=1024
+[11-30 13:31:24] gps rejected: acc=10m jitter=520 badacc=224 jump=22 ok=1025
+[11-30 13:32:25] gps rejected: acc=20m jitter=520 badacc=224 jump=22 ok=1025
+[11-30 13:34:44] gps rejected: acc=21m jitter=520 badacc=224 jump=22 ok=1026
+[11-30 13:35:45] gps rejected: acc=14m jitter=520 badacc=224 jump=22 ok=1026
+[11-30 13:36:46] gps rejected: acc=11m jitter=520 badacc=224 jump=22 ok=1035
+[11-30 13:37:47] gps rejected: acc=13m jitter=534 badacc=224 jump=22 ok=1037
+[11-30 13:38:48] gps rejected: acc=4m jitter=535 badacc=224 jump=22 ok=1038
+[11-30 13:39:50] gps rejected: acc=4m jitter=535 badacc=224 jump=22 ok=1038
+[11-30 13:40:16] rest cal #1 @120s parked
+[11-30 13:40:16] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 13:40:53] gps rejected: acc=4m jitter=535 badacc=224 jump=22 ok=1038
+[11-30 13:41:54] gps rejected: acc=11m jitter=535 badacc=224 jump=22 ok=1040
+[11-30 13:42:56] gps rejected: acc=50m jitter=535 badacc=224 jump=22 ok=1040
+[11-30 13:43:57] gps rejected: acc=14m jitter=544 badacc=229 jump=22 ok=1044
+[11-30 13:44:58] gps rejected: acc=13m jitter=551 badacc=229 jump=22 ok=1045
+[11-30 13:46:00] rest cal #1 @120s parked
+[11-30 13:46:00] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 13:46:01] gps rejected: acc=11m jitter=551 badacc=229 jump=22 ok=1045
+[11-30 13:47:04] gps rejected: acc=11m jitter=551 badacc=229 jump=22 ok=1045
+[11-30 13:48:07] gps rejected: acc=23m jitter=551 badacc=229 jump=22 ok=1045
+[11-30 13:49:00] rest cal #2 @300s parked
+[11-30 13:49:00] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 13:49:10] gps rejected: acc=11m jitter=551 badacc=229 jump=22 ok=1045
+[11-30 13:50:13] gps rejected: acc=13m jitter=551 badacc=229 jump=22 ok=1045
+[11-30 13:51:16] gps rejected: acc=11m jitter=551 badacc=229 jump=22 ok=1045
+[11-30 13:52:01] rest cal #3 @481s parked
+[11-30 13:52:01] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 13:52:19] gps rejected: acc=11m jitter=551 badacc=229 jump=22 ok=1045
+[11-30 13:53:22] gps rejected: acc=11m jitter=551 badacc=229 jump=22 ok=1045
+[11-30 13:54:25] gps rejected: acc=13m jitter=551 badacc=229 jump=22 ok=1045
+[11-30 13:55:28] gps rejected: acc=12m jitter=551 badacc=229 jump=22 ok=1045
+[11-30 13:56:31] gps rejected: acc=11m jitter=551 badacc=229 jump=22 ok=1045
+[11-30 13:59:31] gps rejected: acc=41m jitter=551 badacc=229 jump=22 ok=1045
+[11-30 14:00:32] gps rejected: acc=13m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 14:01:35] gps rejected: acc=13m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 14:02:16] rest cal #1 @120s parked
+[11-30 14:02:16] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 14:02:38] gps rejected: acc=15m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 14:03:41] gps rejected: acc=22m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 14:04:44] gps rejected: acc=21m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 14:05:17] rest cal #2 @301s parked
+[11-30 14:05:17] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 14:05:47] gps rejected: acc=18m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 14:06:50] gps rejected: acc=33m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 14:07:53] gps rejected: acc=13m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 14:08:17] rest cal #3 @481s parked
+[11-30 14:08:17] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 14:08:56] gps rejected: acc=16m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 14:09:59] gps rejected: acc=17m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 14:11:02] gps rejected: acc=16m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 14:12:05] gps rejected: acc=13m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 14:13:08] gps rejected: acc=19m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 14:15:14] gps rejected: acc=53m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 14:16:16] gps rejected: acc=12m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 14:17:19] gps rejected: acc=12m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 14:18:52] gps rejected: acc=59m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 14:20:03] gps rejected: acc=53m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 14:21:09] gps rejected: acc=52m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 14:24:23] gps rejected: acc=42m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 14:25:37] gps rejected: acc=48m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 14:26:57] gps rejected: acc=51m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 14:30:10] gps rejected: acc=45m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 14:31:13] gps rejected: acc=34m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 14:32:16] gps rejected: acc=19m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 14:33:17] gps rejected: acc=19m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 14:34:20] gps rejected: acc=17m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 14:35:23] gps rejected: acc=23m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 14:36:26] gps rejected: acc=15m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 14:37:29] gps rejected: acc=16m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 14:38:32] gps rejected: acc=20m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 14:39:35] gps rejected: acc=15m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 14:40:38] gps rejected: acc=28m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 14:41:41] gps rejected: acc=25m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 14:42:44] gps rejected: acc=18m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 14:43:47] gps rejected: acc=14m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 14:44:50] gps rejected: acc=13m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 14:45:53] gps rejected: acc=13m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 14:46:56] gps rejected: acc=14m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 14:47:59] gps rejected: acc=13m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 14:49:02] gps rejected: acc=13m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 14:50:05] gps rejected: acc=13m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 14:51:08] gps rejected: acc=13m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 14:52:11] gps rejected: acc=27m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 14:53:14] gps rejected: acc=17m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 14:54:17] gps rejected: acc=19m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 14:55:20] gps rejected: acc=26m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 14:56:23] gps rejected: acc=16m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 14:57:26] gps rejected: acc=15m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 14:58:29] gps rejected: acc=16m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 14:59:32] gps rejected: acc=15m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 15:00:35] gps rejected: acc=14m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 15:01:38] gps rejected: acc=14m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 15:02:41] gps rejected: acc=15m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 15:03:44] gps rejected: acc=13m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 15:04:47] gps rejected: acc=14m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 15:05:50] gps rejected: acc=13m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 15:06:53] gps rejected: acc=13m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 15:07:56] gps rejected: acc=17m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 15:08:59] gps rejected: acc=18m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 15:10:02] gps rejected: acc=24m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 15:11:05] gps rejected: acc=30m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 15:12:08] gps rejected: acc=20m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 15:13:09] gps rejected: acc=14m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 15:14:12] gps rejected: acc=15m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 15:15:39] gps rejected: acc=44m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 15:16:42] gps rejected: acc=12m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 15:17:45] gps rejected: acc=14m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 15:18:48] gps rejected: acc=36m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 15:19:51] gps rejected: acc=16m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 15:20:54] gps rejected: acc=12m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 15:21:57] gps rejected: acc=11m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 15:23:00] gps rejected: acc=15m jitter=554 badacc=229 jump=22 ok=1048
+[11-30 15:24:01] gps rejected: acc=18m jitter=556 badacc=229 jump=22 ok=1052
+[11-30 15:25:02] gps rejected: acc=23m jitter=559 badacc=229 jump=22 ok=1054
+[11-30 15:26:03] gps rejected: acc=13m jitter=563 badacc=229 jump=22 ok=1059
+[11-30 15:27:04] gps rejected: acc=15m jitter=564 badacc=229 jump=23 ok=1068
+[11-30 16:33:11] boot -> service start
+[11-30 16:33:11] build v1.0.69
+[11-30 16:33:11] gap since last run: 65 min (odometer may be short)
+[11-30 16:33:11] restored last soc=52 (8h ago)
+[11-30 16:33:14] soc: window fresh; hold 14 (samples=2)
+[11-30 16:33:15] SOC 46 -> 44  vm=NaN rv=76.79 sag=0.00 thr=0.76 spd=NaN km=45.42
+[11-30 16:33:16] SOC 44 -> 42  vm=76.79 rv=76.79 sag=0.00 thr=0.76 spd=NaN km=45.42
+[11-30 16:33:17] SOC 42 -> 40  vm=76.79 rv=76.79 sag=0.00 thr=0.76 spd=NaN km=45.42
+[11-30 16:33:18] SOC 40 -> 38  vm=76.79 rv=76.79 sag=0.00 thr=0.76 spd=NaN km=45.42
+[11-30 16:33:19] SOC 38 -> 36  vm=76.79 rv=76.79 sag=0.00 thr=0.76 spd=NaN km=45.42
+[11-30 16:33:20] SOC 36 -> 34  vm=76.79 rv=76.79 sag=0.00 thr=0.76 spd=NaN km=45.42
+[11-30 16:33:21] SOC 34 -> 32  vm=76.79 rv=76.76 sag=0.00 thr=0.76 spd=NaN km=45.42
+[11-30 16:33:22] SOC 32 -> 30  vm=76.79 rv=76.76 sag=0.00 thr=0.76 spd=NaN km=45.42
+[11-30 16:33:23] SOC 30 -> 28  vm=76.79 rv=76.76 sag=0.00 thr=0.76 spd=NaN km=45.42
+[11-30 16:33:24] SOC 28 -> 26  vm=76.79 rv=76.76 sag=0.00 thr=0.76 spd=NaN km=45.42
+[11-30 16:33:25] SOC 26 -> 24  vm=76.79 rv=76.79 sag=0.00 thr=0.76 spd=NaN km=45.42
+[11-30 16:33:26] SOC 24 -> 22  vm=76.79 rv=76.76 sag=0.00 thr=0.76 spd=NaN km=45.42
+[11-30 16:33:27] SOC 22 -> 20  vm=76.79 rv=76.76 sag=0.00 thr=0.76 spd=NaN km=45.42
+[11-30 16:33:28] SOC 20 -> 18  vm=76.79 rv=76.76 sag=0.00 thr=0.76 spd=NaN km=45.42
+[11-30 16:33:29] SOC 18 -> 16  vm=76.79 rv=76.76 sag=0.00 thr=0.76 spd=NaN km=45.42
+[11-30 16:33:32] trip set 36.22km <- 45.42km (odometer align; anchor shift -9.19)
+[11-30 16:33:36] trip reset by user
+[11-30 16:33:36] trip reset by user (folded by ui; no double count)
+[11-30 16:33:36] trip reset by user (service): counters cleared
+[11-30 16:33:55] gps rejected: acc=12m jitter=0 badacc=0 jump=0 ok=0
+[11-30 16:34:25] boot -> service start
+[11-30 16:34:25] build v1.0.69
+[11-30 16:34:25] restored last soc=52 (8h ago)
+[11-30 16:34:27] gps rejected: acc=12m jitter=0 badacc=0 jump=0 ok=0
+[11-30 16:34:28] soc: window fresh; hold 15 (samples=1)
+[11-30 16:34:29] SOC 46 -> 44  vm=NaN rv=76.50 sag=0.00 thr=0.78 spd=0 km=0.01
+[11-30 16:34:30] SOC 44 -> 42  vm=NaN rv=76.50 sag=0.00 thr=0.78 spd=0 km=0.01
+[11-30 16:34:31] SOC 42 -> 40  vm=76.50 rv=76.50 sag=0.00 thr=0.78 spd=0 km=0.01
+[11-30 16:34:32] SOC 40 -> 38  vm=76.50 rv=76.50 sag=0.00 thr=0.78 spd=0 km=0.01
+[11-30 16:34:33] SOC 38 -> 36  vm=76.50 rv=76.50 sag=0.00 thr=0.78 spd=0 km=0.01
+[11-30 16:34:34] SOC 36 -> 34  vm=76.50 rv=76.50 sag=0.00 thr=0.78 spd=0 km=0.01
+[11-30 16:34:35] SOC 34 -> 32  vm=76.50 rv=76.50 sag=0.00 thr=0.78 spd=0 km=0.01
+[11-30 16:34:36] SOC 32 -> 30  vm=76.50 rv=76.53 sag=0.00 thr=0.78 spd=0 km=0.01
+[11-30 16:34:37] SOC 30 -> 28  vm=76.50 rv=76.53 sag=0.00 thr=0.78 spd=0 km=0.01
+[11-30 16:34:38] SOC 28 -> 26  vm=76.50 rv=76.50 sag=0.00 thr=0.78 spd=0 km=0.01
+[11-30 16:34:39] SOC 26 -> 24  vm=76.50 rv=76.50 sag=0.00 thr=0.78 spd=0 km=0.01
+[11-30 16:34:40] SOC 24 -> 22  vm=76.50 rv=76.50 sag=0.00 thr=0.78 spd=0 km=0.01
+[11-30 16:34:41] SOC 22 -> 20  vm=76.50 rv=76.50 sag=0.00 thr=0.78 spd=0 km=0.01
+[11-30 16:34:42] SOC 20 -> 18  vm=76.50 rv=76.50 sag=0.00 thr=0.78 spd=0 km=0.01
+[11-30 16:34:47] SOC 18 -> 20  vm=76.50 rv=76.53 sag=0.00 thr=0.78 spd=0 km=0.01
+[11-30 16:34:48] SOC 20 -> 22  vm=76.50 rv=76.53 sag=0.00 thr=0.78 spd=0 km=0.01
+[11-30 16:34:49] SOC 22 -> 24  vm=76.50 rv=76.53 sag=0.00 thr=0.78 spd=0 km=0.01
+[11-30 16:34:50] SOC 24 -> 26  vm=76.50 rv=76.53 sag=0.00 thr=0.78 spd=0 km=0.01
+[11-30 16:34:51] SOC 26 -> 28  vm=76.50 rv=76.53 sag=0.00 thr=0.78 spd=0 km=0.01
+[11-30 16:34:52] SOC 28 -> 30  vm=76.50 rv=76.55 sag=0.00 thr=0.78 spd=0 km=0.01
+[11-30 16:34:53] SOC 30 -> 32  vm=76.50 rv=76.53 sag=0.00 thr=0.78 spd=0 km=0.01
+[11-30 16:34:54] SOC 32 -> 34  vm=76.50 rv=76.53 sag=0.00 thr=0.78 spd=0 km=0.01
+[11-30 16:34:55] SOC 34 -> 36  vm=76.50 rv=76.53 sag=0.00 thr=0.78 spd=0 km=0.01
+[11-30 16:34:56] SOC 36 -> 38  vm=76.50 rv=76.53 sag=0.00 thr=0.78 spd=0 km=0.01
+[11-30 16:34:57] SOC 38 -> 40  vm=76.53 rv=76.55 sag=0.00 thr=0.78 spd=0 km=0.01
+[11-30 16:34:58] SOC 40 -> 42  vm=76.53 rv=76.55 sag=0.00 thr=0.78 spd=0 km=0.01
+[11-30 16:34:59] SOC 42 -> 44  vm=76.53 rv=76.53 sag=0.00 thr=0.78 spd=0 km=0.01
+[11-30 16:35:00] SOC 44 -> 46  vm=76.53 rv=76.53 sag=0.00 thr=0.78 spd=0 km=0.01
+[11-30 16:35:01] SOC 46 -> 48  vm=76.53 rv=76.19 sag=0.41 thr=1.10 spd=0 km=0.01
+[11-30 16:35:02] SOC 48 -> 50  vm=76.53 rv=76.45 sag=0.00 thr=0.76 spd=0 km=0.01
+[11-30 16:35:03] SOC 50 -> 52  vm=76.53 rv=76.47 sag=0.00 thr=0.76 spd=0 km=0.01
+[11-30 16:35:04] SOC 52 -> 54  vm=76.53 rv=76.50 sag=0.00 thr=0.76 spd=0 km=0.01
+[11-30 16:35:05] SOC 54 -> 56  vm=76.53 rv=76.53 sag=0.00 thr=0.76 spd=0 km=0.01
+[11-30 16:35:06] SOC 56 -> 58  vm=76.53 rv=76.53 sag=0.00 thr=0.76 spd=0 km=0.01
+[11-30 16:35:07] SOC 58 -> 60  vm=76.53 rv=76.50 sag=0.00 thr=0.76 spd=0 km=0.01
+[11-30 16:35:08] SOC 60 -> 62  vm=76.53 rv=76.55 sag=0.00 thr=0.76 spd=0 km=0.01
+[11-30 16:35:09] SOC 62 -> 64  vm=76.53 rv=76.53 sag=0.00 thr=0.76 spd=0 km=0.01
+[11-30 16:35:10] SOC 64 -> 66  vm=76.53 rv=76.55 sag=0.00 thr=0.76 spd=0 km=0.01
+[11-30 16:35:11] SOC 66 -> 68  vm=76.53 rv=76.53 sag=0.00 thr=0.76 spd=0 km=0.01
+[11-30 16:35:12] SOC 68 -> 70  vm=76.53 rv=76.55 sag=0.00 thr=0.76 spd=0 km=0.01
+[11-30 16:35:13] SOC 70 -> 72  vm=76.53 rv=76.53 sag=0.00 thr=0.76 spd=0 km=0.01
+[11-30 16:35:14] SOC 72 -> 74  vm=76.53 rv=76.55 sag=0.00 thr=0.76 spd=0 km=0.01
+[11-30 16:35:15] SOC 74 -> 76  vm=76.53 rv=76.55 sag=0.00 thr=0.76 spd=0 km=0.01
+[11-30 16:35:16] SOC 76 -> 78  vm=76.53 rv=76.55 sag=0.00 thr=0.76 spd=0 km=0.01
+[11-30 16:35:17] SOC 78 -> 80  vm=76.53 rv=76.55 sag=0.00 thr=0.76 spd=0 km=0.01
+[11-30 16:35:18] SOC 80 -> 82  vm=76.53 rv=76.55 sag=0.00 thr=0.76 spd=0 km=0.01
+[11-30 16:35:19] SOC 82 -> 84  vm=76.53 rv=76.55 sag=0.00 thr=0.76 spd=0 km=0.01
+[11-30 16:35:20] SOC 84 -> 86  vm=76.53 rv=76.55 sag=0.00 thr=0.76 spd=0 km=0.01
+[11-30 16:35:21] SOC 86 -> 88  vm=76.53 rv=76.55 sag=0.00 thr=0.76 spd=0 km=0.01
+[11-30 16:35:22] SOC 88 -> 90  vm=76.53 rv=76.58 sag=0.00 thr=0.76 spd=0 km=0.01
+[11-30 16:35:28] gps rejected: acc=4m jitter=60 badacc=0 jump=0 ok=0
+[11-30 16:35:40] SOC 90 -> 88  vm=76.55 rv=77.01 sag=1.48 thr=1.90 spd=10 km=0.01
+[11-30 16:36:29] gps rejected: acc=4m jitter=79 badacc=0 jump=0 ok=27
+[11-30 16:37:30] gps rejected: acc=4m jitter=100 badacc=0 jump=0 ok=65
+[11-30 16:38:31] gps rejected: acc=11m jitter=102 badacc=0 jump=0 ok=71
+[11-30 16:39:35] gps rejected: acc=10m jitter=102 badacc=0 jump=0 ok=71
+[11-30 16:40:30] rest cal #1 @120s parked
+[11-30 16:40:30] soc anchored at rest v=75.4 soc=82 km=0.23
+[11-30 16:40:38] gps rejected: acc=12m jitter=102 badacc=0 jump=0 ok=71
+[11-30 16:41:41] gps rejected: acc=10m jitter=102 badacc=0 jump=0 ok=71
+[11-30 16:42:42] gps rejected: acc=19m jitter=106 badacc=0 jump=0 ok=79
+[11-30 16:43:43] gps rejected: acc=13m jitter=118 badacc=0 jump=0 ok=90
+[11-30 16:44:46] gps rejected: acc=12m jitter=118 badacc=0 jump=0 ok=90
+[11-30 16:45:29] rest cal #1 @120s parked
+[11-30 16:45:29] soc stale rest 75.4V -> 82% > ledger 82%; ignore
+[11-30 16:45:49] gps rejected: acc=16m jitter=118 badacc=0 jump=0 ok=90
+[11-30 16:46:52] gps rejected: acc=22m jitter=118 badacc=0 jump=0 ok=90
+[11-30 16:47:53] gps rejected: acc=15m jitter=118 badacc=0 jump=0 ok=92
+[11-30 16:48:54] gps rejected: acc=31m jitter=126 badacc=0 jump=1 ok=126
+[11-30 16:49:55] gps rejected: acc=15m jitter=134 badacc=0 jump=2 ok=149
+[11-30 16:50:58] gps rejected: acc=15m jitter=134 badacc=0 jump=2 ok=149
+[11-30 16:51:47] rest cal #1 @120s parked
+[11-30 16:51:47] soc stale rest 75.4V -> 82% > ledger 82%; ignore
+[11-30 16:52:01] gps rejected: acc=16m jitter=134 badacc=0 jump=2 ok=149
+[11-30 16:53:04] gps rejected: acc=15m jitter=134 badacc=0 jump=2 ok=149
+[11-30 16:54:07] gps rejected: acc=13m jitter=134 badacc=0 jump=2 ok=149
+[11-30 16:54:48] rest cal #2 @301s parked
+[11-30 16:54:48] soc stale rest 75.4V -> 82% > ledger 82%; ignore
+[11-30 16:55:08] gps rejected: acc=11m jitter=134 badacc=0 jump=2 ok=158
+[11-30 16:56:10] gps rejected: acc=13m jitter=134 badacc=0 jump=2 ok=158
+[11-30 16:56:58] rest cal #1 @120s parked
+[11-30 16:56:58] soc stale rest 75.4V -> 82% > ledger 82%; ignore
+[11-30 16:57:13] gps rejected: acc=14m jitter=134 badacc=0 jump=2 ok=158
+[11-30 16:58:16] gps rejected: acc=29m jitter=134 badacc=0 jump=2 ok=158
+[11-30 16:59:19] gps rejected: acc=17m jitter=134 badacc=0 jump=2 ok=158
+[11-30 16:59:59] rest cal #2 @301s parked
+[11-30 16:59:59] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 17:00:22] gps rejected: acc=34m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:01:25] gps rejected: acc=16m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:02:28] gps rejected: acc=38m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:03:00] rest cal #3 @482s parked
+[11-30 17:03:00] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 17:03:31] gps rejected: acc=16m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:04:33] gps rejected: acc=38m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:05:35] gps rejected: acc=21m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:06:38] gps rejected: acc=16m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:08:02] gps rejected: acc=51m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:09:03] gps rejected: acc=11m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:10:06] gps rejected: acc=15m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:11:13] gps rejected: acc=45m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:12:14] gps rejected: acc=36m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:13:17] gps rejected: acc=43m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:14:18] gps rejected: acc=50m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:15:19] gps rejected: acc=37m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:16:20] gps rejected: acc=27m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:17:23] gps rejected: acc=30m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:18:26] gps rejected: acc=17m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:19:30] gps rejected: acc=43m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:20:32] gps rejected: acc=26m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:21:35] gps rejected: acc=39m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:22:38] gps rejected: acc=40m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:23:41] gps rejected: acc=51m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:24:42] gps rejected: acc=35m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:25:45] gps rejected: acc=19m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:26:48] gps rejected: acc=15m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:27:51] gps rejected: acc=50m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:29:02] gps rejected: acc=45m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:30:05] gps rejected: acc=31m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:31:27] gps rejected: acc=41m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:32:29] gps rejected: acc=16m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:33:42] gps rejected: acc=52m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:35:11] gps rejected: acc=50m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:36:15] gps rejected: acc=33m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:37:16] gps rejected: acc=37m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:38:20] gps rejected: acc=49m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:39:23] gps rejected: acc=14m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:40:26] gps rejected: acc=14m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:41:29] gps rejected: acc=15m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:42:32] gps rejected: acc=16m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:43:35] gps rejected: acc=15m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:44:38] gps rejected: acc=18m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:45:41] gps rejected: acc=29m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:46:44] gps rejected: acc=14m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:47:47] gps rejected: acc=19m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:48:50] gps rejected: acc=45m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:49:51] gps rejected: acc=33m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:50:54] gps rejected: acc=24m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:51:57] gps rejected: acc=17m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:53:00] gps rejected: acc=21m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:54:03] gps rejected: acc=22m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:55:06] gps rejected: acc=45m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:56:09] gps rejected: acc=15m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:57:48] gps rejected: acc=42m jitter=134 badacc=0 jump=2 ok=158
+[11-30 17:58:51] gps rejected: acc=15m jitter=134 badacc=0 jump=2 ok=158
+[11-30 18:00:08] gps rejected: acc=45m jitter=134 badacc=0 jump=2 ok=158
+[11-30 18:01:09] gps rejected: acc=26m jitter=134 badacc=0 jump=2 ok=158
+[11-30 18:02:20] gps rejected: acc=48m jitter=134 badacc=0 jump=2 ok=158
+[11-30 18:03:23] gps rejected: acc=18m jitter=134 badacc=0 jump=2 ok=158
+[11-30 18:04:26] gps rejected: acc=12m jitter=134 badacc=0 jump=2 ok=158
+[11-30 18:05:29] gps rejected: acc=23m jitter=134 badacc=0 jump=2 ok=158
+[11-30 18:35:13] build v1.0.69
+[11-30 18:35:13] gap since last run: 28 min (odometer may be short)
+[11-30 18:35:13] restored last soc=86 (1h ago)
+[11-30 18:35:14] gps rejected: acc=10m jitter=0 badacc=0 jump=0 ok=0
+[11-30 18:35:16] soc: window fresh; hold 82 (samples=2)
+[11-30 18:38:31] gps rejected: acc=4m jitter=6 badacc=0 jump=0 ok=190
+[11-30 18:38:50] SOC 82 -> 84  vm=77.56 rv=77.80 sag=0.00 thr=0.76 spd=0 km=1.52
+[11-30 18:38:51] SOC 84 -> 86  vm=77.58 rv=77.80 sag=0.00 thr=0.76 spd=0 km=1.52
+[11-30 18:38:52] SOC 86 -> 88  vm=77.59 rv=77.83 sag=0.00 thr=0.76 spd=0 km=1.52
+[11-30 18:38:53] SOC 88 -> 90  vm=77.61 rv=77.83 sag=0.00 thr=0.76 spd=0 km=1.52
+[11-30 18:38:54] SOC 90 -> 92  vm=77.62 rv=77.83 sag=0.00 thr=0.76 spd=0 km=1.52
+[11-30 18:38:55] SOC 92 -> 94  vm=77.63 rv=77.85 sag=0.00 thr=0.76 spd=0 km=1.52
+[11-30 18:39:08] SOC 94 -> 92  vm=77.80 rv=74.14 sag=0.95 thr=1.50 spd=2 km=1.52
+[11-30 18:39:50] gps rejected: acc=4m jitter=52 badacc=0 jump=0 ok=223
+[11-30 18:40:10] SOC 92 -> 94  vm=77.56 rv=77.80 sag=0.00 thr=0.76 spd=0 km=1.61
+[11-30 18:40:29] SOC 94 -> 96  vm=77.80 rv=78.01 sag=0.00 thr=0.76 spd=0 km=1.61
+[11-30 18:40:51] gps rejected: acc=4m jitter=113 badacc=0 jump=0 ok=223
+[11-30 18:41:23] SOC 96 -> 98  vm=78.17 rv=78.22 sag=0.00 thr=0.76 spd=0 km=1.61
+[11-30 18:41:50] rest cal #1 @120s parked
+[11-30 18:41:50] soc anchored at rest v=78.3 soc=98 km=1.61
+[11-30 18:41:54] gps rejected: acc=4m jitter=113 badacc=0 jump=0 ok=223
+[11-30 18:42:57] gps rejected: acc=4m jitter=113 badacc=0 jump=0 ok=223
+[11-30 18:44:00] gps rejected: acc=4m jitter=113 badacc=0 jump=0 ok=223
+[11-30 18:45:01] gps rejected: acc=4m jitter=125 badacc=0 jump=0 ok=230
+[11-30 18:46:03] gps rejected: acc=4m jitter=175 badacc=0 jump=0 ok=230
+[11-30 18:47:04] gps rejected: acc=5m jitter=192 badacc=0 jump=0 ok=259
+[11-30 18:48:05] gps rejected: acc=4m jitter=200 badacc=0 jump=0 ok=278
+[11-30 18:49:06] gps rejected: acc=4m jitter=200 badacc=0 jump=0 ok=278
+[11-30 18:49:38] rest cal #1 @120s parked
+[11-30 18:49:38] soc anchored at rest v=77.6 soc=95 km=1.73
+[11-30 18:50:09] gps rejected: acc=4m jitter=200 badacc=0 jump=0 ok=278
+[11-30 18:51:12] gps rejected: acc=4m jitter=200 badacc=0 jump=0 ok=278
+[11-30 18:52:15] gps rejected: acc=10m jitter=200 badacc=0 jump=0 ok=278
+[11-30 18:52:39] rest cal #2 @301s parked
+[11-30 18:52:39] soc anchored at rest v=77.6 soc=95 km=1.73
+[11-30 18:53:18] gps rejected: acc=11m jitter=200 badacc=0 jump=0 ok=278
+[11-30 18:54:21] gps rejected: acc=6m jitter=200 badacc=0 jump=0 ok=278
+[11-30 18:55:24] gps rejected: acc=4m jitter=200 badacc=0 jump=0 ok=278
+[11-30 18:55:40] rest cal #3 @482s parked
+[11-30 18:55:40] soc anchored at rest v=77.6 soc=95 km=1.73
+[11-30 18:56:27] gps rejected: acc=5m jitter=200 badacc=0 jump=0 ok=278
+[11-30 18:57:30] gps rejected: acc=4m jitter=200 badacc=0 jump=0 ok=278
+[11-30 18:58:33] gps rejected: acc=5m jitter=200 badacc=0 jump=0 ok=278
+[11-30 18:59:36] gps rejected: acc=5m jitter=200 badacc=0 jump=0 ok=278
+[11-30 19:00:37] gps rejected: acc=14m jitter=201 badacc=0 jump=0 ok=278
+[11-30 19:01:38] gps rejected: acc=40m jitter=205 badacc=0 jump=0 ok=279
+[11-30 19:02:19] rest cal #1 @120s parked
+[11-30 19:02:19] soc stale rest 77.6V -> 95% > ledger 95%; ignore
+[11-30 19:05:20] rest cal #2 @301s parked
+[11-30 19:05:20] soc stale rest 77.6V -> 95% > ledger 95%; ignore
+[11-30 19:06:44] gps rejected: acc=27m jitter=205 badacc=0 jump=0 ok=279
+[11-30 19:08:21] rest cal #3 @482s parked
+[11-30 19:08:21] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 19:09:04] gps rejected: acc=14m jitter=205 badacc=0 jump=0 ok=279
+[11-30 19:10:07] gps rejected: acc=5m jitter=205 badacc=0 jump=0 ok=279
+[11-30 19:11:10] gps rejected: acc=4m jitter=205 badacc=0 jump=0 ok=279
+[11-30 19:12:13] gps rejected: acc=4m jitter=205 badacc=0 jump=0 ok=279
+[11-30 19:13:16] gps rejected: acc=15m jitter=205 badacc=0 jump=0 ok=279
+[11-30 19:14:17] gps rejected: acc=5m jitter=205 badacc=0 jump=0 ok=279
+[11-30 19:15:18] gps rejected: acc=6m jitter=205 badacc=0 jump=0 ok=280
+[11-30 19:15:59] rest cal #1 @120s parked
+[11-30 19:15:59] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 19:16:21] gps rejected: acc=4m jitter=205 badacc=0 jump=0 ok=280
+[11-30 19:17:24] gps rejected: acc=5m jitter=205 badacc=0 jump=0 ok=280
+[11-30 19:18:27] gps rejected: acc=4m jitter=205 badacc=0 jump=0 ok=280
+[11-30 19:19:00] rest cal #2 @301s parked
+[11-30 19:19:00] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 19:22:01] rest cal #3 @482s parked
+[11-30 19:22:01] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 19:24:49] gps rejected: acc=32m jitter=205 badacc=0 jump=0 ok=280
+[11-30 19:25:50] gps rejected: acc=175m jitter=207 badacc=41 jump=0 ok=285
+[11-30 19:26:51] gps rejected: acc=189m jitter=207 badacc=102 jump=0 ok=285
+[11-30 19:27:52] gps rejected: acc=164m jitter=207 badacc=163 jump=0 ok=285
+[11-30 19:29:13] gps rejected: acc=13m jitter=207 badacc=203 jump=0 ok=285
+[11-30 19:30:14] gps rejected: acc=4m jitter=230 badacc=203 jump=0 ok=288
+[11-30 19:31:17] gps rejected: acc=4m jitter=235 badacc=203 jump=0 ok=289
+[11-30 19:31:19] rest cal #1 @120s parked
+[11-30 19:31:19] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 19:32:20] gps rejected: acc=4m jitter=235 badacc=203 jump=0 ok=289
+[11-30 19:33:23] gps rejected: acc=4m jitter=235 badacc=203 jump=0 ok=289
+[11-30 19:34:20] rest cal #2 @301s parked
+[11-30 19:34:20] soc calibrate skipped: no settled voltage (waiting first stop)
+[11-30 19:34:26] gps rejected: acc=4m jitter=235 badacc=203 jump=0 ok=289
+[11-30 19:35:29] gps rejected: acc=4m jitter=235 badacc=203 jump=0 ok=289
+[11-30 19:35:38] soc: link back after 48 min; snap confirm window open
+[11-30 19:35:38] soc: window fresh; hold 95 (samples=1)
+[11-30 19:35:38] SOC 98 -> 95  vm=NaN rv=76.16 sag=0.00 thr=0.76 spd=NaN km=1.88
+[11-30 19:35:44] SOC 95 -> 97  vm=78.69 rv=76.16 sag=0.17 thr=0.76 spd=2 km=1.88
+[11-30 19:35:46] SOC 97 -> 99  vm=78.83 rv=78.69 sag=0.17 thr=0.76 spd=2 km=1.88
+[11-30 19:36:32] gps rejected: acc=4m jitter=235 badacc=203 jump=0 ok=289
+[11-30 19:37:19] full charge: trip reset (1.88 km folded into odo accum 733.88)
+[11-30 19:37:19] full anchor @ 78.7V / 0.0km
+[11-30 19:37:21] rest cal #3 @482s parked
+[11-30 19:37:21] soc anchored at rest v=78.7 soc=100 km=0.00
+[11-30 19:37:35] gps rejected: acc=4m jitter=235 badacc=203 jump=0 ok=289
+[11-30 19:38:38] gps rejected: acc=4m jitter=235 badacc=203 jump=0 ok=289
+[11-30 19:39:41] gps rejected: acc=4m jitter=235 badacc=203 jump=0 ok=289
+[11-30 19:40:44] gps rejected: acc=4m jitter=235 badacc=203 jump=0 ok=289
+[11-30 19:41:45] gps rejected: acc=94m jitter=243 badacc=214 jump=0 ok=293
+[11-30 19:42:01] soc: window fresh; hold 99 (samples=2)
+[11-30 19:42:46] gps rejected: acc=7m jitter=279 badacc=233 jump=0 ok=299
+[11-30 19:43:48] gps rejected: acc=9m jitter=305 badacc=233 jump=0 ok=299
+[11-30 19:44:11] rest cal #1 @120s parked
+[11-30 19:44:11] soc anchored at rest v=78.7 soc=100 km=0.04
+[11-30 19:44:51] gps rejected: acc=7m jitter=305 badacc=233 jump=0 ok=299
+[11-30 19:45:54] gps rejected: acc=5m jitter=305 badacc=233 jump=0 ok=299
+[11-30 19:46:57] gps rejected: acc=8m jitter=305 badacc=233 jump=0 ok=299
+[11-30 19:47:12] rest cal #2 @301s parked
+[11-30 19:47:12] soc anchored at rest v=78.7 soc=100 km=0.04
+[11-30 19:47:58] gps rejected: acc=7m jitter=305 badacc=233 jump=0 ok=299
+[11-30 19:53:47] gps rejected: acc=4m jitter=306 badacc=233 jump=0 ok=647
+[11-30 19:54:12] SOC 99 -> 97  vm=77.96 rv=78.01 sag=0.00 thr=0.76 spd=0 km=1.68
+[11-30 19:54:48] gps rejected: acc=4m jitter=367 badacc=233 jump=0 ok=647
+[11-30 19:55:47] rest cal #1 @120s parked
+[11-30 19:55:47] soc anchored at rest v=78.3 soc=98 km=1.68
+[11-30 19:55:51] gps rejected: acc=4m jitter=367 badacc=233 jump=0 ok=647
+[11-30 19:59:17] gps rejected: acc=6m jitter=367 badacc=233 jump=0 ok=831
+[11-30 20:00:18] gps rejected: acc=4m jitter=408 badacc=233 jump=0 ok=851
+[11-30 20:00:19] boot -> service start
+[11-30 20:00:19] build v1.0.69
+[11-30 20:00:19] restored last soc=97 (0h ago)
+[11-30 20:00:20] gps rejected: acc=4m jitter=0 badacc=0 jump=0 ok=0
+[11-30 20:00:21] soc: window fresh; hold 97 (samples=1)
+[11-30 20:01:21] gps rejected: acc=4m jitter=60 badacc=0 jump=0 ok=0
+[11-30 20:02:24] gps rejected: acc=4m jitter=66 badacc=0 jump=0 ok=0
+[11-30 20:02:26] rest cal #1 @120s parked
+[11-30 20:02:26] soc anchored at rest v=78.2 soc=98 km=2.75
+[11-30 20:03:27] gps rejected: acc=4m jitter=66 badacc=0 jump=0 ok=0
+[11-30 20:04:30] gps rejected: acc=4m jitter=66 badacc=0 jump=0 ok=0
+[11-30 20:05:26] rest cal #2 @300s parked
+[11-30 20:05:26] soc anchored at rest v=78.3 soc=99 km=2.75
+[11-30 20:05:33] gps rejected: acc=4m jitter=66 badacc=0 jump=0 ok=0
+[11-30 20:06:36] gps rejected: acc=4m jitter=66 badacc=0 jump=0 ok=0
+[11-30 20:07:29] SOC 97 -> 99  vm=78.51 rv=78.35 sag=0.07 thr=0.76 spd=1 km=2.76
+[11-30 20:07:37] gps rejected: acc=4m jitter=82 badacc=0 jump=0 ok=12
+[11-30 20:08:39] gps rejected: acc=4m jitter=93 badacc=0 jump=0 ok=60
+[11-30 20:10:31] gps rejected: acc=4m jitter=101 badacc=0 jump=0 ok=163
+[11-30 20:10:52] SOC 99 -> 97  vm=77.46 rv=77.56 sag=0.00 thr=0.76 spd=0 km=3.52
+[11-30 20:10:53] SOC 97 -> 95  vm=77.46 rv=77.56 sag=0.00 thr=0.76 spd=0 km=3.52
+[11-30 20:15:02] gps rejected: acc=4m jitter=143 badacc=0 jump=0 ok=392
+[11-30 20:17:41] soc: window fresh; hold 95 (samples=2)
+[11-30 20:18:45] gps rejected: acc=4m jitter=198 badacc=0 jump=0 ok=559
+[11-30 20:21:30] gps rejected: acc=4m jitter=223 badacc=0 jump=0 ok=698
+[11-30 20:22:12] SOC 95 -> 93  vm=75.72 rv=77.12 sag=0.00 thr=0.76 spd=0 km=7.34
+[11-30 20:22:13] SOC 93 -> 91  vm=75.80 rv=77.12 sag=0.00 thr=0.76 spd=0 km=7.34
+[11-30 20:22:16] SOC 91 -> 89  vm=76.55 rv=77.14 sag=0.05 thr=0.76 spd=1 km=7.34
+[11-30 20:22:24] SOC 89 -> 91  vm=77.01 rv=77.22 sag=0.00 thr=0.76 spd=0 km=7.34
+[11-30 20:22:31] gps rejected: acc=8m jitter=259 badacc=0 jump=0 ok=722
+[11-30 20:22:42] SOC 91 -> 93  vm=77.20 rv=77.33 sag=0.00 thr=0.76 spd=0 km=7.34
+[11-30 20:23:32] gps rejected: acc=4m jitter=291 badacc=0 jump=0 ok=724
+[11-30 20:23:57] SOC 93 -> 95  vm=77.56 rv=77.59 sag=0.00 thr=0.76 spd=0 km=7.35
+[11-30 20:24:33] gps rejected: acc=4m jitter=351 badacc=0 jump=0 ok=725
+[11-30 20:25:34] gps rejected: acc=4m jitter=361 badacc=0 jump=0 ok=725
+[11-30 20:25:42] rest cal #1 @120s parked
+[11-30 20:25:42] soc anchored at rest v=77.7 soc=96 km=7.35
+[11-30 20:26:37] gps rejected: acc=10m jitter=361 badacc=0 jump=0 ok=725
+[11-30 20:27:40] gps rejected: acc=11m jitter=361 badacc=0 jump=0 ok=725
+[11-30 20:28:42] rest cal #2 @300s parked
+[11-30 20:28:42] soc anchored at rest v=77.8 soc=96 km=7.35
+[11-30 20:28:43] gps rejected: acc=10m jitter=361 badacc=0 jump=0 ok=725
+[11-30 20:29:46] gps rejected: acc=10m jitter=361 badacc=0 jump=0 ok=725
+[11-30 20:30:49] gps rejected: acc=10m jitter=361 badacc=0 jump=0 ok=725
+[11-30 20:31:43] rest cal #3 @481s parked
+[11-30 20:31:43] soc anchored at rest v=77.8 soc=96 km=7.35
+[11-30 20:31:52] gps rejected: acc=4m jitter=361 badacc=0 jump=0 ok=725
+[11-30 20:32:55] gps rejected: acc=10m jitter=361 badacc=0 jump=0 ok=725
+[11-30 20:33:58] gps rejected: acc=4m jitter=361 badacc=0 jump=0 ok=725
+[11-30 20:35:01] gps rejected: acc=4m jitter=361 badacc=0 jump=0 ok=725
+[11-30 20:36:27] gps rejected: acc=4m jitter=373 badacc=0 jump=0 ok=790
+[11-30 20:37:28] gps rejected: acc=4m jitter=405 badacc=0 jump=0 ok=818
+[11-30 20:38:31] gps rejected: acc=4m jitter=447 badacc=0 jump=0 ok=818
+[11-30 20:39:09] rest cal #1 @120s parked
+[11-30 20:39:09] soc anchored at rest v=77.7 soc=96 km=7.63
+[11-30 20:39:34] gps rejected: acc=4m jitter=447 badacc=0 jump=0 ok=818
+[11-30 20:40:37] gps rejected: acc=4m jitter=447 badacc=0 jump=0 ok=818
+[11-30 20:42:19] gps rejected: acc=4m jitter=447 badacc=0 jump=0 ok=913
+[11-30 20:43:20] gps rejected: acc=4m jitter=460 badacc=0 jump=0 ok=960
+[11-30 20:43:35] SOC 95 -> 93  vm=76.91 rv=77.04 sag=0.00 thr=0.76 spd=0 km=8.44
+[11-30 20:44:22] gps rejected: acc=4m jitter=515 badacc=0 jump=0 ok=960
+[11-30 20:45:15] rest cal #1 @120s parked
+[11-30 20:45:15] soc anchored at rest v=77.5 soc=95 km=8.44
+[11-30 20:45:25] gps rejected: acc=4m jitter=515 badacc=0 jump=0 ok=960
+[11-30 20:46:27] SOC 93 -> 95  vm=77.56 rv=77.56 sag=0.00 thr=0.76 spd=0 km=8.44
+[11-30 20:46:28] gps rejected: acc=4m jitter=515 badacc=0 jump=0 ok=960
+[11-30 20:47:31] gps rejected: acc=4m jitter=515 badacc=0 jump=0 ok=960
+[11-30 20:48:16] rest cal #2 @301s parked
+[11-30 20:48:16] soc anchored at rest v=77.6 soc=96 km=8.44
+[11-30 20:48:34] gps rejected: acc=4m jitter=515 badacc=0 jump=0 ok=960
+[11-30 20:49:37] gps rejected: acc=4m jitter=515 badacc=0 jump=0 ok=960
+[11-30 20:50:40] gps rejected: acc=4m jitter=515 badacc=0 jump=0 ok=960
+[11-30 20:51:16] rest cal #3 @481s parked
+[11-30 20:51:16] soc anchored at rest v=77.7 soc=96 km=8.44
+[11-30 20:51:43] gps rejected: acc=4m jitter=515 badacc=0 jump=0 ok=960
+[11-30 20:53:21] gps rejected: acc=4m jitter=516 badacc=0 jump=0 ok=1018
+[11-30 20:53:41] SOC 95 -> 93  vm=76.48 rv=77.07 sag=0.00 thr=0.76 spd=0 km=8.84
+[11-30 20:53:42] SOC 93 -> 91  vm=76.80 rv=77.09 sag=0.00 thr=0.76 spd=0 km=8.84
+[11-30 20:56:49] gps rejected: acc=4m jitter=543 badacc=0 jump=0 ok=1199
+[11-30 20:57:09] SOC 91 -> 89  vm=74.61 rv=76.86 sag=0.00 thr=0.76 spd=0 km=9.97
+[11-30 20:57:16] SOC 89 -> 90  vm=74.64 rv=76.91 sag=0.16 thr=0.76 spd=2 km=9.97
+[11-30 20:57:18] SOC 90 -> 88  vm=74.64 rv=76.93 sag=0.10 thr=0.76 spd=1 km=9.97
+[11-30 20:57:30] SOC 88 -> 90  vm=76.86 rv=77.04 sag=0.00 thr=0.76 spd=0 km=9.97
+[11-30 20:57:50] gps rejected: acc=4m jitter=595 badacc=0 jump=0 ok=1206
+[11-30 21:01:01] gps rejected: acc=4m jitter=625 badacc=0 jump=0 ok=1367
+[11-30 21:02:03] gps rejected: acc=4m jitter=639 badacc=0 jump=0 ok=1410
+[11-30 21:02:30] SOC 90 -> 88  vm=75.85 rv=74.16 sag=0.00 thr=0.76 spd=NaN km=11.06
+[11-30 21:03:05] SOC 88 -> 90  vm=76.83 rv=76.96 sag=0.00 thr=0.76 spd=NaN km=11.06
+[11-30 21:03:29] SOC 90 -> 92  vm=76.96 rv=77.04 sag=0.00 thr=0.76 spd=NaN km=11.06
+[11-30 21:05:31] soc: link back after 1 min; snap confirm window open
+[11-30 21:05:31] soc: window fresh; hold 92 (samples=2)
+[11-30 21:06:33] gps rejected: acc=4m jitter=642 badacc=0 jump=0 ok=1428
+[11-30 21:10:01] gps rejected: acc=4m jitter=652 badacc=0 jump=0 ok=1625
+[11-30 21:11:07] gps rejected: acc=4m jitter=664 badacc=0 jump=0 ok=1678
+[11-30 21:13:06] SOC 92 -> 90  vm=75.65 rv=73.08 sag=5.50 thr=3.55 spd=38 km=14.40
+[11-30 21:17:13] SOC 90 -> 88  vm=76.94 rv=71.12 sag=5.10 thr=2.81 spd=31 km=16.62
+[11-30 21:18:56] gps rejected: acc=4m jitter=677 badacc=0 jump=0 ok=2134
+[11-30 21:19:57] gps rejected: acc=4m jitter=692 badacc=0 jump=0 ok=2177
+[11-30 21:20:58] gps rejected: acc=4m jitter=700 badacc=0 jump=0 ok=2177
+[11-30 21:21:59] gps rejected: acc=23m jitter=700 badacc=0 jump=0 ok=2178
+[11-30 21:23:00] gps rejected: acc=22m jitter=710 badacc=0 jump=0 ok=2178
+[11-30 21:23:48] soc: link back after 3 min; snap confirm window open
+[11-30 21:23:48] soc: window fresh; hold 86 (samples=1)
+[11-30 21:24:06] gps rejected: acc=4m jitter=711 badacc=0 jump=0 ok=2194
+[11-30 21:25:27] gps rejected: acc=4m jitter=713 badacc=0 jump=0 ok=2272
+[11-30 21:30:47] gps rejected: acc=4m jitter=724 badacc=0 jump=0 ok=2581
+[11-30 21:31:48] gps rejected: acc=14m jitter=736 badacc=0 jump=0 ok=2581
+[11-30 21:32:49] gps rejected: acc=10m jitter=739 badacc=0 jump=0 ok=2583
+[11-30 21:33:50] gps rejected: acc=17m jitter=739 badacc=0 jump=0 ok=2583
+[11-30 21:34:52] gps rejected: acc=11m jitter=739 badacc=0 jump=0 ok=2583
+[11-30 21:35:45] rest cal #1 @120s parked
+[11-30 21:35:45] soc anchored at rest v=71.4 soc=35 km=20.74
+[11-30 21:35:53] gps rejected: acc=40m jitter=739 badacc=0 jump=0 ok=2588
+[11-30 21:36:54] gps rejected: acc=17m jitter=742 badacc=0 jump=0 ok=2595
+[11-30 21:37:57] gps rejected: acc=12m jitter=742 badacc=0 jump=0 ok=2595
+[11-30 21:38:14] rest cal #1 @120s parked
+[11-30 21:38:14] soc stale rest 71.4V -> 35% > ledger 35%; ignore
+[11-30 21:38:58] gps rejected: acc=11m jitter=742 badacc=0 jump=0 ok=2599
+[11-30 21:40:01] gps rejected: acc=14m jitter=744 badacc=0 jump=0 ok=2599
+[11-30 21:40:36] rest cal #1 @120s parked
+[11-30 21:40:36] soc stale rest 71.4V -> 35% > ledger 35%; ignore
+[11-30 21:41:04] gps rejected: acc=11m jitter=744 badacc=0 jump=0 ok=2599
+[11-30 21:42:07] gps rejected: acc=13m jitter=744 badacc=0 jump=0 ok=2599
+[11-30 21:43:08] gps rejected: acc=12m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 21:44:10] gps rejected: acc=12m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 21:44:30] rest cal #1 @120s parked
+[11-30 21:44:30] soc stale rest 71.4V -> 35% > ledger 35%; ignore
+[11-30 21:45:13] gps rejected: acc=16m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 21:46:16] gps rejected: acc=15m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 21:47:19] gps rejected: acc=15m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 21:47:32] rest cal #2 @302s parked
+[11-30 21:47:32] soc stale rest 71.4V -> 35% > ledger 35%; ignore
+[11-30 21:48:22] gps rejected: acc=14m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 21:49:25] gps rejected: acc=17m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 21:50:28] gps rejected: acc=19m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 21:50:32] rest cal #3 @482s parked
+[11-30 21:50:32] soc stale rest 71.4V -> 35% > ledger 35%; ignore
+[11-30 21:51:31] gps rejected: acc=15m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 21:52:34] gps rejected: acc=14m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 21:53:37] gps rejected: acc=13m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 21:54:40] gps rejected: acc=13m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 21:55:43] gps rejected: acc=13m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 21:56:46] gps rejected: acc=14m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 21:57:49] gps rejected: acc=14m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 21:58:52] gps rejected: acc=11m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 21:59:55] gps rejected: acc=14m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:00:58] gps rejected: acc=15m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:02:01] gps rejected: acc=11m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:03:04] gps rejected: acc=11m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:04:07] gps rejected: acc=11m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:05:10] gps rejected: acc=12m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:06:13] gps rejected: acc=12m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:07:16] gps rejected: acc=15m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:08:19] gps rejected: acc=15m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:09:22] gps rejected: acc=13m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:10:25] gps rejected: acc=12m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:11:28] gps rejected: acc=12m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:12:31] gps rejected: acc=11m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:13:34] gps rejected: acc=11m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:14:37] gps rejected: acc=10m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:15:40] gps rejected: acc=11m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:16:43] gps rejected: acc=11m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:17:46] gps rejected: acc=12m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:18:49] gps rejected: acc=12m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:19:52] gps rejected: acc=12m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:20:55] gps rejected: acc=13m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:21:58] gps rejected: acc=10m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:23:01] gps rejected: acc=12m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:24:04] gps rejected: acc=22m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:25:07] gps rejected: acc=11m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:26:10] gps rejected: acc=14m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:27:13] gps rejected: acc=13m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:28:16] gps rejected: acc=13m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:29:19] gps rejected: acc=12m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:30:22] gps rejected: acc=13m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:31:25] gps rejected: acc=13m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:32:28] gps rejected: acc=16m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:33:31] gps rejected: acc=13m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:34:34] gps rejected: acc=15m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:35:37] gps rejected: acc=21m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:36:40] gps rejected: acc=14m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:37:43] gps rejected: acc=11m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:38:46] gps rejected: acc=11m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:39:49] gps rejected: acc=11m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:40:52] gps rejected: acc=10m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:41:55] gps rejected: acc=10m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:42:58] gps rejected: acc=10m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:44:01] gps rejected: acc=10m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:45:04] gps rejected: acc=10m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:46:07] gps rejected: acc=14m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:47:10] gps rejected: acc=16m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:48:13] gps rejected: acc=16m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:49:16] gps rejected: acc=12m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:50:19] gps rejected: acc=12m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:51:22] gps rejected: acc=16m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:52:25] gps rejected: acc=11m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:53:28] gps rejected: acc=13m jitter=751 badacc=0 jump=0 ok=2607
+[11-30 22:54:31] gps rejected: acc=12m jitter=751 badacc=0 jump=0 ok=2607
+
+==============================================================================
+静置样本：电压 vs 显示电量（段长>=60s，spd=0，sag<=0.3）
+==============================================================================
+静置段                   秒     电压     显示     查表     差    src
+15:52:56             96  78.25     97   98.4  -1.4      1
+16:06:40            143  77.54     95   95.1  -0.1      1
+16:17:29             64  77.20     91   93.5  -2.5      1
+16:19:51            299  77.43     93   94.6  -1.6      1
+16:27:57             96  77.17     93   93.4  -0.4      1
+16:57:30            615  76.80     90   91.5  -1.5      1
+17:08:31             88  74.03     87   70.3  16.7      1
+17:11:28            169  73.95     87   69.5  17.5      1
+17:29:44            291  73.80     76   68.0   8.0      1
+17:38:28             66  75.81     87   86.2   0.8      1
+17:41:49            129  75.54     84   83.8   0.2      1
+17:51:13            106  75.67     86   84.9   1.1      1
+21:48:39            243  78.46    100   99.4   0.6      1
+21:53:06             62  78.54    100   99.7   0.3      1
+22:13:13           2652  77.80     96   96.3  -0.3      1
+23:06:49             62  76.88     91   91.9  -0.9      1
+16:50:28            203  74.26     65   72.3  -7.3      1
+16:54:12            126  74.26     71   72.3  -1.3      1
+14:28:03             92  77.67     94   95.7  -1.7      1
+16:34:28             68  76.53     50   90.1 -40.1      1
+18:39:51            382  78.33     98   98.8  -0.8      1
+19:35:39            312  78.67     99  100.0  -1.0      1
+19:42:02            348  78.67     99  100.0  -1.0      1
+19:53:49            139  78.22     97   98.2  -1.2      1
+19:59:39            454  78.30     97   98.6  -1.6      1
+20:21:55            783  77.77     95   96.2  -1.2      1
+20:37:12            201  77.70     95   95.8  -0.8      1
+20:43:16            540  77.62     95   95.5  -0.5      1
+20:56:50             86  76.88     90   91.9  -1.9      1
+21:02:16             78  76.91     90   92.0  -2.0      1

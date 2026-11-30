@@ -97,6 +97,20 @@ class VoltFilter @JvmOverloads constructor(
     /** 真·中位数（0.5 分位）。用于判断"这个窗是否真的静置"。 */
     fun median(nowMs: Long): Float = quantileOf(nowMs, 0.5)
 
+    /**
+     * 窗内 p90−p10 的离散度（v1.0.70）。
+     *
+     * 用来识别"同一窗里有两个电压源"：充电器脉冲、刚拔枪的表面电荷回弹，
+     * 都会让 `value()`（0.9 分位）稳定落在高的一簇上，而真静置的离散度只有 0.1V。
+     * 判据在 [RestVoltGate]。
+     */
+    fun spread(nowMs: Long): Float {
+        val hi = quantileOf(nowMs, 0.9)
+        val lo = quantileOf(nowMs, 0.1)
+        if (hi.isNaN() || lo.isNaN()) return Float.NaN
+        return hi - lo
+    }
+
     fun reset() {
         count = 0
         head = 0

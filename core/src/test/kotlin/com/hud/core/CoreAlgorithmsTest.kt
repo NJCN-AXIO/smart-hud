@@ -1327,4 +1327,46 @@ class SocDisplayTest {
         d.onEstimate(1000L, 90f, false, false)
         assertEquals(82f, d.value(), 0.01f)
     }
+
+    // ---------------- v1.0.70：静置电压双源闸门 ----------------
+
+    @Test
+    fun `真静置的窗口（离散度 0点1V）通过`() {
+        // 11-27 16:19 的实车静置：77.46 / 77.49 / 77.51 / 77.54
+        assertTrue(RestVoltGate.isStable(134, 0.08f))
+        assertTrue(RestVoltGate.isStable(RestVoltGate.MIN_SAMPLES, 0.3f))
+    }
+
+    @Test
+    fun `充电器脉冲的双峰窗口（74点22 与 76点80 互跳）被挡下`() {
+        // 11-27 16:57–17:07 原始日志：0.9 分位 = 76.80（浮电），真静置 74.2
+        assertFalse(RestVoltGate.isStable(307, 2.61f))
+        assertFalse(RestVoltGate.isStable(307, RestVoltGate.MAX_SPREAD_V + 0.01f))
+    }
+
+    @Test
+    fun `样本太少时即便离散度为 0 也不算平台`() {
+        assertFalse(RestVoltGate.isStable(8, 0f))
+        assertFalse(RestVoltGate.isStable(RestVoltGate.MIN_SAMPLES - 1, 0f))
+    }
+
+    @Test
+    fun `离散度缺值时不认`() {
+        assertFalse(RestVoltGate.isStable(100, Float.NaN))
+    }
+
+    @Test
+    fun `VoltFilter 能算出双峰离散度而 0点9 分位挑高值`() {
+        val f = VoltFilter(45000L, 256, 0.9)
+        var t = 0L
+        // 交替喂 74.22 / 76.80 各 60 帧 —— 复刻 11-27 16:57 的现场
+        repeat(60) { i ->
+            f.add(t, if (i % 2 == 0) 74.22f else 76.80f)
+            t += 500L
+        }
+        // 0.9 分位落在高的一簇（这就是旧版把 71% 锚成 91% 的原因）
+        assertEquals(76.80f, f.value(t), 0.01f)
+        assertTrue("离散度应 >1V，实际 ${f.spread(t)}", f.spread(t) > 1f)
+        assertFalse(RestVoltGate.isStable(f.samplesIn(t), f.spread(t)))
+    }
 }
