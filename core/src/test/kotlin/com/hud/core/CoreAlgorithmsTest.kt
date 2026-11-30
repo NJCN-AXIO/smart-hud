@@ -1369,4 +1369,44 @@ class SocDisplayTest {
         assertTrue("离散度应 >1V，实际 ${f.spread(t)}", f.spread(t) > 1f)
         assertFalse(RestVoltGate.isStable(f.samplesIn(t), f.spread(t)))
     }
+
+    // ---------------- v1.0.71：静置电压按里程预算限跌 ----------------
+
+    @Test
+    fun `刚停下回弹的假低值被按里程托住`() {
+        // 11-26 17:02 71.97V → 骑 2.7km → 17:14 停稳只有 68.97V（4 分钟后同车又回到 70.19V）
+        val v = RestSlew.apply(71.97f, 2.7f, 68.97f)
+        assertEquals(69.48f, v, 0.02f)
+    }
+
+    @Test
+    fun `末端真掉得快时不误托`() {
+        // 11-26 19:43 65.12V → 骑 3.4km → 20:14 62.29V（0.83V/km，铅酸末端本来就陡）
+        val v = RestSlew.apply(65.12f, 3.4f, 62.29f)
+        assertEquals(62.29f, v, 0.001f)
+    }
+
+    @Test
+    fun `正常放电一分不托`() {
+        // 11-30 20:06 78.38V → 骑 2.4km → 20:15 77.43V
+        assertEquals(77.43f, RestSlew.apply(78.38f, 2.4f, 77.43f), 0.001f)
+        // 停着不动（0km）也不动
+        assertEquals(77.70f, RestSlew.apply(77.83f, 0f, 77.70f), 0.001f)
+    }
+
+    @Test
+    fun `电压越高每公里预算越紧`() {
+        assertTrue(RestSlew.vPerKm(76f) < RestSlew.vPerKm(70f))
+        assertTrue(RestSlew.vPerKm(70f) < RestSlew.vPerKm(65f))
+        assertEquals(0.45f, RestSlew.vPerKm(78.6f), 0.001f)
+        assertEquals(0.95f, RestSlew.vPerKm(64f), 0.001f)
+    }
+
+    @Test
+    fun `缺值不参与计算`() {
+        assertTrue(RestSlew.floor(Float.NaN, 3f).isNaN())
+        assertEquals(70f, RestSlew.apply(Float.NaN, 3f, 70f), 0.001f)
+        // 读数本身缺值时不许凭空造一个数出来
+        assertTrue(RestSlew.apply(75f, 3f, Float.NaN).isNaN())
+    }
 }

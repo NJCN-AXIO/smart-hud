@@ -30,6 +30,7 @@ import com.hud.core.EnergyBook;
 import com.hud.core.GapFill;
 import com.hud.core.GpsSpeed;
 import com.hud.core.RestVoltGate;
+import com.hud.core.RestSlew;
 import com.hud.core.SocDisplay;
 import com.hud.core.SocModel;
 import com.hud.core.SocSmooth;
@@ -1270,6 +1271,8 @@ public class BleService extends Service implements HudBle.Listener {
         // 之后 20 分钟靠 volt suspect 一点点往下挪 —— 骑手看到的是一整段"电量高、续航短"。
         fullAnchorPendingMs = now;
         fullAnchorPendingV = v;
+        // v1.0.71：新的一箱电，静置链条重新起算（旧链条的下限可能是上一箱的低电压）
+        restSlewDirty = true;
     }
 
     /**
@@ -1945,7 +1948,9 @@ public class BleService extends Service implements HudBle.Listener {
                     }
                 } else {
                     lastVMap = vMap;   // v1.0.32：记下来，日志里能看到"到底拿多少伏去查表"
-                    socVal = soc.soc(vMap);
+                    // v1.0.71：静置时先过"按里程限跌"，别让刚停下的回弹低值直接查表
+                    float vTable = atRest ? guardRestV(now, vMap, false) : vMap;
+                    socVal = soc.soc(vTable);
                     if (Float.isNaN(socVal)) socVal = soc.soc(disp + sag);
                 }
                 // v1.0.36：查表结果再进一次 6 秒窗中位数，压掉单帧跳变（见字段注释）
@@ -2407,6 +2412,17 @@ public class BleService extends Service implements HudBle.Listener {
     private long lowAlertSinceMs;
     /** v1.0.70：账本过期日志的节流（否则每秒一行） */
     private long lastStaleLedgerLogMs;
+    /**
+     * v1.0.71：静置电压的"可信链条"。
+     *
+     * 铅酸刚停下 40–120 秒量到的端电压还低 1.5–2.5V（11-26 傍晚 4 次，最大低 2.5V），
+     * 直接拿去查表就是 10–17 点的假掉电。用"上次可信静置值 + 每公里预算"给个下限。
+     * 一旦检测到充电（双源窗）或满电锚点，链条作废重建 —— 否则浮电会把下限抬得过高。
+     */
+    private float lastRestGoodV = Float.NaN;
+    private float lastRestGoodOdo = Float.NaN;
+    private boolean restSlewDirty;
+    private long lastSlewLogMs;
     /** 里程最近一次"在增长"的时刻：判断车到底是在跑还是停着 */
     private long kmGrowingTs;
     /** v1.0.57：最后一次带载电压（链路掉线时用来判"断电保护"） */
@@ -2657,15 +2673,6 @@ public class BleService extends Service implements HudBle.Listener {
     }
 
     /**
-     * 停车静置校准电量锚点（v1.0.0 的核心）。
-     *
-     * 骑手一天里会在商场门口停很多次，每次停稳都是"量一次静置电压"的机会：
-     * 这时端电压≈开路电压，查表得到的电量是可信的。把它记成锚点，
-     * 骑行时电量就从这个锚点按里程往下走，比拿噪声电压逐秒查表稳得多。
-     *
-     * 同时用「上一次锚点 → 这一次锚点」学习每公里耗电%，越跑越准。
-     */
-    /**
      * v1.0.70：**这一窗静置电压配不配被当真。**
      *
      * 45 秒窗里样本够、且 p90−p10 只有 1V 以内 → 是真正的静置平台。
@@ -2677,6 +2684,55 @@ public class BleService extends Service implements HudBle.Listener {
         return RestVoltGate.INSTANCE.isStable(restFilter.samplesIn(now), restFilter.spread(now));
     }
 
+    /**
+     * v1.0.71：静置电压"按里程预算限跌"。
+     *
+     * 只托底、不抬高；链条遇到充电/满电锚点会先作废一次（[#restSlewDirty]），
+     * 免得浮电把下限抬到真值之上。
+     *
+     * @param update true = 这是"接受下来的静置值"，用它刷新链条（校准路径）；
+     *               false = 只是显示用（每秒都会走），不动链条。
+     */
+    private float guardRestV(long now, float v, boolean update) {
+        if (Float.isNaN(v)) return v;
+        if (restSlewDirty) {
+            restSlewDirty = false;
+            if (update) {
+                lastRestGoodV = v;
+                lastRestGoodOdo = HudState.odoKm;
+            }
+            return v;
+        }
+        if (!Float.isNaN(lastRestGoodV) && !Float.isNaN(lastRestGoodOdo)) {
+            float dkm = HudState.odoKm - lastRestGoodOdo;
+            if (dkm > 0.3f && dkm < 300f) {
+                float floor = RestSlew.INSTANCE.floor(lastRestGoodV, dkm);
+                if (!Float.isNaN(floor) && v < floor) {
+                    if (now - lastSlewLogMs > 60_000L) {
+                        lastSlewLogMs = now;
+                        RawLog.sys(now, String.format(Locale.US,
+                                "rest v held by distance budget: %.2f -> %.2f (%.1fkm since %.2fV, still relaxing?)",
+                                v, floor, dkm, lastRestGoodV));
+                    }
+                    v = floor;
+                }
+            }
+        }
+        if (update) {
+            lastRestGoodV = v;
+            lastRestGoodOdo = HudState.odoKm;
+        }
+        return v;
+    }
+
+    /**
+     * 停车静置校准电量锚点（v1.0.0 的核心）。
+     *
+     * 骑手一天里会在商场门口停很多次，每次停稳都是"量一次静置电压"的机会：
+     * 这时端电压≈开路电压，查表得到的电量是可信的。把它记成锚点，
+     * 骑行时电量就从这个锚点按里程往下走，比拿噪声电压逐秒查表稳得多。
+     * 同时用「上一次锚点 → 这一次锚点」学习每公里耗电%，越跑越准。
+     */
     private void calibrateSocAtRest(long now) {
         if (socTracker == null) return;
         // 闸门一：最近 90 秒里程还在涨 → 车在跑，读到的电压是带载压降，绝不能当开路电压
@@ -2731,11 +2787,16 @@ public class BleService extends Service implements HudBle.Listener {
                 RawLog.sys(now, String.format(Locale.US,
                         "soc calibrate skipped: rest window dual-source (spread %.2fV, %d samples, charger pulse?)",
                         restFilter.spread(now), restFilter.samplesIn(now)));
+                // v1.0.71：这窗里有充电浮电 → "按里程限跌"的链条作废，下次好值重新起算
+                restSlewDirty = true;
                 return;
             }
         }
         // 只有"像静置电压"才校准：低于欠压+0.5 或高于满电+2 的读数多半是异常的
         if (v < prefs.vEmpty() || v > prefs.vFull() + 2f) return;
+        // v1.0.71：刚停下 40–120 秒的读数还低 1.5–2.5V（11-26 傍晚实测 4 次），
+        // 先按"上次可信值 + 每公里预算"托底，再查表。
+        if (!staleV) v = guardRestV(now, v, true);
         float socRest = soc.soc(v);
         if (Float.isNaN(socRest)) return;
         // v1.0.57：学斜率要用"电压说的那个数"，不能用下面能量体检修正过的数 ——
@@ -2821,6 +2882,8 @@ public class BleService extends Service implements HudBle.Listener {
         // （11-26 已累到 96.8km，是续航被压成 6km 的另一半原因）。
         if (!Float.isNaN(pred) && socRest - pred >= 8f && socRest >= 20f) {
             prefs.setChargeAnchor(socRest, HudState.odoKm);
+            // v1.0.71：判定补过电 → 静置链条作废（电压能跳升的地方，里程预算不再成立）
+            restSlewDirty = true;
             RawLog.sys(now, String.format(Locale.US,
                     "charge anchor moved: recharge detected (v=%.1f socV=%.0f ledger %.0f) odo=%.1f",
                     v, socRest, pred, HudState.odoKm));
