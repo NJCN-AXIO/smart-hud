@@ -1409,4 +1409,42 @@ class SocDisplayTest {
         // 读数本身缺值时不许凭空造一个数出来
         assertTrue(RestSlew.apply(75f, 3f, Float.NaN).isNaN())
     }
+
+    // ---------------- v1.0.72：账本作废（离线充过电） ----------------
+
+    @Test
+    fun `离线充满后按电压重锚，电量不再钉在旧账本`() {
+        // 12-01 12:35 现场：昨天 33% 停在家，夜里充电器充到绿灯，App 没开；
+        // 开机后控制器报 77.7V（查表 ≈96%），账本还是 33%
+        val t = SocTracker(perKmPct = 1.25f, anchorSoc = 33f, anchorKm = 10f)
+        assertEquals(30.5f, t.predict(12f), 0.01f)   // 33 − 1.25×2km
+
+        t.forceAnchor(1_000L, 96f, 12f)
+
+        assertEquals(96f, t.anchorSoc, 0.01f)
+        assertEquals(96f, t.shown, 0.01f)
+        // 重锚之后按里程正常往下走，不再回到 33
+        assertEquals(91f, t.predict(16f), 0.05f)
+        assertTrue(t.predict(16f) > 80f)
+    }
+
+    @Test
+    fun `重锚不学斜率`() {
+        // "作废重锚"不是跑出来的耗电，绝不能喂给 %/km
+        val t = SocTracker(perKmPct = 1.25f, anchorSoc = 33f, anchorKm = 10f)
+        t.forceAnchor(1_000L, 96f, 12f)
+        assertEquals(1.25f, t.perKmPct, 0.001f)
+        // 参考点跟着挪到新锚点：下一次学斜率从 96%/12km 起算，不是从 33%/10km
+        assertTrue(t.learnPerKmFromRest(90f, 14f).isNaN())  // 段太短，不学
+    }
+
+    @Test
+    fun `重锚之后不会把上抬账还回去`() {
+        // 重锚把 upMark 清掉：万一之后的静置读数偏低，不会触发"整段还回"那条老通道
+        val t = SocTracker(perKmPct = 1.25f, anchorSoc = 33f, anchorKm = 10f)
+        t.forceAnchor(1_000L, 96f, 12f)
+        // 96 往下走到 88（真掉电），账本应该保持在 88 附近，而不是被弹回 33
+        t.anchorRestGuarded(2_000L, 88f, 20f)
+        assertTrue("anchor was ${t.anchorSoc}", t.anchorSoc > 80f)
+    }
 }

@@ -857,6 +857,8 @@ public class BleService extends Service implements HudBle.Listener {
         // 全部改成中位数（0.5）：上下尖峰都免疫，代价是比"最轻载那一帧"低 0.5–1V。
         if (voltFilter == null) voltFilter = new VoltFilter(3000L, 48, 0.5);
         if (restFilter == null) restFilter = new VoltFilter(45000L, 160, 0.5);
+        // v1.0.72：只喂"没带载"那些帧的 15 秒窗（判"这段静置有没有第二个电压源"）
+        if (quietFilter == null) quietFilter = new VoltFilter(15000L, 80, 0.5);
         // 逐帧 OCV 候选：窗口 45 秒、中位数
         if (ocvCand == null) ocvCand = new VoltFilter(45000L, 160, 0.5);
         HudState.vEmpty = prefs.vEmpty();
@@ -1505,6 +1507,17 @@ public class BleService extends Service implements HudBle.Listener {
         } else if ("PRIORITY-FAIL".equals(what)) {
             HudState.priorityHigh = false;
             HudState.touch();
+        } else if ("FORGET-MAC".equals(what)) {
+            // v1.0.72：连上的那台不是育宁控制器（服务发现里没有 0xFFF0/0xFFF6）。
+            // 必须把落盘的 MAC 清掉，否则下次开机会先照着它直连 3 次（12-01 就是这么白等 4 分 47 秒）。
+            try {
+                prefs.setMac("");
+                prefs.setDevName("");
+                HudState.devLabel = "";
+                RawLog.sys(System.currentTimeMillis(),
+                        "conn: forgot target " + detail + " (not our controller)");
+            } catch (Exception ignored) {
+            }
         }
     }
 
@@ -1840,6 +1853,31 @@ public class BleService extends Service implements HudBle.Listener {
             float sag = Float.isNaN(speedKmh) && Float.isNaN(thrV)
                     ? 0f : loadComp.sagOf(speedKmh, thrV);
             HudState.sagV = sag;
+            // v1.0.72：**"停着"这件事，控制器自己就会说。**
+            // 12-01 12:35 的现场：车停着、77.7V、屏幕上写"骑行·按里程推算 33%"——
+            // 因为 atRest 只看 GPS 静止 20 秒，而用户正好在第 19 秒截了图。
+            // 判据用"没带载"这个物理事实：没有油门、压降≈0。控制器报的速度在停着时会
+            // 在 0/3/6 之间抖（12-01 12:34 那段就是），所以速度只当粗筛（≤8km/h）。
+            boolean ctrlQuiet = !Float.isNaN(speedKmh) && speedKmh <= 8f
+                    && sag < QUIET_SAG_V && (Float.isNaN(thrV) || thrV < 1.5f);
+            if (ctrlQuiet) {
+                if (quietSinceMs == 0L) {
+                    quietSinceMs = now;
+                    quietFilter.reset();
+                }
+                // 只往"这段静置"里喂**原始帧电压**：5 秒显示滤波里还混着刚才骑行的压降，
+                // 12-01 12:34:57 那个 73.90 的坑就是这么来的（原始帧是 77.30）。
+                if (!Float.isNaN(lastRawV)) quietFilter.add(now, lastRawV);
+            } else {
+                quietSinceMs = 0L;
+                quietFilter.reset();
+            }
+            boolean quietRest = quietSinceMs > 0L && now - quietSinceMs >= QUIET_NEED_MS;
+            // v1.0.72：作废用更严的一档 —— 停够 10 秒、样本够、且这段里没有第二个电压源
+            boolean quietStable = quietSinceMs > 0L && now - quietSinceMs >= QUIET_VOID_MS
+                    && quietFilter.samplesIn(now) >= 15
+                    && quietFilter.spread(now) <= QUIET_SPREAD_V;
+            float quietOcv = quietStable ? quietFilter.value(now) : Float.NaN;
             float socByVolt = Float.NaN;
             if (!Float.isNaN(disp)) {
                 // 用"端电压 + 压降估计"查表，尽量贴近开路电压（OCV）
@@ -1902,9 +1940,13 @@ public class BleService extends Service implements HudBle.Listener {
                 boolean atRest = parkedMode
                         || (stationarySince > 0L && now - stationarySince >= 20_000L
                                 && slowEnough && (Float.isNaN(thrV) || thrV < 1.5f))
-                        || (pGearIdle && slowEnough);
+                        || (pGearIdle && slowEnough)
+                        || quietRest;      // v1.0.72：控制器 0 速 + 无压降也算（不等 GPS）
                 // v1.0.53：把口径摆给界面（“停稳·按电压” / “骑行·按里程”）
                 HudState.socAtRest = atRest;
+                // v1.0.72：**账本过期就先作废它，别拿一笔错账按住电压。**
+                // 只在"停着"时判（压降≈0 才是开路电压），且只认"电压比账本高"这个方向。
+                reconcileLedgerVoid(now, atRest, quietStable, quietOcv, soc.soc(quietOcv));
                 // 查表电压优先用"逐帧配平的 OCV 候选"（这个值里已经含了每一帧自己的压降），
                 // v1.0.44：候选样本不够时，**沿用上一次的 vMap**，不再退回"本帧 + 本帧压降"。
                 // 实测（224404 日志）就是这么抖的：ocvCand 样本数在 8 附近来回穿，
@@ -2423,6 +2465,24 @@ public class BleService extends Service implements HudBle.Listener {
     private float lastRestGoodOdo = Float.NaN;
     private boolean restSlewDirty;
     private long lastSlewLogMs;
+    /**
+     * v1.0.72：**账本作废（离线充过电）。**
+     *
+     * 12-01 12:35 的现场：车昨天傍晚 33% 停在家，夜里插充电器充到绿灯（充电器绿 = 满），
+     * App 全程没开。第二天开机时账本还是 33%，而控制器报 77.7V（查表 ≈96%）。
+     * 那一刻在骑行段，显示口径一律走账本 → 屏幕"77.7V / 33% / 骑行·按里程推算"，
+     * 用户原话："我明明充满了，充电器指示灯都变绿了，还显示 33%。"
+     *
+     * 物理依据很干净：**带载只会把电压压下去，永远不会把电压抬上来。**
+     * 所以"电压口径比账本高出一大截"不可能是压降残差，只能是账本过期。
+     * （向下一侧相反：末端塌陷会让电压假低，所以那边仍由 nudge 预算守着，不在这里动。）
+     */
+    private long ledgerVoidSinceMs;
+    private long lastLedgerVoidLogMs;
+    /** v1.0.72：控制器报 0 速 + 几乎无压降，持续多久 —— 不依赖 GPS 的"停着"判据 */
+    private long quietSinceMs;
+    /** v1.0.72：这段静置自己的 15 秒窗（只喂"没带载"的原始帧），判"有没有第二个电压源" */
+    private VoltFilter quietFilter;
     /** 里程最近一次"在增长"的时刻：判断车到底是在跑还是停着 */
     private long kmGrowingTs;
     /** v1.0.57：最后一次带载电压（链路掉线时用来判"断电保护"） */
@@ -2434,6 +2494,23 @@ public class BleService extends Service implements HudBle.Listener {
     private boolean odoSpeedFill;
     /** v1.0.53：带载口径的低压报警线（实测这车"彻底没电"时带载 58.26V） */
     private static final float LOW_VOLT_WARN_V = 60.5f;
+    /** v1.0.72：电压口径比账本高出这么多点、且持续 → 判定"账本过期（离线充过电）" */
+    private static final float LEDGER_VOID_GAP = 18f;
+    private static final long LEDGER_VOID_SUSTAIN_MS = 4_000L;
+    /** 只在中段以上认：更低的地方查表会塌陷，那个方向的错不能靠"更高"来纠 */
+    private static final float LEDGER_VOID_MIN_V = 73.5f;
+    /** "控制器报 0 速 + 压降很小"多久算停着（不依赖 GPS，12-01 站在车边 GPS 差 1 秒没攒够） */
+    private static final float QUIET_SAG_V = 1.5f;
+    private static final long QUIET_NEED_MS = 6_000L;
+    /**
+     * v1.0.72：作废判据要用的"这十来秒电压一直落在同一处"。
+     *
+     * 11-27 17:00 的现场教育过我们：插着充电器时同一窗会交替出现 76.80 / 74.22 两簇，
+     * 只看最后那一帧就会把 74.2V（真值 70%）当成 76.8V（查表 91%）。
+     * 所以作废之前先要求这段静置里 max−min ≤1.2V（和 [RestVoltGate] 一个思路，只是窗口更短）。
+     */
+    private static final long QUIET_VOID_MS = 10_000L;
+    private static final float QUIET_SPREAD_V = 1.2f;
     private float lastKmForMove;
     private float lastSummaryKmF = -1f;
     /** 里程：照 OpenTracks 的精度门限 + 抗漂移/抗跳点 */
@@ -2670,6 +2747,55 @@ public class BleService extends Service implements HudBle.Listener {
         // 所以不在这里立刻校准：交给 tick 里 90 秒/3 分钟/8 分钟三次分段校准。
         restCalCount = 0;
         lastRestCalMs = 0L;
+    }
+
+    /**
+     * v1.0.72：**账本作废（离线充过电）。**
+     *
+     * 12-01 的两次现场叠在一起，把这条的必要性钉死了：
+     * ① 昨天傍晚 33% 停在家，夜里充电器充到绿灯，App 全程没开（`gap since last run: 362 min`）；
+     * ② 今天开机先连错了隔壁那台 smart_ebike，白等 4 分 47 秒，等真连上时
+     *    "开机 60 秒内满电"那条路径（[maybeBootFullReset]）早就过期了；
+     * ③ 真连上后一直在骑行段 → 显示口径一律走 `socTracker.predict()` → 屏幕钉在 33%，
+     *    而控制器同一刻在报 77.7V（查表 ≈96%）。用户看到的是一屏"77.7V / 33%"。
+     *
+     * 判据只用物理上单方向成立的那一条：**带载只会把电压压下去，永远抬不起来。**
+     * 所以"静置电压口径比账本高出 ≥18 点"不可能是压降残差，只能是账本过期。
+     * 反方向（电压假低）在末端会塌陷，仍由 nudge 预算守着，这里一概不碰。
+     *
+     * 条件：停够 10 秒（压降 ≈0、控制器 0 速）+ 这段里 max−min ≤1.2V（没有第二个电压源）
+     * + 电压 ≥73.5V（中段以上）+ 读数持续 4 秒。
+     */
+    private void reconcileLedgerVoid(long now, boolean atRest, boolean quietStable,
+                                     float vOcv, float socByVolt) {
+        if (socTracker == null || !atRest || !quietStable
+                || Float.isNaN(vOcv) || Float.isNaN(socByVolt) || vOcv < LEDGER_VOID_MIN_V) {
+            ledgerVoidSinceMs = 0L;
+            return;
+        }
+        float pred = socTracker.predict(HudState.tripKm);
+        if (Float.isNaN(pred) || socByVolt - pred < LEDGER_VOID_GAP) {
+            ledgerVoidSinceMs = 0L;
+            return;
+        }
+        if (ledgerVoidSinceMs == 0L) ledgerVoidSinceMs = now;
+        if (now - ledgerVoidSinceMs < LEDGER_VOID_SUSTAIN_MS) return;
+        ledgerVoidSinceMs = 0L;
+        socTracker.forceAnchor(now, socByVolt, HudState.tripKm);
+        prefs.setSocAnchorSoc(socTracker.getAnchorSoc());
+        prefs.setSocAnchorKm(socTracker.getAnchorKm());
+        prefs.setSocAnchorTs(now);
+        // 账本都错了，"本箱电从哪儿起算"同样没有意义 —— 就地重新起算
+        prefs.setChargeAnchor(socByVolt, HudState.odoKm);
+        prefs.setCycleSoc(socByVolt);
+        restSlewDirty = true;      // 电压能跳升的地方，里程预算那条下限不再成立
+        if (now - lastLedgerVoidLogMs > 30_000L) {
+            lastLedgerVoidLogMs = now;
+            RawLog.sys(now, String.format(Locale.US,
+                    "soc: ledger voided by voltage (%.0f%% > ledger %.0f%% by %.0f, v=%.2f, at rest)"
+                            + " — 离线充过电？",
+                    socByVolt, pred, socByVolt - pred, vOcv));
+        }
     }
 
     /**

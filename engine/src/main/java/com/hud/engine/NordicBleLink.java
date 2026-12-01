@@ -57,10 +57,23 @@ public final class NordicBleLink implements HudBle.Transport {
     /** 直连几次之后插一次扫描（恢复被占用的 GATT 状态） */
     private static final int DIRECT_TRIES = 3;
 
-    /** 未配置时的兜底名称关键字（和早期版本一致） */
-    private static final String[] AUTO_NAME_HINTS = {
-            "yuning", "育宁", "yn-", "hud", "ebike", "e-bike", "controller", "smartlock"
-    };
+    /**
+     * 强线索：出现即连。育宁控制器自己的广播名就带「育宁」。
+     *
+     * v1.0.72：原来是一张不分轻重的表（含 "ebike"）。12-01 12:28 的现场因此吃了大亏：
+     * 开机扫到隔壁一辆 `0D:55:00:07:CA:CB / smart_ebike`，命中 "ebike" 当场扑上去，
+     * 对方根本不是育宁控制器（服务发现 readable=17，一帧数据都没有），于是对着它
+     * `reason=10` 撞了 4 分 47 秒 —— 用户看到的就是"通电后好久才连上，以前都是秒连"。
+     */
+    private static final String[] STRONG_HINTS = { "育宁", "yuning", "yn-" };
+
+    /** 弱线索：只当"可能是"，先等 5 秒看有没有强线索，别一上来就扑 */
+    private static final String[] WEAK_HINTS = { "ebike", "e-bike", "controller", "smartlock", "hud" };
+
+    /** 弱线索的等待窗口：这段时间里出现强线索就直接连强的（毫秒） */
+    private static final long WEAK_DEFER_MS = 5_000L;
+    /** 弱线索的最低信号强度：更弱的连上也多半连不稳 */
+    private static final int WEAK_MIN_RSSI = -78;
 
     private final Context ctx;
     private final HudBle.Listener listener;
@@ -101,6 +114,23 @@ public final class NordicBleLink implements HudBle.Transport {
 
     private String lastMac = "";
     private String lastWantName = "";
+    /**
+     * v1.0.72：**上过当的设备不再碰。**
+     *
+     * 判定依据在服务发现里：没有 0xFFF0/0xFFF6 就不是育宁控制器（见 [onDeviceReady]）。
+     * 12-01 那次撞了 4 分 47 秒，就是因为"连上了但一帧数据都没有"这件事没人管。
+     */
+    private final java.util.Set<String> wrongMacs = new java.util.HashSet<>();
+    /** 弱线索候选（等 5 秒窗口里挑信号最好的那台） */
+    private BluetoothDevice weakCandidate;
+    private String weakName = "";
+    private int weakRssi = -127;
+    private boolean weakPickScheduled;
+    /** 本次服务发现里有没有育宁的通道（0xFFF0 服务 / 0xFFF6 特征） */
+    private boolean sawFff0;
+    private boolean sawFff6;
+    /** 最近一次"挑中"的设备名（连上确认是育宁之后再回填给上层落盘） */
+    private String lastPickedName = "";
     /** 本次连接发现的可通知特征（给 initialize 用，顺序按 FFF6/AE02 优先） */
     private final List<BluetoothGattCharacteristic> notifyTargets = new ArrayList<>();
     /**
@@ -259,7 +289,7 @@ public final class NordicBleLink implements HudBle.Transport {
         // 直连 → 扫描 交替：有 MAC 时先直连（快），连撞 3 次才扫一次（扫描能刷新系统里的
         // 连接状态，比"一直撞一个已经被占用的 GATT"更容易恢复）。扫完不管成没成，回到直连，
         // 不要像老逻辑那样"失败 3 次以后永远只扫描"。
-        if (!lastMac.isEmpty() && directAttempts < DIRECT_TRIES) {
+        if (!lastMac.isEmpty() && !wrongMacs.contains(lastMac) && directAttempts < DIRECT_TRIES) {
             try {
                 lastDevice = a.getRemoteDevice(lastMac);
                 directAttempts++;
@@ -389,6 +419,9 @@ public final class NordicBleLink implements HudBle.Transport {
         scanner = a.getBluetoothLeScanner();
         if (scanner == null) return;
         scanning = true;
+        weakCandidate = null;
+        weakName = "";
+        weakRssi = -127;
         emit(HudBle.State.SCANNING, "扫描附近设备…");
         ScanSettings settings = new ScanSettings.Builder()
                 .setScanMode(ScanSettings.SCAN_MODE_LOW_LATENCY)
@@ -445,26 +478,35 @@ public final class NordicBleLink implements HudBle.Transport {
 
             if (manualScan) return;   // 手动扫描：只上报，等用户点
 
-            boolean hit = !lastMac.isEmpty() && dev.getAddress().equalsIgnoreCase(lastMac);
+            final String addr = dev.getAddress();
+            if (wrongMacs.contains(addr.toUpperCase(Locale.US))) {
+                // 上过当的不再碰（12-01 隔壁那台 smart_ebike 就是从这里被反复连了 4 分钟）
+                return;
+            }
             String lname = name == null ? "" : name.toLowerCase(Locale.US);
-            if (!hit && !lastWantName.isEmpty() && lname.contains(lastWantName.toLowerCase(Locale.US))) {
-                hit = true;
+            // ① 配置里那个 MAC：直连
+            if (!lastMac.isEmpty() && addr.equalsIgnoreCase(lastMac)) {
+                pick(dev, name);
+                return;
             }
-            if (!hit && lastMac.isEmpty() && lastWantName.isEmpty()) {
-                for (String k : AUTO_NAME_HINTS) {
-                    if (lname.contains(k)) {
-                        hit = true;
-                        break;
-                    }
-                }
+            // ② 配置里那个名字：用户自己填的，直接信
+            if (!lastWantName.isEmpty() && lname.contains(lastWantName.toLowerCase(Locale.US))) {
+                pick(dev, name);
+                return;
             }
-            if (hit) {
-                stopScan();
-                connectFails = 0;
-                directAttempts = 0;
-                lastMac = dev.getAddress();
-                listener.onDevicePicked(dev.getAddress(), name == null ? "" : name);
-                connectDevice(dev);
+            // ③ 强线索（育宁）：立刻连
+            if (containsAny(lname, STRONG_HINTS)) {
+                pick(dev, name);
+                return;
+            }
+            // ④ 弱线索（ebike/controller…）：先记账，等 5 秒
+            //    这 5 秒里只要冒出强线索，上面三条会先连上，弱候选自然作废。
+            if (containsAny(lname, WEAK_HINTS)
+                    && result.getRssi() >= WEAK_MIN_RSSI && result.getRssi() > weakRssi) {
+                weakCandidate = dev;
+                weakName = name == null ? "" : name;
+                weakRssi = result.getRssi();
+                scheduleWeakPick();
             }
         }
 
@@ -475,6 +517,46 @@ public final class NordicBleLink implements HudBle.Transport {
             retryLater(3000L);
         }
     };
+
+    private static boolean containsAny(String lname, String[] keys) {
+        if (lname == null || lname.isEmpty()) return false;
+        for (String k : keys) {
+            if (lname.contains(k)) return true;
+        }
+        return false;
+    }
+
+    /** 弱线索 5 秒窗口：到点还没连上，就用信号最好的那个弱候选试一次 */
+    private void scheduleWeakPick() {
+        if (weakPickScheduled) return;
+        weakPickScheduled = true;
+        h.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                weakPickScheduled = false;
+                if (!running || ready || connecting || manualScan) return;
+                BluetoothDevice d = weakCandidate;
+                if (d == null) return;
+                // 连过一台不对的，就不要再拿弱线索瞎猜了 —— 等强线索（育宁）自己出来
+                if (!wrongMacs.isEmpty()) return;
+                pick(d, weakName);
+            }
+        }, WEAK_DEFER_MS);
+    }
+
+    /** 决定连这一台：停扫、记 MAC、告诉上层（上层会落盘） */
+    private void pick(BluetoothDevice dev, String name) {
+        if (dev == null) return;
+        stopScan();
+        connectFails = 0;
+        directAttempts = 0;
+        lastMac = dev.getAddress();
+        lastPickedName = name == null ? "" : name;
+        weakCandidate = null;
+        weakRssi = -127;
+        listener.onDevicePicked(dev.getAddress(), name == null ? "" : name);
+        connectDevice(dev);
+    }
 
     // ---------------- 连接观察 ----------------
 
@@ -498,11 +580,25 @@ public final class NordicBleLink implements HudBle.Transport {
 
         @Override
         public void onDeviceReady(@NonNull BluetoothDevice device) {
+            // v1.0.72：**先确认"是不是这台车"，再谈数据。**
+            // 12-01 12:28 的现场：连上了、订阅了、readable=17，但一帧都没有 ——
+            // 因为那是隔壁一辆 smart_ebike，不是育宁控制器。旧代码不会问这个问题，
+            // 于是拿这个错 MAC 一路 reason=10 撞了 4 分 47 秒。
+            // 判据用服务发现里的硬特征：育宁一定有 0xFFF0 服务 / 0xFFF6 通知特征。
+            if (!sawFff0 && !sawFff6) {
+                rejectWrongDevice(device.getAddress(), "no 0xFFF0/0xFFF6, blacklist & rescan");
+                return;
+            }
             ready = true;
             connecting = false;
             connectedAt = System.currentTimeMillis();
+            readyAtElapsed = SystemClock.elapsedRealtime();
+            readyAddr = device.getAddress();
             lastNotifyMs = 0L;              // 每条新连接重新判断"数据有没有在流"
             keepAliveIdleLogged = false;
+            // v1.0.72：**真连上了才把这个 MAC 记住**（以前只在"挑中"时记，
+            // 于是只要猜错一次，下一次开机就直连一台错的设备）
+            listener.onDevicePicked(device.getAddress(), lastPickedName);
             emit(HudBle.State.CONNECTED,
                     notifyTargets.isEmpty() ? "已连接（无通知通道）" : "通道就绪 · Nordic 库");
             if (manager != null) manager.raisePriority();
@@ -517,6 +613,7 @@ public final class NordicBleLink implements HudBle.Transport {
         public void onDeviceDisconnected(@NonNull BluetoothDevice device, int reason) {
             ready = false;
             connecting = false;
+            readyAtElapsed = 0L;
             stopKeepAlive();
             // 记清楚"这次连了多久"：实车日志显示每次都是 14–17 秒就断，
             // 有这行才判断得出是控制器到点主动踢、还是我们这边的问题
@@ -619,6 +716,29 @@ public final class NordicBleLink implements HudBle.Transport {
     private boolean keepAliveIdleLogged;
     /** 最近一次收到通知的时间：数据在流的时候根本不需要再读保活 */
     private long lastNotifyMs;
+    /** v1.0.72：这次"就绪"的时刻与地址（判"连上了却一帧数据都没有"） */
+    private long readyAtElapsed;
+    private String readyAddr = "";
+    /** v1.0.72：就绪后这么久还没有任何通知 → 认定不是控制器（育宁是 2Hz 推的） */
+    private static final long NO_DATA_MS = 12_000L;
+
+    /** v1.0.72：确认"这台不是控制器"的收尾动作：拉黑、忘掉 MAC、断链、重扫 */
+    private void rejectWrongDevice(String addr, String why) {
+        final String a = addr == null ? "" : addr.toUpperCase(Locale.US);
+        wrongMacs.add(a);
+        if (lastMac.equalsIgnoreCase(a)) lastMac = "";
+        ready = false;
+        connecting = false;
+        readyAtElapsed = 0L;
+        listener.onGatt("WRONG-DEVICE", a + " " + why);
+        listener.onGatt("FORGET-MAC", a);
+        emit(HudBle.State.IDLE, "这台不是控制器，换一台");
+        h.post(() -> {
+            closeManager();
+            directAttempts = 0;
+            retryLater(500L);
+        });
+    }
 
     private final Runnable keepAliveTask = new Runnable() {
         @Override
@@ -627,6 +747,14 @@ public final class NordicBleLink implements HudBle.Transport {
             ControllerManager m = manager;
             if (!ready || m == null) return;
             long now = SystemClock.elapsedRealtime();
+            // v1.0.72：**"连上了"不等于"连对了"。**
+            // 12-01 那次就是连上隔壁车：通道就绪、订阅成功，然后 12 秒一帧都没有。
+            // 育宁是 2Hz 推的，就绪 12 秒还没一条通知 → 直接认定不是这台车，拉黑重扫。
+            if (ready && lastNotifyMs == 0L && readyAtElapsed > 0
+                    && now - readyAtElapsed > NO_DATA_MS) {
+                rejectWrongDevice(readyAddr, "ready but 0 frame in " + (NO_DATA_MS / 1000) + "s");
+                return;
+            }
             // 静默自愈（v1.0.1）：链路 up 但 8 秒没数据 → 先重订一次通知，别急着拆链路。
             // 20 秒的看门狗留给上层（BleService），那条会整条重连；这里是最便宜的第一次尝试。
             if (ready && m != null && lastNotifyMs > 0 && now - lastNotifyMs > SILENT_RESUBSCRIBE_MS
@@ -822,12 +950,17 @@ public final class NordicBleLink implements HudBle.Transport {
     private void collectServices(BluetoothGatt gatt) {
         notifyTargets.clear();
         allScanned.clear();
+        // v1.0.72：这次发现里有没有育宁的通道 —— 用来判"这是不是这台车"
+        sawFff0 = false;
+        sawFff6 = false;
         List<BluetoothGattCharacteristic> pre = new ArrayList<>();
         List<BluetoothGattCharacteristic> post = new ArrayList<>();
         for (BluetoothGattService s : gatt.getServices()) {
             listener.onGatt("SVC " + BleLink.shortUuid(s.getUuid()), "");
+            if (s.getUuid().equals(BleLink.SVC_FFF0)) sawFff0 = true;
             for (BluetoothGattCharacteristic c : s.getCharacteristics()) {
                 allScanned.add(c);
+                if (c.getUuid().equals(BleLink.CHR_FFF6)) sawFff6 = true;
                 listener.onGatt("CHR " + BleLink.shortUuid(c.getUuid()),
                         "props=0x" + Integer.toHexString(c.getProperties()));
                 boolean notifiable = (c.getProperties() & (BluetoothGattCharacteristic.PROPERTY_NOTIFY

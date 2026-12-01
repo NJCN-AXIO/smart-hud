@@ -395,6 +395,37 @@ class SocTracker(
         return Float.NaN
     }
 
+    /**
+     * v1.0.72：**账本作废，直接按电压重锚。**
+     *
+     * 12-01 现场：车 33% 停在家，夜里插充电器充到绿灯，App 全程没开；
+     * 第二天开机账本还是 33%，控制器却报 77.7V（查表 ≈96%），屏幕"77.7V / 33%"整整两分钟。
+     *
+     * 为什么这里可以"一把跳过"所有守卫：带载只会把电压往下压，绝不会往上抬。
+     * 所以"电压口径明显高于账本"在物理上只可能有一个解释 —— 这箱电在 App 没看着的时候被充过。
+     * （反方向就不成立：末端塌陷会让电压假低，那边必须继续走 [anchorRestGuarded] 的预算。）
+     *
+     * 不参与 %/km 学习（这不是"跑出来的耗电"，不许污染斜率），但会清空本箱的纠偏/回升预算。
+     */
+    fun forceAnchor(nowMs: Long, soc: Float, km: Float) {
+        if (soc.isNaN() || km.isNaN()) return
+        val s = soc.coerceIn(0f, 100f)
+        anchorSoc = s
+        anchorKm = km
+        shown = s
+        lastMs = nowMs
+        nudgedTotal = 0f
+        rejects = 0
+        divergeSinceMs = 0L
+        lastLowSoc = Float.NaN
+        upMarkSoc = Float.NaN
+        upMarkMs = 0L
+        // 参考点跟着挪到新锚点，否则下一次 learnPerKmFromRest 会拿"作废前的旧账"当起点
+        learnRefSoc = s
+        learnRefKm = km
+        resetRecoverBudget()
+    }
+
     /** 满电（新的一箱电）时清空纠偏预算 */
     fun resetNudgeBudget() {
         nudgedTotal = 0f
