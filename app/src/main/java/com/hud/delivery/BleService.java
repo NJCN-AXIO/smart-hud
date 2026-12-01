@@ -30,7 +30,6 @@ import com.hud.core.EnergyBook;
 import com.hud.core.GapFill;
 import com.hud.core.GpsSpeed;
 import com.hud.core.RestVoltGate;
-import com.hud.core.RestSlew;
 import com.hud.core.SocDisplay;
 import com.hud.core.SocModel;
 import com.hud.core.SocSmooth;
@@ -90,11 +89,6 @@ public class BleService extends Service implements HudBle.Listener {
 
     /** 静置电压的 30 秒慢平滑：只用来"停车时校准电量锚点" */
     private VoltFilter restFilter;
-    /** v1.0.57：最后一次有效的静置均值（断链/熄火后 20 分钟内还能拿它做保守校准） */
-    private float lastRestV = Float.NaN;
-    private long lastRestVMs = 0L;
-    /** v1.0.30：逐帧"电压 + 该帧压降"的分位器 —— 查电量表用的 OCV 从这里取，不再拿错配的值 */
-    private VoltFilter ocvCand;
     /** 带载电压 → 空载电压的压降估计：只在"还没有锚点"时给电量一个起点用 */
     private final com.hud.core.LoadComp loadComp = new com.hud.core.LoadComp();
     /** 电量：停车静置锚点 + 骑行按里程推算（不再是"每秒拿噪声电压查表"） */
@@ -121,8 +115,6 @@ public class BleService extends Service implements HudBle.Listener {
     private float liveV = Float.NaN;
     /** v1.0.32：这一帧的**原始**电压（没进滤波器），日志里用来逐帧复算 */
     private float lastRawV = Float.NaN;
-    /** v1.0.32：真正喂给电量表的那个电压（逐帧配平的 OCV 分位值），调参全靠它 */
-    private float lastVMap = Float.NaN;
     /** v1.0.32：上一次记过日志的电量整数，用来只在"跳一格"时落一行 SOC 记录 */
     private int lastLoggedSoc = Integer.MIN_VALUE;
     /** v1.0.33：手机电量采样节流 */
@@ -133,7 +125,7 @@ public class BleService extends Service implements HudBle.Listener {
      * v1.0.36：电量百分比显示层滤波（6 秒窗中位数）。
      *
      * 电压已经滤过，但"电压→百分比"是查表，低端很陡：电压 0.3V 的正常抖动能放大成 5–10 个点；
-     * 再叠加 ocvCand（45 秒窗）与瞬时值之间的切换，就会看到"同一时刻 51%→17%"。
+     * 静置/骑行两种口径切换时，也会看到百分比瞬时跳变。
      * 这里对**算出来的百分比**再取一次中位数 —— 这是 BMS 显示 SOC 的常规做法，
      * 不是又加一层"猜测"：输入的仍然是这一帧电压查出来的真值。
      */
@@ -859,8 +851,6 @@ public class BleService extends Service implements HudBle.Listener {
         if (restFilter == null) restFilter = new VoltFilter(45000L, 160, 0.5);
         // v1.0.72：只喂"没带载"那些帧的 15 秒窗（判"这段静置有没有第二个电压源"）
         if (quietFilter == null) quietFilter = new VoltFilter(15000L, 80, 0.5);
-        // 逐帧 OCV 候选：窗口 45 秒、中位数
-        if (ocvCand == null) ocvCand = new VoltFilter(45000L, 160, 0.5);
         HudState.vEmpty = prefs.vEmpty();
         if (!v.getEnabled()) {
             voltFilter.reset();
@@ -1273,8 +1263,6 @@ public class BleService extends Service implements HudBle.Listener {
         // 之后 20 分钟靠 volt suspect 一点点往下挪 —— 骑手看到的是一整段"电量高、续航短"。
         fullAnchorPendingMs = now;
         fullAnchorPendingV = v;
-        // v1.0.71：新的一箱电，静置链条重新起算（旧链条的下限可能是上一箱的低电压）
-        restSlewDirty = true;
     }
 
     /**
@@ -1391,17 +1379,6 @@ public class BleService extends Service implements HudBle.Listener {
             liveV = voltFilter.add(now, r.voltage);
             lastRawV = r.voltage;   // v1.0.32：留一份未滤波的原值，日志里可逐帧复算
             if (restFilter != null) restFilter.add(now, r.voltage);   // 45s/0.9 分位：停车校准用
-            // v1.0.30：**在这一帧就把"这一帧的压降"补回去**，得到这一帧的开路电压候选值。
-            // 为什么不等到 tick 再"用最新电压 + 最新压降"：两者不是同一时刻的，会互相错配 ——
-            // 3 秒分位取的是"最轻载的那一帧"，再叠上"此刻满油门"的压降，等于把电池往高了估。
-            // 逐帧配对之后取 45 秒 90 分位，得到的就是"这辆车这段路里最接近开路的那一档电压"。
-            if (ocvCand != null) {
-                // v1.0.37：压降补偿封顶 2.5V（实测标定值最高 6.2V 是"深踩到底"那一瞬，
-                // 拿它去补 45 秒窗的平均值会把电量整体抬高两格）。封顶后仍在补偿，但不再过冲。
-                float sagFrame = loadComp.sagOf(HudState.gpsKmh, f.getThrottle());
-                if (!Float.isNaN(sagFrame)) sagFrame = Math.min(2.5f, sagFrame);
-                ocvCand.add(now, r.voltage + (Float.isNaN(sagFrame) ? 0f : sagFrame));
-            }
             if (Float.isNaN(bootMaxV) || liveV > bootMaxV) bootMaxV = liveV;
             lastLiveVMs = now;
             // v1.0.38：**手动电压锚点一旦有了真帧就退役**。
@@ -1623,22 +1600,7 @@ public class BleService extends Service implements HudBle.Listener {
 
                 bootMaxV = Float.NaN;
                 if (voltFilter != null) voltFilter.reset();
-                // v1.0.57：断链前先把"最后一段静置均值"存下来 —— 熄火停车后的校准要用它
-                if (restFilter != null) {
-                    float rv = restFilter.value(now);
-                    if (!Float.isNaN(rv)) {
-                        lastRestV = rv;
-                        lastRestVMs = now;
-                    }
-                    restFilter.reset();
-                }
-                if (ocvCand != null) ocvCand.reset();   // v1.0.30：断链后别拿旧候选算电量
-                // v1.0.46：**lastVMap 也必须清**。
-                // v1.0.44 为了修 0↔2 抖动，让"候选样本不足时沿用上次 vMap"；
-                // 但断链时只 reset 了 ocvCand，lastVMap 还留着断开前那个数。
-                // 于是"昨晚 64.6V 没电 → 今早充满 79V 连上"的头几秒，查表用的还是 64.6V，
-                // 电量先按"没电"算一遍，再被确认闸拦住/回跳。清掉它，重连后第一帧就按新帧算。
-                lastVMap = Float.NaN;
+                if (restFilter != null) restFilter.reset();
                 // 注意：lastLiveTickMs 不能清 —— 它是"断档多久"的坐标，清了就永远开不了直跳确认窗
                 HudState.ocvV = Float.NaN;
                 HudState.sagV = 0f;
@@ -1682,19 +1644,6 @@ public class BleService extends Service implements HudBle.Listener {
                 } catch (Throwable t) {
                     RawLog.sys(now, "conn: rebuild failed " + stackOf(t));
                 }
-            }
-
-            // 停车静置校准（v1.0.3 改成三段 + 里程闸门）：停稳 120 秒先校一次，之后每 3 分钟再校，
-            // 一轮停车最多 3 次。铅酸静置越久越接近开路电压，第一校只能算"粗校"。
-            // 闸门：最近 90 秒里程还在长 → 车根本没停，这时读到的电压是带载压降，不能当开路电压。
-            if (parkedMode && stationarySince > 0L && now - stationarySince >= 120_000L
-                    && now - kmGrowingTs >= 90_000L
-                    && restCalCount < 3 && now - lastRestCalMs >= 180_000L) {
-                lastRestCalMs = now;
-                restCalCount++;
-                RawLog.sys(now, "rest cal #" + restCalCount + " @"
-                        + ((now - stationarySince) / 1000) + "s parked");
-                calibrateSocAtRest(now);
             }
 
             // v1.0.70：满电锚点的静置复核（挂了才跑，平时一次判断就返回）
@@ -1873,33 +1822,10 @@ public class BleService extends Service implements HudBle.Listener {
                 quietFilter.reset();
             }
             boolean quietRest = quietSinceMs > 0L && now - quietSinceMs >= QUIET_NEED_MS;
-            // v1.0.72：作废用更严的一档 —— 停够 10 秒、样本够、且这段里没有第二个电压源
-            boolean quietStable = quietSinceMs > 0L && now - quietSinceMs >= QUIET_VOID_MS
-                    && quietFilter.samplesIn(now) >= 15
-                    && quietFilter.spread(now) <= QUIET_SPREAD_V;
-            float quietOcv = quietStable ? quietFilter.value(now) : Float.NaN;
             float socByVolt = Float.NaN;
             if (!Float.isNaN(disp)) {
                 // 用"端电压 + 压降估计"查表，尽量贴近开路电压（OCV）
                 socByVolt = soc.soc(disp + sag);
-            }
-            // 完全没有锚点（新装/清过数据）：等中位数收敛后先落一个"临时锚点"，
-            // 否则电量会跟着噪声电压每秒飘；后面每次停车都会用静置电压重新校准。
-            // v1.0.1：起点用"本次上电见过的最高电压"而不是当前瞬时值 ——
-            // 冷启动往往正好在起步/爬坡，端电压被压掉 3–6V，用瞬时值会把满电显示成 60%，
-            // 骑手一看就以为要没电了。最高值最接近静置电压，宁可略高也别吓人。
-            if (Float.isNaN(prefs.socAnchorSoc()) && !Float.isNaN(socByVolt)
-                    && voltFilter != null && voltFilter.getSamples() >= 5) {
-                float vBoot = Float.isNaN(bootMaxV) ? disp : Math.max(disp, bootMaxV);
-                float soc0 = soc.soc(vBoot + sag);
-                if (Float.isNaN(soc0)) soc0 = socByVolt;
-                socTracker.anchorRest(now, soc0, HudState.tripKm);
-                prefs.setSocAnchorSoc(socTracker.getAnchorSoc());
-                prefs.setSocAnchorKm(socTracker.getAnchorKm());
-                prefs.setSocAnchorTs(now);
-                RawLog.sys(now, String.format(Locale.US,
-                        "soc bootstrap v=%.1f(peak %.1f) soc=%.0f km=%.2f (temp anchor, will re-calibrate at rest)",
-                        vBoot, bootMaxV, soc0, HudState.tripKm));
             }
             // ---------------- 电量：连上就直读（v1.0.30） ----------------
             //
@@ -1911,6 +1837,7 @@ public class BleService extends Service implements HudBle.Listener {
             // 压降补偿保留：带载端电压比开路低 2–6V，不补的话上坡掉电、下坡不还（这是实测过的坑）。
             boolean live = lastLiveVMs > 0L && now - lastLiveVMs < 8000L && !Float.isNaN(disp);
             float socVal;
+            float vForTable = Float.NaN;
             if (live) {
                 // v1.0.44：**断了几分钟才回来 → 允许直跳**（可能刚充过电，慢慢爬才是骗人）；
                 // 一直在连着 → 一律走死区 + 限速，屏幕不许抽。
@@ -1944,132 +1871,52 @@ public class BleService extends Service implements HudBle.Listener {
                         || quietRest;      // v1.0.72：控制器 0 速 + 无压降也算（不等 GPS）
                 // v1.0.53：把口径摆给界面（“停稳·按电压” / “骑行·按里程”）
                 HudState.socAtRest = atRest;
-                // v1.0.72：**账本过期就先作废它，别拿一笔错账按住电压。**
-                // 只在"停着"时判（压降≈0 才是开路电压），且只认"电压比账本高"这个方向。
-                reconcileLedgerVoid(now, atRest, quietStable, quietOcv, soc.soc(quietOcv));
-                // 查表电压优先用"逐帧配平的 OCV 候选"（这个值里已经含了每一帧自己的压降），
-                // v1.0.44：候选样本不够时，**沿用上一次的 vMap**，不再退回"本帧 + 本帧压降"。
-                // 实测（224404 日志）就是这么抖的：ocvCand 样本数在 8 附近来回穿，
-                // vm 在 64.59/62.00 之间切源，屏幕上的电量 0↔2 每两秒跳一次。
-                float vMap = (ocvCand != null && ocvCand.samplesIn(now) >= 6)
-                        ? ocvCand.value(now) : Float.NaN;
-                if (Float.isNaN(vMap)) vMap = lastVMap;
-                // v1.0.50：**窗口刚重建时，不许拿单帧当靶子。**
-                //
-                // 断链时 ocvCand 和 lastVMap 都会清掉（为了"换电瓶/刚充满"能立刻按新帧算）。
-                // 于是重连后的头 4–6 秒只剩 `disp + sag` 一条单帧，端电压随便摆 0.5V，
-                // 查表就差 5–10 分 —— 屏幕上就是"63→76→67 一闪而过"（v1.0.45 确认闸拦的就是它，
-                // 但确认闸只管直跳，斜坡照样在跑）。
-                // 现在窗口没攒够样本时，**目标值直接沿用上一次的显示值**（等于"先不动"），
-                // 等 45 秒窗里样本够了再按新数据走；真换过电瓶/刚充满，差 ≥20 分照样走直跳确认。
-                boolean freshWindow = Float.isNaN(vMap);
-                if (freshWindow) {
-                    // v1.0.70：**静置时窗口没攒够样本，就直接按这一帧的电压查表。**
-                    // 旧版先问里程账本：11-30 16:34 重启后账本停在 8 小时前的 15%（车其实满电 76.5V），
-                    // 屏幕以 2 点/秒从 46 降到 18，还误报"电量不足"，然后又被电压拽回 90 —— 一屏之隔两个数。
-                    // 站着的时候电压就是真值，没有必要先信一笔过期账。
-                    if (atRest && !Float.isNaN(disp)) {
-                        socVal = soc.soc(disp + sag);
-                    } else {
-                        socVal = Float.NaN;
-                    }
-                    // 骑行中/读不到电压：沿用旧做法，先问里程账本（账本有锚点就按它推算，
-                    // 别再死攥着上次落盘的旧电量，11-22 全天冻在 4% 的另一条支路）。
-                    if (Float.isNaN(socVal)) {
-                        float predHold = socTracker == null ? Float.NaN
-                                : socTracker.predict(HudState.tripKm);
-                        if (!Float.isNaN(predHold)) socVal = predHold;
-                        else socVal = Float.isNaN(lastLiveSoc) ? soc.soc(disp + sag) : lastLiveSoc;
-                    }
-                    if (now - lastFreshHoldLogMs > 30_000L) {
-                        lastFreshHoldLogMs = now;
-                        RawLog.sys(now, String.format(Locale.US,
-                                "soc: window fresh, hold %.0f (%s, samples=%d)",
-                                socVal, atRest ? "rest->voltage" : "ledger",
-                                ocvCand == null ? 0 : ocvCand.samplesIn(now)));
-                    }
+                // v1.0.73：静置电压直接查表（自由不夹）；骑行里程推算；无锚点才补偿电压兜底。
+                if (atRest) {
+                    // 静置：15s"没带载"帧的中位数（中位数天然平滑弛豫回弹），
+                    // 窗还没攒够就用当前端电压（sag≈0，它本来就是 OCV）。**账本不许夹。**
+                    float restV = quietFilter != null ? quietFilter.value(now) : Float.NaN;
+                    if (Float.isNaN(restV) && !Float.isNaN(disp)) restV = disp;
+                    vForTable = restV;
+                    socVal = soc.soc(restV);
                 } else {
-                    lastVMap = vMap;   // v1.0.32：记下来，日志里能看到"到底拿多少伏去查表"
-                    // v1.0.71：静置时先过"按里程限跌"，别让刚停下的回弹低值直接查表
-                    float vTable = atRest ? guardRestV(now, vMap, false) : vMap;
-                    socVal = soc.soc(vTable);
+                    // 骑行：重负载端电压被压低 3–6V、补偿封顶也补不齐（实测真实压降 6V、
+                    // 补偿封顶 2.5V），只有里程不依赖电压，稳定不跳。
+                    vForTable = Float.NaN;
+                    socVal = socTracker == null ? Float.NaN
+                            : socTracker.predict(HudState.tripKm);
+                    // 没有锚点（新装/清过数据）→ 用补偿电压兜底，先给个数
                     if (Float.isNaN(socVal)) socVal = soc.soc(disp + sag);
                 }
-                // v1.0.36：查表结果再进一次 6 秒窗中位数，压掉单帧跳变（见字段注释）
+
+                // 4. 百分比平滑（压单帧跳变）
                 if (!Float.isNaN(socVal)) socVal = socSmooth.add(now, socVal);
-                // v1.0.53：**跑着的时候不信电压，走里程账本**。
-                // 账本 = 上一次静置锚点 − 每公里耗电% × 之后跑的里程；perKm 由每次静置校准学出来。
-                // 这样上坡掉电、松油门回弹、重连后一闪而过这几个老毛病，从源头上没有了
-                // —— 因为骑行过程中电压根本不参与显示。
-                if (!atRest && socTracker != null) {
-                    float pred = socTracker.predict(HudState.tripKm);
-                    if (!Float.isNaN(pred)) socVal = pred;
-                } else if (atRest && socTracker != null) {
-                    // 站着的时候允许"电压纠正"。v1.0.63：向下仍限 5 点（防系统性偏低把电量拖走）；
-                    // 向上放宽到 10 点 —— 静置 OCV 比旧账本高，说明之前估低了（半充电/长停放回弹），
-                    // 该抬就抬；再往上由 SocTracker.upStepPct 封顶，不会一次对齐到满电。
-                    float pred = socTracker.predict(HudState.tripKm);
-                    if (!Float.isNaN(pred) && !Float.isNaN(socVal)) {
-                        // v1.0.70：**停稳 90 秒 + 这一窗电压是单峰的 → 让电压直接说了算。**
-                        // 旧版一律夹在 [pred−5, pred+10]：11-27 17:08 车停着、静置 74.03V（查表 70%），
-                        // 账本却因为上一步拿 76.8V 浮电锚成了 92%，夹出来显示 87 ——
-                        // 电压明明说了真话，被一笔错账按住 17 个点，然后每停一次只挪 4 点往上追。
-                        // 超过 25 点还继续夹：那多半是电压表末端塌陷（11-17 66.2V 那种），不是账本错。
-                        boolean trustedRest = restVoltTrusted(now)
-                                && stationarySince > 0L && now - stationarySince >= 60_000L
-                                && Math.abs(socVal - pred) <= 25f;
-                        // v1.0.70：**账本自己都过期了，就没有资格按住电压。**
-                        // 11-30 16:34 重启：锚点是 8 小时前（15%），车其实满电 76.5V；
-                        // 若还按 [pred−5, pred+10] 夹，正确的 90% 会被压成 25%。
-                        long anchorTs = prefs.socAnchorTs();
-                        boolean ledgerFresh = anchorTs > 0L && now - anchorTs <= 30L * 60_000L;
-                        if (!trustedRest && ledgerFresh) {
-                            socVal = Math.max(pred - 5f, Math.min(pred + 10f, socVal));
-                        } else if (!trustedRest) {
-                            if (now - lastStaleLedgerLogMs > 60_000L) {
-                                lastStaleLedgerLogMs = now;
-                                RawLog.sys(now, String.format(Locale.US,
-                                        "soc: ledger stale (anchor %.0f min ago), voltage %.0f%% kept over ledger %.0f%%",
-                                        (now - anchorTs) / 60_000f, socVal, pred));
-                            }
-                        } else if (Math.abs(socVal - pred) >= 8f) {
-                            RawLog.sys(now, String.format(Locale.US,
-                                    "soc: rest voltage overrides ledger (v=%.2f %.0f%% vs ledger %.0f%%)",
-                                    lastVMap, socVal, pred));
-                        }
-                    }
-                }
-                // v1.0.44：最后再走显示层（死区 + 限速），这才是上屏的那个数
-                // v1.0.49：骑行中单独一套参数（死区 3 分、上升 1 分/秒）—— 带载端电压自己在摆，
-                // 让屏幕跟着摆就成了"电量自己往上爬两格"。
+
+                // 5. 显示层：死区/限速/直跳
                 if (!Float.isNaN(socVal)) {
-                    // v1.0.53：显示层的"骑行参数"改为 `!atRest`。骑行时目标已经是里程账本，
-                    // 本来就不会摆；死区 3 只是防单步抖动，停下后立刻回落到静置电压口径。
                     boolean riding = !atRest;
                     float before = socDisplay.value();
                     socVal = socDisplay.onEstimate(now, socVal, allowSnap, riding);
-                    // v1.0.46：真发生"确认后的直跳"就记一笔 —— 复盘时能区分
-                    // "这是充完电落到真值"还是"又被噪声带跑了"
                     if (!Float.isNaN(before) && Math.abs(socVal - before) >= 15f) {
                         RawLog.sys(now, String.format(Locale.US,
-                                "soc snap %.0f -> %.0f (vm=%.2f, %s)", before, socVal, lastVMap,
+                                "soc snap %.0f -> %.0f (v=%.2f, %s)",
+                                before, socVal, vForTable,
                                 allowSnap ? "snap window" : "plain"));
                     }
                 }
-                if (!Float.isNaN(socVal)) lastLiveSoc = socVal;   // v1.0.37：留给"断开后冻结"用
-                // 账本跟着真值走：只有**静置**时才拿电压口径当锚点（骑行中的电压不是真值，不能当锚）
-                // v1.0.53：改用 anchorRestGuarded —— 一次异常低压只挪 3 点、一箱电有预算，
-                // 不会像 11-18 那样"每个红绿灯往下拽一点，最后 26.8km 只剩 4%"。
+                if (!Float.isNaN(socVal)) lastLiveSoc = socVal;
+
+                // 6. 停稳时记录锚点（简单锚定，供兜底 + 学 perKm）
                 if (atRest && !Float.isNaN(socVal) && socTracker != null
                         && (now - lastSocSyncMs > 60_000L
                         || Float.isNaN(socTracker.getShown())
                         || Math.abs(socVal - socTracker.getShown()) > 6f)) {
                     lastSocSyncMs = now;
-                    socTracker.anchorRestGuarded(now, socVal, HudState.tripKm);
+                    socTracker.anchorRest(now, socVal, HudState.tripKm);
                     prefs.setSocAnchorSoc(socTracker.getAnchorSoc());
                     prefs.setSocAnchorKm(socTracker.getAnchorKm());
                     prefs.setSocAnchorTs(now);
-                    prefs.setLastSoc(socVal);      // v1.0.38：跟着落盘，闪退后也不退回旧值
+                    prefs.setLastSoc(socVal);
                 }
             } else {
                 // v1.0.37：断开就冻结"最后那一帧真的算出来的数"，而不是账本里几小时前的旧值
@@ -2355,7 +2202,7 @@ public class BleService extends Service implements HudBle.Listener {
                         .append("rv=").append(lastLiveVMs > 0L && now - lastLiveVMs < 8000L
                                 ? n2(lastRawV) : "-")
                         .append(" v=").append(n2(liveV))
-                        .append(" vm=").append(n2(lastVMap))
+                        .append(" vt=").append(n2(vForTable))
                         .append(" dc=").append(n2(disp))
                         .append(" src=").append(src)
                         .append(" sag=").append(n2(sag))
@@ -2386,8 +2233,8 @@ public class BleService extends Service implements HudBle.Listener {
                 if (sInt != lastLoggedSoc) {
                     if (lastLoggedSoc != Integer.MIN_VALUE) {
                         RawLog.sys(now, String.format(Locale.US,
-                                "SOC %d -> %d  vm=%.2f rv=%.2f sag=%.2f thr=%.2f spd=%.0f km=%.2f",
-                                lastLoggedSoc, sInt, lastVMap, lastRawV, sag, thrV, speedKmh,
+                                "SOC %d -> %d  vt=%.2f rv=%.2f sag=%.2f thr=%.2f spd=%.0f km=%.2f",
+                                lastLoggedSoc, sInt, vForTable, lastRawV, sag, thrV, speedKmh,
                                 HudState.tripKm));
                     }
                     lastLoggedSoc = sInt;
@@ -2438,10 +2285,6 @@ public class BleService extends Service implements HudBle.Listener {
     /** 停车状态机：停在路边等单时把 GPS 从 1s 降到 3s，一省电二省流量 */
     private boolean parkedMode;
     private long stationarySince;
-    /** v1.0.19：连续几次"电压口径比能量口径低太多"（≥3 次才反过来认电压） */
-    private int voltSuspectCount;
-    /** 本轮停车已经做了几次静置校准（最多 3 次：120s / 3min / 8min） */
-    private int restCalCount;    private long lastRestCalMs;
     /**
      * v1.0.70：满电锚点挂起的"静置复核"时刻。0 = 没有待复核的满电。
      *
@@ -2454,31 +2297,6 @@ public class BleService extends Service implements HudBle.Listener {
     private long lowAlertSinceMs;
     /** v1.0.70：账本过期日志的节流（否则每秒一行） */
     private long lastStaleLedgerLogMs;
-    /**
-     * v1.0.71：静置电压的"可信链条"。
-     *
-     * 铅酸刚停下 40–120 秒量到的端电压还低 1.5–2.5V（11-26 傍晚 4 次，最大低 2.5V），
-     * 直接拿去查表就是 10–17 点的假掉电。用"上次可信静置值 + 每公里预算"给个下限。
-     * 一旦检测到充电（双源窗）或满电锚点，链条作废重建 —— 否则浮电会把下限抬得过高。
-     */
-    private float lastRestGoodV = Float.NaN;
-    private float lastRestGoodOdo = Float.NaN;
-    private boolean restSlewDirty;
-    private long lastSlewLogMs;
-    /**
-     * v1.0.72：**账本作废（离线充过电）。**
-     *
-     * 12-01 12:35 的现场：车昨天傍晚 33% 停在家，夜里插充电器充到绿灯（充电器绿 = 满），
-     * App 全程没开。第二天开机时账本还是 33%，而控制器报 77.7V（查表 ≈96%）。
-     * 那一刻在骑行段，显示口径一律走账本 → 屏幕"77.7V / 33% / 骑行·按里程推算"，
-     * 用户原话："我明明充满了，充电器指示灯都变绿了，还显示 33%。"
-     *
-     * 物理依据很干净：**带载只会把电压压下去，永远不会把电压抬上来。**
-     * 所以"电压口径比账本高出一大截"不可能是压降残差，只能是账本过期。
-     * （向下一侧相反：末端塌陷会让电压假低，所以那边仍由 nudge 预算守着，不在这里动。）
-     */
-    private long ledgerVoidSinceMs;
-    private long lastLedgerVoidLogMs;
     /** v1.0.72：控制器报 0 速 + 几乎无压降，持续多久 —— 不依赖 GPS 的"停着"判据 */
     private long quietSinceMs;
     /** v1.0.72：这段静置自己的 15 秒窗（只喂"没带载"的原始帧），判"有没有第二个电压源" */
@@ -2494,11 +2312,6 @@ public class BleService extends Service implements HudBle.Listener {
     private boolean odoSpeedFill;
     /** v1.0.53：带载口径的低压报警线（实测这车"彻底没电"时带载 58.26V） */
     private static final float LOW_VOLT_WARN_V = 60.5f;
-    /** v1.0.72：电压口径比账本高出这么多点、且持续 → 判定"账本过期（离线充过电）" */
-    private static final float LEDGER_VOID_GAP = 18f;
-    private static final long LEDGER_VOID_SUSTAIN_MS = 4_000L;
-    /** 只在中段以上认：更低的地方查表会塌陷，那个方向的错不能靠"更高"来纠 */
-    private static final float LEDGER_VOID_MIN_V = 73.5f;
     /** "控制器报 0 速 + 压降很小"多久算停着（不依赖 GPS，12-01 站在车边 GPS 差 1 秒没攒够） */
     private static final float QUIET_SAG_V = 1.5f;
     private static final long QUIET_NEED_MS = 6_000L;
@@ -2743,59 +2556,6 @@ public class BleService extends Service implements HudBle.Listener {
         // v1.0.7：锚点不在这里记。停 60 秒（等红灯、取餐）太短，还谈不上"离车"；
         // 真正武装在 tick 里的 maybeArmAlarm：停稳 5 分钟且蓝牙断开才记锚点。
         writeTripSummary(now);
-        // 铅酸刚停下时还在"回弹"（端电压要 5–10 分钟才接近开路电压），
-        // 所以不在这里立刻校准：交给 tick 里 90 秒/3 分钟/8 分钟三次分段校准。
-        restCalCount = 0;
-        lastRestCalMs = 0L;
-    }
-
-    /**
-     * v1.0.72：**账本作废（离线充过电）。**
-     *
-     * 12-01 的两次现场叠在一起，把这条的必要性钉死了：
-     * ① 昨天傍晚 33% 停在家，夜里充电器充到绿灯，App 全程没开（`gap since last run: 362 min`）；
-     * ② 今天开机先连错了隔壁那台 smart_ebike，白等 4 分 47 秒，等真连上时
-     *    "开机 60 秒内满电"那条路径（[maybeBootFullReset]）早就过期了；
-     * ③ 真连上后一直在骑行段 → 显示口径一律走 `socTracker.predict()` → 屏幕钉在 33%，
-     *    而控制器同一刻在报 77.7V（查表 ≈96%）。用户看到的是一屏"77.7V / 33%"。
-     *
-     * 判据只用物理上单方向成立的那一条：**带载只会把电压压下去，永远抬不起来。**
-     * 所以"静置电压口径比账本高出 ≥18 点"不可能是压降残差，只能是账本过期。
-     * 反方向（电压假低）在末端会塌陷，仍由 nudge 预算守着，这里一概不碰。
-     *
-     * 条件：停够 10 秒（压降 ≈0、控制器 0 速）+ 这段里 max−min ≤1.2V（没有第二个电压源）
-     * + 电压 ≥73.5V（中段以上）+ 读数持续 4 秒。
-     */
-    private void reconcileLedgerVoid(long now, boolean atRest, boolean quietStable,
-                                     float vOcv, float socByVolt) {
-        if (socTracker == null || !atRest || !quietStable
-                || Float.isNaN(vOcv) || Float.isNaN(socByVolt) || vOcv < LEDGER_VOID_MIN_V) {
-            ledgerVoidSinceMs = 0L;
-            return;
-        }
-        float pred = socTracker.predict(HudState.tripKm);
-        if (Float.isNaN(pred) || socByVolt - pred < LEDGER_VOID_GAP) {
-            ledgerVoidSinceMs = 0L;
-            return;
-        }
-        if (ledgerVoidSinceMs == 0L) ledgerVoidSinceMs = now;
-        if (now - ledgerVoidSinceMs < LEDGER_VOID_SUSTAIN_MS) return;
-        ledgerVoidSinceMs = 0L;
-        socTracker.forceAnchor(now, socByVolt, HudState.tripKm);
-        prefs.setSocAnchorSoc(socTracker.getAnchorSoc());
-        prefs.setSocAnchorKm(socTracker.getAnchorKm());
-        prefs.setSocAnchorTs(now);
-        // 账本都错了，"本箱电从哪儿起算"同样没有意义 —— 就地重新起算
-        prefs.setChargeAnchor(socByVolt, HudState.odoKm);
-        prefs.setCycleSoc(socByVolt);
-        restSlewDirty = true;      // 电压能跳升的地方，里程预算那条下限不再成立
-        if (now - lastLedgerVoidLogMs > 30_000L) {
-            lastLedgerVoidLogMs = now;
-            RawLog.sys(now, String.format(Locale.US,
-                    "soc: ledger voided by voltage (%.0f%% > ledger %.0f%% by %.0f, v=%.2f, at rest)"
-                            + " — 离线充过电？",
-                    socByVolt, pred, socByVolt - pred, vOcv));
-        }
     }
 
     /**
@@ -2808,273 +2568,6 @@ public class BleService extends Service implements HudBle.Listener {
     private boolean restVoltTrusted(long now) {
         if (restFilter == null) return false;
         return RestVoltGate.INSTANCE.isStable(restFilter.samplesIn(now), restFilter.spread(now));
-    }
-
-    /**
-     * v1.0.71：静置电压"按里程预算限跌"。
-     *
-     * 只托底、不抬高；链条遇到充电/满电锚点会先作废一次（[#restSlewDirty]），
-     * 免得浮电把下限抬到真值之上。
-     *
-     * @param update true = 这是"接受下来的静置值"，用它刷新链条（校准路径）；
-     *               false = 只是显示用（每秒都会走），不动链条。
-     */
-    private float guardRestV(long now, float v, boolean update) {
-        if (Float.isNaN(v)) return v;
-        if (restSlewDirty) {
-            restSlewDirty = false;
-            if (update) {
-                lastRestGoodV = v;
-                lastRestGoodOdo = HudState.odoKm;
-            }
-            return v;
-        }
-        if (!Float.isNaN(lastRestGoodV) && !Float.isNaN(lastRestGoodOdo)) {
-            float dkm = HudState.odoKm - lastRestGoodOdo;
-            if (dkm > 0.3f && dkm < 300f) {
-                float floor = RestSlew.INSTANCE.floor(lastRestGoodV, dkm);
-                if (!Float.isNaN(floor) && v < floor) {
-                    if (now - lastSlewLogMs > 60_000L) {
-                        lastSlewLogMs = now;
-                        RawLog.sys(now, String.format(Locale.US,
-                                "rest v held by distance budget: %.2f -> %.2f (%.1fkm since %.2fV, still relaxing?)",
-                                v, floor, dkm, lastRestGoodV));
-                    }
-                    v = floor;
-                }
-            }
-        }
-        if (update) {
-            lastRestGoodV = v;
-            lastRestGoodOdo = HudState.odoKm;
-        }
-        return v;
-    }
-
-    /**
-     * 停车静置校准电量锚点（v1.0.0 的核心）。
-     *
-     * 骑手一天里会在商场门口停很多次，每次停稳都是"量一次静置电压"的机会：
-     * 这时端电压≈开路电压，查表得到的电量是可信的。把它记成锚点，
-     * 骑行时电量就从这个锚点按里程往下走，比拿噪声电压逐秒查表稳得多。
-     * 同时用「上一次锚点 → 这一次锚点」学习每公里耗电%，越跑越准。
-     */
-    private void calibrateSocAtRest(long now) {
-        if (socTracker == null) return;
-        // 闸门一：最近 90 秒里程还在涨 → 车在跑，读到的电压是带载压降，绝不能当开路电压
-        if (kmGrowingTs > 0L && now - kmGrowingTs < 90_000L) {
-            RawLog.sys(now, "soc calibrate skipped: odometer still growing (riding, not parked)");
-            return;
-        }
-        // 只用 30 秒慢平滑的静置均值，不再拿"最后一帧瞬时值"兜底（v1.0.1）：
-        // 瞬时值是 ±5V 的噪声源，拿它当锚点等于把噪声焊死在电量里。
-        float v = restFilter != null ? restFilter.value(now) : Float.NaN;
-        boolean staleV = false;
-        if (Float.isNaN(v) && lastRestVMs > 0L && now - lastRestVMs <= 20L * 60_000L) {
-            // v1.0.57：**熄火停车也能校准。**
-            //
-            // 骑手停好车往往就把钥匙拧掉 —— 控制器不再推帧，8 秒后 restFilter 被 reset，
-            // 于是"停稳 120s / 301s / 481s"三次校准全是 `no settled voltage`。
-            // 11-21 的日志里这类跳过有二十多条，静置校准形同虚设。
-            // 用"断链前最后一段静置均值"（≤20 分钟）当参考：它可能偏低（那是带载读数），
-            // 偏低只会把电量算少，宁可保守也不能让骑手以为还有电。
-            v = lastRestV;
-            staleV = true;
-        }
-        if (Float.isNaN(v)) {
-            RawLog.sys(now, "soc calibrate skipped: no settled voltage (waiting first stop)");
-            return;
-        }
-        if (!staleV) {
-            lastRestV = v;
-            lastRestVMs = now;
-        }
-        // 闸门二：45 秒静置窗里"分位值"和"中位值"差太多 → 这个窗口跨了负载变化（刚松油门/刚起步），
-        // 不是真正的静置平台，等下一次校准。
-        // （stale 值没有"窗口"可言，跳过这两道）
-        if (!staleV) {
-            float med = restFilter.median(now);
-            if (!Float.isNaN(med) && Math.abs(v - med) > 1.2f) {
-                RawLog.sys(now, String.format(Locale.US,
-                        "soc calibrate skipped: window not settled (%.1f vs %.1f)", v, med));
-                return;
-            }
-            // 窗口里样本太少（刚重连完就来停车）也不算：均值不收敛。
-            // v1.0.3：这里原来查的是 5 秒显示窗（voltFilter），停车后只有 4–5 帧，经常正好卡在门槛下，
-            // 导致"该校准却跳过"。改查 45 秒静置窗（restFilter）：停车 90 秒后至少有 90 帧。
-            if (restFilter != null && restFilter.samplesIn(now) < 10) {
-                RawLog.sys(now, "soc calibrate skipped: too few settled samples");
-                return;
-            }
-            // v1.0.70：**一窗里有两个电压源就别校准。**
-            // 0.9 分位永远挑高的那一簇 —— 充电浮电会被当成开路电压，一次抬 20 个点。
-            // 等充电器拔掉、回弹结束（离散度回到 1V 内）再校，那时候的数才是真的。
-            if (!restVoltTrusted(now)) {
-                RawLog.sys(now, String.format(Locale.US,
-                        "soc calibrate skipped: rest window dual-source (spread %.2fV, %d samples, charger pulse?)",
-                        restFilter.spread(now), restFilter.samplesIn(now)));
-                // v1.0.71：这窗里有充电浮电 → "按里程限跌"的链条作废，下次好值重新起算
-                restSlewDirty = true;
-                return;
-            }
-        }
-        // 只有"像静置电压"才校准：低于欠压+0.5 或高于满电+2 的读数多半是异常的
-        if (v < prefs.vEmpty() || v > prefs.vFull() + 2f) return;
-        // v1.0.71：刚停下 40–120 秒的读数还低 1.5–2.5V（11-26 傍晚实测 4 次），
-        // 先按"上次可信值 + 每公里预算"托底，再查表。
-        if (!staleV) v = guardRestV(now, v, true);
-        float socRest = soc.soc(v);
-        if (Float.isNaN(socRest)) return;
-        // v1.0.57：学斜率要用"电压说的那个数"，不能用下面能量体检修正过的数 ——
-        // 否则学进去的是我们自己压出来的下限，不是这段路的真实耗电。
-        float socVoltRaw = socRest;
-        float pred = socTracker.predict(HudState.tripKm);
-        if (staleV && !Float.isNaN(pred) && socRest > pred) {
-            // 熄火后的旧读数只能往下压，不能往上抬（旧值可能只是带载压降，不是开路电压）
-            RawLog.sys(now, String.format(Locale.US,
-                    "soc stale rest %.1fV -> %.0f%% > ledger %.0f%%, ignore", v, socRest, pred));
-            return;
-        }
-        // v1.0.69：**刚重连的头 90 秒，只许往下校准。**
-        //
-        // 11-26 14:26 现场：断链 138 分钟后重连，控制器报的静置电压从 76.3V 一路爬到 77.8V
-        // （充电器浮电/表面电荷），电量从 58% 被抬到 94%，而十几分钟后真静置只有 74.8V（78%）。
-        // 这一段"往上抬"全是被浮电带跑的，所以重连初期只接受"往下"的纠正 —— 往下永远安全。
-        if (linkBackMs > 0L && now - linkBackMs <= 90_000L
-                && !Float.isNaN(pred) && socRest > pred + 2f) {
-            RawLog.sys(now, String.format(Locale.US,
-                    "soc calibrate skipped: link just back %.0fs, rise %.0f->%.0f not trusted (v=%.1f)",
-                    (now - linkBackMs) / 1000f, pred, socRest, v));
-            return;
-        }
-
-        // v1.0.19：先用"能量核算"给电压读数做一次体检，再决定信不信它。
-        //
-        // 为什么要这层：用户这台是**全新 72V/21Ah 电瓶**（满电约 80km），可是 11-17 的日志里
-        // 跑到 26.8km 时静置电压已经掉到 66.2V（按查表 = 4%）。用能量核对一下就知道这个数不对劲：
-        // 72V×21Ah = 1512Wh，26.8km 就算按最费的 30Wh/km 也只用掉约 800Wh（≈53%），
-        // 还剩近一半的电。也就是说"66V 就该 4%"这个结论，是**电压表末端塌陷**造成的假象
-        // （铅酸末端、单格落后、带载余温都会这样），不是电真的没了。
-        // 若直接拿它当锚点，骑手就会看到"26.8km 掉到 4%、还能跑 1km"这种明显违背常识的数。
-        //
-        // 规则：电压口径若比能量口径低 15 点以上，先只认"能量口径 -15"这个下限；
-        //       连续 3 次校准都这么低，才反过来认定"是能量模型估歪了"，让电压说了算。
-        float socEnergy = Float.NaN;
-        try {
-            float whKm = energy.whPerKm(prefs.packWh());
-            float kmBox = HudState.odoKm - prefs.chargeOdoKm();
-            // v1.0.68：**本箱里程坐标已经失效时不要做能量体检。**
-            // 11-25 现场：charge 锚点是半电误判出来的"满电"，两天后 kmBox 累计到 96.8km（超过满电续航），
-            // socEnergy 被算成 0，于是 `socRest > socEnergy + 15` 把正确的 84%（75.5V）压成 15%，
-            // 账本越压越离谱。里程坐标在"多次补电"场景本来就不成立，超过满电续航就当作无效。
-            float erKm = prefs.estRangeKm() > 10f ? prefs.estRangeKm() : 80f;
-            if (!Float.isNaN(whKm) && whKm > 5f && kmBox > 1f && kmBox <= erKm * 1.05f) {
-                float packWh = prefs.packWh();
-                if (packWh > 100f) {
-                    socEnergy = (100f - (whKm * kmBox) / packWh * 100f);
-                    socEnergy = Math.max(0f, Math.min(100f, socEnergy));
-                }
-            }
-        } catch (Exception ignored) {
-        }
-        if (!Float.isNaN(socEnergy)) {
-            if (socRest < socEnergy - 15f) {
-                voltSuspectCount++;
-                if (voltSuspectCount < 3) {
-                    float floor = socEnergy - 15f;
-                    RawLog.sys(now, String.format(Locale.US,
-                            "volt suspect #%d: v=%.1f socV=%.0f but energy says %.0f -> use %.0f",
-                            voltSuspectCount, v, socRest, socEnergy, floor));
-                    socRest = Math.max(socRest, floor);
-                } else {
-                    RawLog.sys(now, String.format(Locale.US,
-                            "volt suspect #%d: accepting voltage (energy model off): v=%.1f socV=%.0f vs energy %.0f",
-                            voltSuspectCount, v, socRest, socEnergy));
-                    voltSuspectCount = 0;      // 认了电压，计数归零，下次重新观察
-                }
-            } else if (socRest > socEnergy + 15f) {
-                // 反方向：电压说很满、能量说用掉很多。同样别立刻信，但也别把电量往上抬太多
-                RawLog.sys(now, String.format(Locale.US,
-                        "volt high vs energy: socV=%.0f energy=%.0f (keep voltage)", socRest, socEnergy));
-                socRest = Math.min(socRest, socEnergy + 15f);
-            } else {
-                voltSuspectCount = 0;          // 两个口径一致，电压可信
-            }
-        }
-
-        float learned = socTracker.anchorRestGuarded(now, socRest, HudState.tripKm);
-        // v1.0.68：静置电压比账本高 ≥8 点、且落在中段 → 判定"中途补过电"，
-        // 把本箱里程坐标从这里重新起算。否则"本箱电已跑"会把补电前那趟一直累加下去
-        // （11-26 已累到 96.8km，是续航被压成 6km 的另一半原因）。
-        if (!Float.isNaN(pred) && socRest - pred >= 8f && socRest >= 20f) {
-            prefs.setChargeAnchor(socRest, HudState.odoKm);
-            // v1.0.71：判定补过电 → 静置链条作废（电压能跳升的地方，里程预算不再成立）
-            restSlewDirty = true;
-            RawLog.sys(now, String.format(Locale.US,
-                    "charge anchor moved: recharge detected (v=%.1f socV=%.0f ledger %.0f) odo=%.1f",
-                    v, socRest, pred, HudState.odoKm));
-        }
-        prefs.setSocAnchorSoc(socTracker.getAnchorSoc());
-        prefs.setSocAnchorKm(socTracker.getAnchorKm());
-        prefs.setSocAnchorTs(now);
-        prefs.setPerKmPct(socTracker.getPerKmPct());
-        if (!Float.isNaN(learned)) {
-            RawLog.sys(now, String.format(Locale.US,
-                    "soc anchor learned %.2f%%/km v=%.1f soc=%.0f km=%.2f",
-                    learned, v, socRest, HudState.tripKm));
-            // v1.0.16：把"每公里耗多少"换算成隐含续航写进日志。
-            // 实测这台车从满电跑到 66V 大约只有 27km（≈3.7%/km），而设置页里填的是 80——
-            // 有了这行，事后一眼就能看出"该把满电续航改成多少"，不用再靠猜。
-            float impliedRange = learned > 0.05f ? 100f / learned : Float.NaN;
-            if (!Float.isNaN(impliedRange)) {
-                RawLog.sys(now, String.format(Locale.US,
-                        "range implied ~%.0fkm vs settings %dkm%s",
-                        impliedRange, prefs.estRangeKm(),
-                        Math.abs(impliedRange - prefs.estRangeKm()) > 8f
-                                ? "  <- differs a lot, consider changing est_range" : ""));
-                // v1.0.58：锚点正常学出来的斜率也同步满电续航（与 learnPerKmFromRest 同口径），
-                // 否则 er 一直停在用户手填的 80，续航上限不随实际耗电收紧。
-                int erAnchor = Math.round(impliedRange);
-                if (erAnchor >= 40 && erAnchor <= 250
-                        && Math.abs(erAnchor - prefs.estRangeKm()) >= 3) {
-                    int oldEr = prefs.estRangeKm();
-                    prefs.setEstRangeKm(erAnchor);
-                    RawLog.sys(now, String.format(Locale.US,
-                            "per-km %.2f (anchor sample) -> est_range %d -> %d km",
-                            learned, oldEr, erAnchor));
-                }
-            }
-        } else if (socTracker.getRejects() > 0) {
-            // 电压口径和里程口径差得太多：只小幅纠偏，别让电量被一路按到底
-            RawLog.sys(now, String.format(Locale.US,
-                    "soc anchor nudge%+.0f v=%.1f socV=%.0f socKm=%.0f km=%.2f rejects=%d",
-                    socTracker.getAnchorSoc() - (Float.isNaN(pred) ? 0f : pred),
-                    v, socRest, pred, HudState.tripKm, socTracker.getRejects()));
-        } else {
-            RawLog.sys(now, String.format(Locale.US,
-                    "soc anchored at rest v=%.1f soc=%.0f km=%.2f", v, socRest, HudState.tripKm));
-        }
-        // v1.0.57：**锚点跳不跳是一回事，斜率学不学是另一回事。**
-        // 上面 anchorRestGuarded 因为"差 17 点"拒掉的时候，那段 32km 的耗电证据也一起被丢了，
-        // perKm 于是一直卡在 1.14，底部一路偏乐观。这里独立再学一次（带"末端塌陷"过滤），
-        // 学到就把满电续航一起改过来 —— 续航上限 `estRange − kmCharge` 立刻跟着变紧。
-        float learned2 = socTracker.learnPerKmFromRest(socVoltRaw, HudState.tripKm);
-        if (!Float.isNaN(learned2)) {
-            prefs.setPerKmPct(learned2);
-            int er = Math.round(100f / learned2);
-            if (er >= 40 && er <= 250 && Math.abs(er - prefs.estRangeKm()) >= 3) {
-                int old = prefs.estRangeKm();
-                prefs.setEstRangeKm(er);
-                RawLog.sys(now, String.format(Locale.US,
-                        "per-km %.2f (rest sample) -> est_range %d -> %d km",
-                        learned2, old, er));
-            } else {
-                RawLog.sys(now, String.format(Locale.US,
-                        "per-km learned %.2f (declined from rest), range stays %d km",
-                        learned2, prefs.estRangeKm()));
-            }
-        }
-        HudState.touch();
     }
 
     private void exitParked(long now) {
